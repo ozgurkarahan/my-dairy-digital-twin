@@ -19,6 +19,19 @@ for consumers it publishes the product, the barcode, the lot code and the date o
 > runs the core of the solution on one Windows machine, tested on Windows 11 with Python 3.12
 > ([What you can run here](#what-you-can-run-here)). Not food-safety advice, and not a Microsoft product.
 
+### The film: one lot, from the farms to the customers
+
+<!-- FILM-PLAYER: GitHub plays a video inside the README only from an uploaded attachment (under 10 MB on this plan). Replace this line with the https://github.com/user-attachments/assets/... link GitHub gives when a light encode of the film is dropped here in the web editor. -->
+[![Play the film: one 150 g pack of sliced cheese, lot L263063A, and the question "Where has this pack been?"](docs/assets/voyage-poster.png)](docs/assets/voyage-film.mp4)
+
+One lot of sliced cheese, L263063A, followed from 25 farms through 12 tanker runs, 2 silo lots and
+3 make-lots to 26 pallets, 4 trucks and 4 customers: 115 s, silent, captions on screen. Every figure
+in it is read from the twin's records; the tanker round shown is the morning of 2 November, not the
+round that brought this lot's milk on 20 September. Synthetic records, real map (OpenFreeMap,
+OpenMapTiles, data from OpenStreetMap). Full quality, 1920 × 1080: [docs/assets/voyage-film.mp4](docs/assets/voyage-film.mp4).
+
+### The alarm, in 20 seconds
+
 ![The twin's page on the map of Denmark at the alarm: what was found on slicer 3, the 24 lots in their groups, one lot's 27 pallet IDs and where its packs are, the nine customers, then the scope signed as a withdrawal](docs/assets/demo.gif)
 
 - **24 of 1,000 lots in under 3 s.** Demo alarm A, a *Listeria monocytogenes* positive on the blade of
@@ -364,7 +377,7 @@ company is named ([THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 | `tests/` | `gate.py`, `run_all.py`, the groups and the recorded demo path |
 | `infra/`, `doors/`, `benchmarks/` | Bicep for one Foundry project with one model deployment; the Teams door and its tests; a benchmark against an accepted baseline |
 | `tools/` | `bootstrap.py`, `page_build.py`, `three_bundle/` (rebuilds the three.js file), the 3D bake tools |
-| `docs/` | How it works, the evaluation, the architecture, the domain primer, decision records, drawings, screenshots |
+| `docs/` | How it works, the evaluation, the architecture, the domain primer, decision records, drawings, screenshots, the film (`docs/assets/voyage-film.mp4`) |
 
 ## Related work
 
