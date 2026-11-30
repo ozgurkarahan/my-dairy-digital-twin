@@ -20,10 +20,8 @@ for consumers it publishes the product, the barcode, the lot code and the date o
 > ([What you can run here](#what-you-can-run-here)). Not food-safety advice, and not a Microsoft product.
 
 ### The film: one lot, from the farms to the customers
-https://github.com/user-attachments/assets/66883c1e-9707-4fad-b380-f986ee559bc1
 
-<!-- FILM-PLAYER: GitHub plays a video inside the README only from an uploaded attachment (under 10 MB on this plan). Replace this line with the https://github.com/user-attachments/assets/... link GitHub gives when docs/film/voyage-film-web.mp4 is dropped here in the web editor. -->
-[![Play the film: one 150 g pack of sliced cheese, lot L263063A, and the question "Where has this pack been?"](docs/film/poster.png)](docs/film/voyage-film.mp4)
+https://github.com/user-attachments/assets/66883c1e-9707-4fad-b380-f986ee559bc1
 
 One lot of sliced cheese, L263063A, followed from 25 farms through 12 tanker runs, 2 silo lots and
 3 make-lots to 26 pallets, 4 trucks and 4 customers: 115 s, silent, captions on screen. Every figure
