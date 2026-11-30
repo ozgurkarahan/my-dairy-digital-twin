@@ -20,6 +20,7 @@ for consumers it publishes the product, the barcode, the lot code and the date o
 > ([What you can run here](#what-you-can-run-here)). Not food-safety advice, and not a Microsoft product.
 
 ### The film: one lot, from the farms to the customers
+<img width="1151" height="732" alt="image" src="https://github.com/user-attachments/assets/8d0007cb-94c8-4b86-89f4-c05372227868" />
 
 <!-- FILM-PLAYER: GitHub plays a video inside the README only from an uploaded attachment (under 10 MB on this plan). Replace this line with the https://github.com/user-attachments/assets/... link GitHub gives when docs/film/voyage-film-web.mp4 is dropped here in the web editor. -->
 [![Play the film: one 150 g pack of sliced cheese, lot L263063A, and the question "Where has this pack been?"](docs/film/poster.png)](docs/film/voyage-film.mp4)
