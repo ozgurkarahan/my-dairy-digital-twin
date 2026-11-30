@@ -1,0 +1,9 @@
+# The twin's agents (agents/twin_agents). Install in the agents' venv (.venv).
+github-copilot-sdk==1.0.31
+# The Supervisor validates answers with jsonschema (without it, it falls back to its own check of the same shape).
+jsonschema==4.26.0
+#
+# The MCP door (backend/twin/twin_mcp.py) runs under the system Python, which needs:
+#   mcp==1.26.0
+#   jsonschema==4.26.0
+# Set TWIN_DOOR_PYTHON to that interpreter if `python` on PATH is not it.

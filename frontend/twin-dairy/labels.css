@@ -1,0 +1,46 @@
+/* The plant model in the map (task M3, issue 262): the figure on every thing of the model. Used by labels.js.
+   The twin's own label look (twin.css, .simc.lb): Segoe UI 12 px, the name bold in the twin's blue #0F6CBD, the figure in
+   the twin's ink #16202F with its number bold, "(calculated)" small and grey #53617A; on the model each label stands on
+   a thin white plate so it reads on any floor. Fixed px, as in the twin: these are map labels, not the 44 px cards.
+   Amber = the followed batch, red = the alarm's machine or a given scope (the twin's own amber and red badge colours). */
+.dairy-labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; font: 400 12px/15px "Segoe UI", "Instrument Sans", Arial, sans-serif; color: #16202F; }
+svg.dairy-label-leaders { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+svg.dairy-label-leaders line { stroke: #0F6CBD; stroke-width: 1.2; opacity: .8; }
+svg.dairy-label-leaders circle { fill: #0F6CBD; stroke: #fff; stroke-width: 1; }
+svg.dairy-label-leaders .is-amber line { stroke: #C2620A; } svg.dairy-label-leaders .is-amber circle { fill: #C2620A; }
+svg.dairy-label-leaders .is-red line { stroke: #D13438; } svg.dairy-label-leaders .is-red circle { fill: #D13438; }
+
+.dairy-label { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.dairy-label .f { position: absolute; left: 0; top: 0; width: max-content; box-sizing: border-box; visibility: hidden; white-space: nowrap; text-align: left;
+  padding: 1px 5px 2px; border-radius: 5px; background: rgba(255, 255, 255, .88); box-shadow: 0 0 0 1px rgba(15, 108, 189, .18); font-variant-numeric: tabular-nums; }
+.dairy-label .f.on { visibility: visible; }
+.dairy-label.is-head .f { background: rgba(255, 255, 255, .93); box-shadow: 0 0 0 1px rgba(15, 108, 189, .34); }
+.dairy-label .nm { font-weight: 700; color: #0F6CBD; }
+.dairy-label b { font-weight: 700; }
+.dairy-label .calc { font-size: .86em; color: #53617A; }
+.dairy-label .q { color: #53617A; }
+.dairy-label.is-quiet .nm { color: #53617A; font-weight: 600; }
+.dairy-label.is-quiet .f { background: rgba(255, 255, 255, .7); box-shadow: none; }
+
+/* amber: the followed batch */
+.dairy-label.is-amber .f { background: #FFF8EE; box-shadow: 0 0 0 1.5px #C2620A; }
+.dairy-label.is-amber .nm, .dairy-label.is-amber b { color: #A3520A; }
+/* red: the alarm's machine, or what a given scope names */
+.dairy-label.is-red .f { background: #FDECEC; box-shadow: 0 0 0 1.5px #D13438; }
+.dairy-label.is-red .nm, .dairy-label.is-red b { color: #A4262C; }
+/* (wave 4) red outline: a line whose lot at the clock the rule calls uncertain (state.alarm_view) */
+.dairy-label.is-red-outline .f { background: rgba(255, 255, 255, .95); box-shadow: 0 0 0 1.5px #D13438; }
+.dairy-label.is-red-outline .nm { color: #A4262C; }
+
+/* a figure changed at this clock step: one short highlight in the twin's blue */
+.dairy-label.flash .f { animation: dairy-label-flash 1.1s ease-out 1; }
+@keyframes dairy-label-flash {
+  0% { background-color: #CFE3F6; box-shadow: 0 0 0 2px rgba(15, 108, 189, .6); }
+  40% { background-color: #EAF3FC; box-shadow: 0 0 0 1.5px rgba(15, 108, 189, .4); }
+}
+
+/* labels=1 alone on the model view: the station panels and their leaders are put away, so the two do not fight
+   (inside the map, inmap=1, the in-map view's own style puts them away) */
+body.dairy-labels-alone .dairy-station, body.dairy-labels-alone svg.dairy-leaders { display: none !important; }
+/* the journey holds its own picture; ui=0 on the model view means no page elements (inside the map the labels stay) */
+body.dairy-journey-on .dairy-labels, body.bare.dairy-labels-alone .dairy-labels { display: none; }

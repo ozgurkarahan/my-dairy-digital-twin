@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab e-mail helper | Synthetic dairy</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font:16px "Segoe UI",Arial,sans-serif;color:#16202f;background:#f3f6fb}
+*{box-sizing:border-box}body{max-width:1080px;margin:32px auto;padding:0 20px}
+h1{font-size:28px;color:#0f6cbd;margin-bottom:8px}h2{font-size:20px;margin-top:0}
+p{line-height:1.5}.sub{color:#53617a}.card{background:white;border:1px solid #d5dfec;border-radius:16px;padding:24px;margin:20px 0}
+.row{display:flex;align-items:end;gap:12px;flex-wrap:wrap}label{display:flex;flex-direction:column;gap:6px;font-weight:600;flex:1}
+input,select,textarea,button{font:inherit;border:1px solid #aebed0;border-radius:8px;padding:10px;background:white;color:inherit}
+textarea{width:100%;min-height:180px;resize:vertical;font-family:Consolas,monospace;font-size:14px}
+button{cursor:pointer;background:#0f6cbd;color:white;border-color:#0f6cbd}button.secondary{color:#0f6cbd;background:white}
+button:disabled{opacity:.5;cursor:wait}a{color:#0f6cbd}#status{padding:14px;border:1px solid #bbd7f0;border-radius:8px;background:#eaf3fc}
+#status.bad{background:#fff1f1;border-color:#d13438;color:#a4262c}#receipt{white-space:pre-wrap;line-height:1.6}
+small{font-weight:400}.wide{flex:2}#run-view[hidden],#sample-view[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1>The lab reports a result</h1>
+<p class="sub">Synthetic data only. This helper plays an outside laboratory. Two ways to send: the three-line form below, read by a plain parser that registers the result at once (the stand-in of stage 5, kept); or a free-text e-mail to the inbox, which registers nothing until a person has confirmed the match the Quality Signal agent proposes. No AI agent runs in this page.</p>
+<section class="card">
+<h2>1. Choose a run and story time</h2>
+<p>The built history is read-only. Reporting changes only a separate run copy.</p>
+<div class="row">
+<label>Run name<input id="run" pattern="[A-Za-z0-9][A-Za-z0-9_\-]*" maxlength="64" placeholder="panel-a" autocomplete="off"></label>
+<label>Story time<input id="clock" type="datetime-local" value="2026-11-03T15:00" step="60" required></label>
+<button id="create">Start fresh run</button><button id="load" class="secondary">Read waiting samples</button>
+</div>
+<p id="run-view" hidden><a id="open-twin" target="_blank" rel="noopener">Open this run on the map</a></p>
+</section>
+<div id="status" role="status">Choose a new run name, then start a run.</div>
+<section id="sample-view" class="card" hidden>
+<h2>2. Prepare the laboratory e-mail</h2>
+<p>Only samples waiting at this story time can receive a result. The reported result replaces the sample's ordinary later report in this run.</p>
+<div class="row">
+<button id="prepare-a" class="secondary">Prepared A: slicer 3 blade</button>
+<button id="prepare-c" class="secondary">Prepared C: finished pack</button>
+</div>
+<div class="row" style="margin-top:16px">
+<label class="wide">Waiting sample<select id="sample"></select></label>
+<label>Result<select id="result"><option value="detected">Positive: detected</option><option value="not_detected">Negative: not detected</option></select></label>
+</div>
+<p id="sample-description" class="sub"></p>
+<label>Lab report text<textarea id="report-text">Routine laboratory examination. Result reported to the dairy quality team.</textarea></label>
+<p><button id="draft" class="secondary">Prepare e-mail</button></p>
+<label>E-mail to the dairy inbox<textarea id="email" spellcheck="false"></textarea></label>
+<p class="sub">The stand-in reads three lines: Sample, Result and Report. It does not read attachments or free-form mail.</p>
+<p><button id="send">Send lab e-mail</button></p>
+<hr>
+<h2>Or: send it as a free-text e-mail to the inbox</h2>
+<p>Written as a laboratory writes: with the dairy's sample number, or only the site, the lot and the sampling date. It is kept in the run's inbox as received. <b>No result is registered.</b> The Quality Signal agent proposes which waiting sample it is about; a person confirms or corrects that on the map page, in "Laboratory e-mails". Only then is it a lab result.</p>
+<div class="row">
+<button id="free-a" class="secondary">Example: slicer 3 blade, with sample number</button>
+<button id="free-b" class="secondary">Example: same, without sample number</button>
+<button id="free-c" class="secondary">Example: finished pack</button>
+</div>
+<label style="margin-top:16px">Free-text e-mail<textarea id="free-email" spellcheck="false" placeholder="Subject: ...&#10;&#10;Dear quality team, ..."></textarea></label>
+<p><button id="send-free">Send to the inbox</button></p>
+</section>
+<section class="card">
+<h2>What happens next</h2>
+<p>A positive on equipment that touches food or on a finished pack raises an alarm. The rule opens a case, attaches the scope and trace, and holds suspect own stock by lot in the cold store, awaiting confirmation by a person.</p>
+<p>A drain positive is a finding only. A negative opens no case. No line is stopped. No customer or authority is contacted. The plant does not react to holds in this stage.</p>
+<div id="receipt" aria-live="polite"></div>
+</section>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+if (query.has('run')) $('run').value = query.get('run');
+if (query.has('as_of')) $('clock').value = query.get('as_of');
+let samples = [], canSend = false;
+function inputs() {
+ if (!$('run').value || !$('run').checkValidity()) throw new Error('Use a run name made of letters, numbers, underscores or hyphens.');
+ if (!$('clock').value || !$('clock').checkValidity()) throw new Error('Choose a valid story time.');
+ return {run: $('run').value, as_of: $('clock').value};
+}
+function status(message, bad=false) {
+ $('status').textContent = message;
+ $('status').classList.toggle('bad', bad);
+ $('status').setAttribute('role', bad ? 'alert' : 'status');
+}
+function link() {
+ const q = new URLSearchParams(inputs());
+ $('open-twin').href = '/twin.html?' + q;
+ $('run-view').hidden = false;
+}
+async function request(name, data, post=false) {
+ const response = await fetch('/api/' + name + (post ? '' : '?' + new URLSearchParams(data)),
+  post ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)} : {});
+ const body = await response.json();
+ if (!response.ok) throw new Error(body.error || ('HTTP ' + response.status));
+ return body.data;
+}
+async function operation(task, finalState='ready') {
+ document.body.dataset.helperState = 'loading';
+ try {
+  inputs();
+  document.querySelectorAll('button,input,select,textarea').forEach(e => e.disabled = true);
+  await task();
+  document.body.dataset.helperState = finalState;
+ } catch (e) {
+  status(e.message, true);
+  document.body.dataset.helperState = 'error';
+ } finally {
+  document.querySelectorAll('button,input,select,textarea').forEach(e => e.disabled = false);
+  $('send').disabled = !canSend;
+ }
+}
+function describe(s) {
+ return [s.sample_id, s.sample_type, s.equipment, s.site, s.lot_id,
+  s.t_taken ? storyTime(s.t_taken) : null].filter(Boolean).join(' | ');
+}
+function storyTime(value) {
+ const d = new Date(value + 'Z');
+ return d.getUTCDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()] + ' ' + value.slice(11,16);
+}
+function draft() {
+ const sample = samples.find(s => s.sample_id === $('sample').value);
+ if (!sample) throw new Error('Pick a sample that is still waiting.');
+ $('sample-description').textContent = describe(sample);
+ $('email').value = 'Sample: ' + sample.sample_id + '\nResult: ' + $('result').value +
+  '\nReport: ' + $('report-text').value.replace(/\r?\n/g, ' ');
+ canSend = true;
+ $('send').disabled = false;
+}
+async function load() {
+ const selection = inputs();
+ // A run holds records only up to its cursor: step it to this clock first
+ // (no write at or before the cursor), as the twin's screen does.
+ await request('advance', selection, true);
+ samples = await request('samples', selection);
+ $('sample').replaceChildren();
+ samples.forEach(s => {
+  const option = document.createElement('option');
+  option.value = s.sample_id;
+  option.textContent = describe(s);
+  $('sample').appendChild(option);
+ });
+ $('sample-view').hidden = false;
+ link();
+ if (samples.length) draft();
+ else {
+  $('sample-description').textContent = 'No samples are waiting at this story time.';
+  $('email').value = '';
+  canSend = false;
+ }
+ status(samples.length + ' samples are waiting in run ' + selection.run + '.');
+}
+$('create').onclick = () => operation(async () => {
+ await request('runs', inputs(), true);
+ $('receipt').textContent = 'Fresh run created. The built history is unchanged. The ledger starts empty.';
+ await load();
+});
+$('load').onclick = () => operation(load);
+$('draft').onclick = () => {try {draft();} catch(e) {status(e.message, true);}};
+$('sample').onchange = $('result').onchange = $('draft').onclick;
+$('prepare-a').onclick = () => prepare('S-26-1159', 'Routine blade swab from slicer 3. Listeria detected on a product-contact surface.');
+$('prepare-c').onclick = () => prepare('S-26-1164', 'Routine finished-pack test of lot L263051A. Listeria detected.');
+function prepare(id, text) {
+ if (!samples.some(s => s.sample_id === id)) {status('Prepared sample ' + id + ' is not waiting at this clock.', true); return;}
+ $('sample').value = id;
+ $('result').value = 'detected';
+ $('report-text').value = text;
+ draft();
+}
+/* Lane G1: the second way to send. The e-mail goes to the run's inbox as free text; nothing is registered. */
+const FREE = {
+ 'free-a': 'Subject: Result report LR-2026-48213 - environmental swab\n\nDear quality team,\n\nPlease find the result for your sample S-26-1159 (swab, blade, slicer 3, taken 01.11.2026 10:30).\n\nAnalysis: Listeria monocytogenes, detection, ISO 11290-1.\nResult: Listeria monocytogenes detected in the swab.\n\nThe isolate is kept for typing. The full report follows by post.\n\nKind regards\nMicrobiology section, contract laboratory',
+ 'free-b': 'Subject: Laboratory report LR-2026-48219\n\nHello,\n\nour report LR-2026-48219 concerns the environmental swab you sent us with the courier of 1 November:\nsampling point: blade, slicer 3\nsampled: 1 November 2026, 10:30\n\nListeria monocytogenes was detected. Please call us if you need more detail.\n\nBest regards\nSample reception, contract laboratory',
+ 'free-c': 'Subject: Report LR-2026-48230: finished product\n\nDear colleagues,\n\nProduct sample S-26-1164, sliced cheese, finished pack, lot L263051A, sampled 01.11.2026.\nListeria monocytogenes detected in 25 g.\nEnumeration is in progress and will be reported separately.\n\nRegards\nMicrobiology section'
+};
+Object.keys(FREE).forEach(id => {$(id).onclick = () => {$('free-email').value = FREE[id];};});
+$('send-free').onclick = () => operation(async () => {
+ const selection = inputs();
+ if (!$('free-email').value.trim()) throw new Error('Write the e-mail first.');
+ const kept = await request('inbox', {...selection, email:$('free-email').value}, true);
+ link();
+ $('receipt').textContent = 'Free-text e-mail ' + kept.message_id + ' received at ' + storyTime(selection.as_of) +
+  (kept.duplicate ? ' (already in the inbox: not stored twice).' : '.') +
+  '\nNo result is registered. No case is opened and no stock is held.\nNext: the Quality Signal agent proposes the match; a person confirms or corrects it on the map page, in "Laboratory e-mails".';
+ $('free-email').value = '';
+ status('Free-text e-mail kept in the inbox of run ' + selection.run + ' as ' + kept.message_id + '. It is not a lab result yet.');
+}, 'inbox');
+$('send').onclick = () => operation(async () => {
+ const selection = inputs();
+ const sample = $('sample').value;
+ if (!$('email').value.split(/\r?\n/).some(line => line === 'Sample: ' + sample))
+  throw new Error('The selected sample and the e-mail differ. Prepare the e-mail again before sending.');
+ const intake = await request('intake', {...selection, email:$('email').value}, true);
+ link();
+ $('receipt').textContent = 'Lab e-mail received for ' + intake.sample_id + ' at ' + storyTime(selection.as_of) + '.\n' +
+  (intake.classification === 'alarm' ?
+   'An alarm was raised. A case was opened with its calculated scope and trace.\nOwn-stock quality hold: awaiting confirmation by a person. Only eligible cold-store stock is held, by lot. The line keeps running. No notice is sent.' :
+   intake.classification === 'finding' ? 'A finding was recorded. No case was opened and no stock hold was placed.' :
+   'No alarm or finding was raised. No case was opened and no stock hold was placed.');
+ await load();
+ canSend = false;
+ $('email').value = '';
+ status('Lab e-mail received and parsed in run ' + selection.run + '. Open the map to see the result.');
+}, 'sent');
+</script>
+</body>
+</html>

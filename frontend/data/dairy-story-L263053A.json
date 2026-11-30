@@ -1,0 +1,3221 @@
+{
+ "alarm": {
+  "alarm": {
+   "as_of": "2026-11-03T15:00",
+   "classification": "alarm",
+   "equipment": "SL-3",
+   "kind": "swab_result",
+   "lot_id": "L263053A",
+   "product_contact": true,
+   "read": "/api/alarms?run=demo-A&as_of=2026-11-03T15:00",
+   "report_id": "INTAKE/S-26-1159",
+   "result_text": "Synthetic lab report: Listeria monocytogenes detected.",
+   "sample_id": "S-26-1159",
+   "site": "blade",
+   "t_recorded": "2026-11-03T15:00",
+   "t_swab_taken": "2026-11-01T10:30",
+   "zone": 1
+  },
+  "customers_reached_by_hero_lot": [
+   "9521002000139",
+   "9521003000114",
+   "9521004000113",
+   "9521005000105"
+  ],
+  "hero_lot_pallets_still_in_store": 0,
+  "in_scope_pallets_in_store": {
+   "as_of": "2026-11-03T15:00",
+   "count": 34,
+   "pallets": [
+    {
+     "aisle": "C",
+     "bay": 37,
+     "bin": "COLD-C-37-4",
+     "cases": 60,
+     "classification": "affected",
+     "level": 4,
+     "lot_id": "L263075A",
+     "packs": 1200,
+     "pallet_id": "P123508",
+     "sscc": "395210010001235082",
+     "stock_status_id": "HOLD/L263075A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "C",
+     "bay": 38,
+     "bin": "COLD-C-38-1",
+     "cases": 25,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263075A",
+     "packs": 500,
+     "pallet_id": "P123509",
+     "sscc": "395210010001235099",
+     "stock_status_id": "HOLD/L263075A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "C",
+     "bay": 38,
+     "bin": "COLD-C-38-2",
+     "cases": 60,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263075A",
+     "packs": 1200,
+     "pallet_id": "P123510",
+     "sscc": "395210010001235105",
+     "stock_status_id": "HOLD/L263075A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "C",
+     "bay": 38,
+     "bin": "COLD-C-38-3",
+     "cases": 24,
+     "classification": "affected",
+     "level": 3,
+     "lot_id": "L263075A",
+     "packs": 480,
+     "pallet_id": "P123511",
+     "sscc": "395210010001235112",
+     "stock_status_id": "HOLD/L263075A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "C",
+     "bay": 38,
+     "bin": "COLD-C-38-4",
+     "cases": 60,
+     "classification": "affected",
+     "level": 4,
+     "lot_id": "L263075A",
+     "packs": 1200,
+     "pallet_id": "P123512",
+     "sscc": "395210010001235129",
+     "stock_status_id": "HOLD/L263075A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "C",
+     "bay": 39,
+     "bin": "COLD-C-39-1",
+     "cases": 60,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263075A",
+     "packs": 1200,
+     "pallet_id": "P123513",
+     "sscc": "395210010001235136",
+     "stock_status_id": "HOLD/L263075A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "C",
+     "bay": 39,
+     "bin": "COLD-C-39-2",
+     "cases": 49,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263075A",
+     "packs": 980,
+     "pallet_id": "P123514",
+     "sscc": "395210010001235143",
+     "stock_status_id": "HOLD/L263075A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 7,
+     "bin": "COLD-D-07-1",
+     "cases": 60,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123545",
+     "sscc": "395210010001235457",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 7,
+     "bin": "COLD-D-07-2",
+     "cases": 60,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123546",
+     "sscc": "395210010001235464",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 7,
+     "bin": "COLD-D-07-3",
+     "cases": 60,
+     "classification": "affected",
+     "level": 3,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123547",
+     "sscc": "395210010001235471",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 7,
+     "bin": "COLD-D-07-4",
+     "cases": 60,
+     "classification": "affected",
+     "level": 4,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123548",
+     "sscc": "395210010001235488",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 8,
+     "bin": "COLD-D-08-1",
+     "cases": 60,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123549",
+     "sscc": "395210010001235495",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 8,
+     "bin": "COLD-D-08-2",
+     "cases": 60,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123550",
+     "sscc": "395210010001235501",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 8,
+     "bin": "COLD-D-08-3",
+     "cases": 60,
+     "classification": "affected",
+     "level": 3,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123551",
+     "sscc": "395210010001235518",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 8,
+     "bin": "COLD-D-08-4",
+     "cases": 60,
+     "classification": "affected",
+     "level": 4,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123552",
+     "sscc": "395210010001235525",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 9,
+     "bin": "COLD-D-09-1",
+     "cases": 60,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123553",
+     "sscc": "395210010001235532",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 9,
+     "bin": "COLD-D-09-2",
+     "cases": 60,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123554",
+     "sscc": "395210010001235549",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 9,
+     "bin": "COLD-D-09-3",
+     "cases": 60,
+     "classification": "affected",
+     "level": 3,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123555",
+     "sscc": "395210010001235556",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 9,
+     "bin": "COLD-D-09-4",
+     "cases": 60,
+     "classification": "affected",
+     "level": 4,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123556",
+     "sscc": "395210010001235563",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 10,
+     "bin": "COLD-D-10-1",
+     "cases": 60,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123557",
+     "sscc": "395210010001235570",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 10,
+     "bin": "COLD-D-10-2",
+     "cases": 60,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123558",
+     "sscc": "395210010001235587",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 10,
+     "bin": "COLD-D-10-3",
+     "cases": 60,
+     "classification": "affected",
+     "level": 3,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123559",
+     "sscc": "395210010001235594",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 10,
+     "bin": "COLD-D-10-4",
+     "cases": 33,
+     "classification": "affected",
+     "level": 4,
+     "lot_id": "L263073A",
+     "packs": 660,
+     "pallet_id": "P123560",
+     "sscc": "395210010001235600",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 11,
+     "bin": "COLD-D-11-1",
+     "cases": 60,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123561",
+     "sscc": "395210010001235617",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 11,
+     "bin": "COLD-D-11-2",
+     "cases": 60,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123562",
+     "sscc": "395210010001235624",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 11,
+     "bin": "COLD-D-11-3",
+     "cases": 60,
+     "classification": "affected",
+     "level": 3,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123563",
+     "sscc": "395210010001235631",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 11,
+     "bin": "COLD-D-11-4",
+     "cases": 53,
+     "classification": "affected",
+     "level": 4,
+     "lot_id": "L263073A",
+     "packs": 1060,
+     "pallet_id": "P123564",
+     "sscc": "395210010001235648",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 12,
+     "bin": "COLD-D-12-1",
+     "cases": 60,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123565",
+     "sscc": "395210010001235655",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 12,
+     "bin": "COLD-D-12-2",
+     "cases": 60,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123566",
+     "sscc": "395210010001235662",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 12,
+     "bin": "COLD-D-12-3",
+     "cases": 60,
+     "classification": "affected",
+     "level": 3,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123567",
+     "sscc": "395210010001235679",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 12,
+     "bin": "COLD-D-12-4",
+     "cases": 53,
+     "classification": "affected",
+     "level": 4,
+     "lot_id": "L263073A",
+     "packs": 1060,
+     "pallet_id": "P123568",
+     "sscc": "395210010001235686",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 13,
+     "bin": "COLD-D-13-1",
+     "cases": 60,
+     "classification": "affected",
+     "level": 1,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123569",
+     "sscc": "395210010001235693",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 13,
+     "bin": "COLD-D-13-2",
+     "cases": 60,
+     "classification": "affected",
+     "level": 2,
+     "lot_id": "L263073A",
+     "packs": 1200,
+     "pallet_id": "P123570",
+     "sscc": "395210010001235709",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    },
+    {
+     "aisle": "D",
+     "bay": 13,
+     "bin": "COLD-D-13-3",
+     "cases": 36,
+     "classification": "affected",
+     "level": 3,
+     "lot_id": "L263073A",
+     "packs": 720,
+     "pallet_id": "P123571",
+     "sscc": "395210010001235716",
+     "stock_status_id": "HOLD/L263073A",
+     "stock_type": "quality hold",
+     "t_put_away": "2026-11-03T14:00"
+    }
+   ],
+   "per_aisle": {
+    "C": {
+     "lots": {
+      "L263075A": 7
+     },
+     "pallets": 7,
+     "quality_hold": 7
+    },
+    "D": {
+     "lots": {
+      "L263073A": 27
+     },
+     "pallets": 27,
+     "quality_hold": 27
+    }
+   },
+   "quality_hold": 34,
+   "read": "/api/cold-pallets?run=demo-A&as_of=2026-11-03T15:00",
+   "store_total_held": 34,
+   "store_total_pallets": 118
+  },
+  "scope": {
+   "as_of": "2026-11-03T15:00",
+   "counts": {
+    "affected": 20,
+    "clear": 976,
+    "suspect": 0,
+    "uncertain": 4
+   },
+   "layout_source": "trk_equipment (equipment master in the records)",
+   "lots": [
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263023A",
+     "packs": 31520,
+     "slicer_id": "SL-3",
+     "t_end": "2026-10-29T14:00",
+     "t_start": "2026-10-29T06:05",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263023B",
+     "packs": 30700,
+     "slicer_id": "SL-3",
+     "t_end": "2026-10-29T22:30",
+     "t_start": "2026-10-29T14:35",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "uncertain",
+     "line_id": "LN-5",
+     "lot_id": "L263025A",
+     "packs": 6960,
+     "slicer_id": "GR-5",
+     "t_end": "2026-10-29T14:00",
+     "t_start": "2026-10-29T06:25",
+     "why": "Offcut record missing; made on a grater line at or after the start of the affected feeding window and within its upper bound"
+    },
+    {
+     "classification": "uncertain",
+     "line_id": "LN-5",
+     "lot_id": "L263025B",
+     "packs": 6760,
+     "slicer_id": "GR-5",
+     "t_end": "2026-10-29T22:30",
+     "t_start": "2026-10-29T14:55",
+     "why": "Offcut record missing; made on a grater line at or after the start of the affected feeding window and within its upper bound"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263033A",
+     "packs": 30980,
+     "slicer_id": "SL-3",
+     "t_end": "2026-10-30T14:00",
+     "t_start": "2026-10-30T06:05",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263033B",
+     "packs": 30700,
+     "slicer_id": "SL-3",
+     "t_end": "2026-10-30T22:30",
+     "t_start": "2026-10-30T14:35",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "uncertain",
+     "line_id": "LN-5",
+     "lot_id": "L263035A",
+     "packs": 6600,
+     "slicer_id": "GR-5",
+     "t_end": "2026-10-30T14:00",
+     "t_start": "2026-10-30T06:25",
+     "why": "Offcut record missing; made on a grater line at or after the start of the affected feeding window and within its upper bound"
+    },
+    {
+     "classification": "uncertain",
+     "line_id": "LN-5",
+     "lot_id": "L263035B",
+     "packs": 6360,
+     "slicer_id": "GR-5",
+     "t_end": "2026-10-30T22:30",
+     "t_start": "2026-10-30T14:55",
+     "why": "Offcut record missing; made on a grater line at or after the start of the affected feeding window and within its upper bound"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263043A",
+     "packs": 32760,
+     "slicer_id": "SL-3",
+     "t_end": "2026-10-31T14:00",
+     "t_start": "2026-10-31T06:05",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263043B",
+     "packs": 30420,
+     "slicer_id": "SL-3",
+     "t_end": "2026-10-31T22:30",
+     "t_start": "2026-10-31T14:35",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-5",
+     "lot_id": "L263045A",
+     "packs": 6820,
+     "slicer_id": "GR-5",
+     "t_end": "2026-10-31T14:00",
+     "t_start": "2026-10-31T06:25",
+     "why": "Offcut record names affected lots"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-5",
+     "lot_id": "L263045B",
+     "packs": 6700,
+     "slicer_id": "GR-5",
+     "t_end": "2026-10-31T22:30",
+     "t_start": "2026-10-31T14:55",
+     "why": "Offcut record names affected lots"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263053A",
+     "packs": 32760,
+     "slicer_id": "SL-3",
+     "t_end": "2026-11-01T14:00",
+     "t_start": "2026-11-01T06:05",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263053B",
+     "packs": 32220,
+     "slicer_id": "SL-3",
+     "t_end": "2026-11-01T22:30",
+     "t_start": "2026-11-01T14:35",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-5",
+     "lot_id": "L263055A",
+     "packs": 6880,
+     "slicer_id": "GR-5",
+     "t_end": "2026-11-01T14:00",
+     "t_start": "2026-11-01T06:25",
+     "why": "Offcut record names affected lots"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-5",
+     "lot_id": "L263055B",
+     "packs": 6740,
+     "slicer_id": "GR-5",
+     "t_end": "2026-11-01T22:30",
+     "t_start": "2026-11-01T14:55",
+     "why": "Offcut record names affected lots"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263063A",
+     "packs": 29800,
+     "slicer_id": "SL-3",
+     "t_end": "2026-11-02T14:00",
+     "t_start": "2026-11-02T06:05",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263063B",
+     "packs": 30000,
+     "slicer_id": "SL-3",
+     "t_end": "2026-11-02T22:30",
+     "t_start": "2026-11-02T14:35",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-5",
+     "lot_id": "L263065A",
+     "packs": 6640,
+     "slicer_id": "GR-5",
+     "t_end": "2026-11-02T14:00",
+     "t_start": "2026-11-02T06:25",
+     "why": "Grated on GR-5 after offcuts of affected lots went through it (from 2026-10-31T06:25, lot L263045A), with no verified grater clean in between"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-5",
+     "lot_id": "L263065B",
+     "packs": 6960,
+     "slicer_id": "GR-5",
+     "t_end": "2026-11-02T22:30",
+     "t_start": "2026-11-02T14:55",
+     "why": "Grated on GR-5 after offcuts of affected lots went through it (from 2026-10-31T06:25, lot L263045A), with no verified grater clean in between"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263073A",
+     "packs": 31100,
+     "slicer_id": "SL-3",
+     "t_end": "2026-11-03T14:00",
+     "t_start": "2026-11-03T06:05",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-3",
+     "lot_id": "L263073B",
+     "packs": null,
+     "slicer_id": "SL-3",
+     "t_end": null,
+     "t_start": "2026-11-03T14:35",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-5",
+     "lot_id": "L263075A",
+     "packs": 6760,
+     "slicer_id": "GR-5",
+     "t_end": "2026-11-03T14:00",
+     "t_start": "2026-11-03T06:25",
+     "why": "Grated on GR-5 after offcuts of affected lots went through it (from 2026-10-31T06:25, lot L263045A), with no verified grater clean in between"
+    },
+    {
+     "classification": "affected",
+     "line_id": "LN-5",
+     "lot_id": "L263075B",
+     "packs": null,
+     "slicer_id": "GR-5",
+     "t_end": null,
+     "t_start": "2026-11-03T14:55",
+     "why": "Grated on GR-5 after offcuts of affected lots went through it (from 2026-10-31T06:25, lot L263045A), with no verified grater clean in between"
+    }
+   ],
+   "phase": "machine",
+   "read": "/api/scope?run=demo-A&as_of=2026-11-03T15:00&trigger=S-26-1159",
+   "read_pack_runs": "/api/dairy?run=demo-A&as_of=2026-11-03T15:00&days=6",
+   "trigger": "S-26-1159",
+   "windows": [
+    {
+     "cutoff": "2026-11-01T10:30",
+     "from": "2026-10-29T00:10",
+     "from_basis": "last verified deep clean completed before the sample was taken (2026-11-01T10:30), verification as known at the first report 2026-11-03T15:00",
+     "from_clean_id": "2026-10-28/SL-3/deep",
+     "machine": "SL-3",
+     "running": true,
+     "stop_basis": null,
+     "to": "2026-11-03T15:00"
+    }
+   ]
+  },
+  "swab": {
+   "equipment_id": "SL-3",
+   "lab_id": "CL-1",
+   "lot_id": "L263053A",
+   "programme": "routine",
+   "read": "/api/lab?run=demo-A&as_of=2026-11-03T15:00&days=3",
+   "result": {
+    "listeria_spp": "detected",
+    "result": "detected",
+    "result_id": "INTAKE/S-26-1159/v1",
+    "stage": "screen",
+    "t_issued": "2026-11-03T15:00",
+    "t_received": "2026-11-03T15:00",
+    "t_recorded": "2026-11-03T15:00"
+   },
+   "sample_id": "S-26-1159",
+   "sent_how": "courier, chilled",
+   "site": "blade",
+   "t_lab_received": "2026-11-03T15:00",
+   "t_recorded": "2026-11-01T10:40",
+   "t_sent": "2026-11-01T16:00",
+   "t_taken": "2026-11-01T10:30",
+   "zone": 1
+  }
+ },
+ "alarm_as_of": "2026-11-03T15:00",
+ "checks": [
+  {
+   "claim": "line of the pack run",
+   "id": "pack-line",
+   "plan": "LN-3",
+   "records": "LN-3",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "slicer of the pack run",
+   "id": "pack-slicer",
+   "plan": "SL-3",
+   "records": "SL-3",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "pack run start",
+   "id": "pack-start",
+   "plan": "2026-11-01T06:05",
+   "records": "2026-11-01T06:05",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "pack run end",
+   "id": "pack-end",
+   "plan": "2026-11-01T14:00",
+   "records": "2026-11-01T14:00",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "packs of the run",
+   "id": "pack-packs",
+   "plan": 32760,
+   "records": 32760,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "stops of the run (plan: 'the two stops')",
+   "id": "pack-stops",
+   "plan": 2,
+   "records": 0,
+   "verdict": "DIFFERENT"
+  },
+  {
+   "claim": "make lots behind the pack lot",
+   "id": "make-lots",
+   "plan": "M2665-55,M2665-56,M2665-57",
+   "records": "M2665-55,M2665-56,M2665-57",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "vats of the make lots",
+   "id": "make-vats",
+   "plan": "VAT-7,VAT-8,VAT-1",
+   "records": "VAT-7,VAT-8,VAT-1",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "day the make lots were made",
+   "id": "make-day",
+   "plan": "2026-09-20",
+   "records": "2026-09-20",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "pasteurisation result of each make lot (plan: PASS)",
+   "id": "pasteuriser-pass",
+   "plan": "passed,passed,passed",
+   "records": "passed,passed,passed",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "silo lot",
+   "id": "silo-lot",
+   "plan": "RM-260919-S1",
+   "records": "RM-260919-S1",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "silo of the silo lot",
+   "id": "silo-id",
+   "plan": "SILO-1",
+   "records": "SILO-1",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "tanker loads in the silo lot (plan: this one plus 6 others)",
+   "id": "silo-loads",
+   "plan": 7,
+   "records": 7,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "tanker runs",
+   "id": "tanker-runs",
+   "plan": 7,
+   "records": 7,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "T-1031/2026-09-19/1 among the runs",
+   "id": "tanker-T-1031",
+   "plan": "yes",
+   "records": "yes",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "farms",
+   "id": "farms",
+   "plan": 12,
+   "records": 12,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "F-0101 among the farms",
+   "id": "farm-F-0101",
+   "plan": "yes",
+   "records": "yes",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "intake tests of the 7 runs, in recorded order, all PASS",
+   "id": "intake-tests",
+   "plan": "all passed",
+   "records": "all passed",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "tests recorded before the unloading ends",
+   "id": "intake-before-unload-end",
+   "plan": "yes",
+   "records": "yes",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "pallets of the lot",
+   "id": "pallets",
+   "plan": 30,
+   "records": 30,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "trucks",
+   "id": "trucks",
+   "plan": 4,
+   "records": 4,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "customers",
+   "id": "customers",
+   "plan": 4,
+   "records": 4,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "swab taken at (plan: 10:30)",
+   "id": "swab-taken",
+   "plan": "10:30",
+   "records": "10:30",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "alarm sample",
+   "id": "swab-sample",
+   "plan": "S-26-1159",
+   "records": "S-26-1159",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "alarm recorded 3 Nov 15:00",
+   "id": "alarm-time",
+   "plan": "2026-11-03T15:00",
+   "records": "2026-11-03T15:00",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "alarm equipment",
+   "id": "alarm-equipment",
+   "plan": "SL-3",
+   "records": "SL-3",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "alarm lot",
+   "id": "alarm-lot",
+   "plan": "L263053A",
+   "records": "L263053A",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "scope: affected lots",
+   "id": "scope-affected",
+   "plan": 20,
+   "records": 20,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "scope: uncertain lots",
+   "id": "scope-uncertain",
+   "plan": 4,
+   "records": 4,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "scope: clear lots",
+   "id": "scope-clear",
+   "plan": 976,
+   "records": 976,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "one window, on the slicer, to the alarm time",
+   "id": "scope-window",
+   "plan": "SL-3 to 2026-11-03T15:00",
+   "records": "SL-3 to 2026-11-03T15:00",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "hero lot's pallets still in store at the alarm (plan: none, they had left)",
+   "id": "hero-left",
+   "plan": 0,
+   "records": 0,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "claim": "in-scope pallets still in store at the alarm (plan: no figure)",
+   "id": "scope-store",
+   "plan": "not stated",
+   "records": "34 pallets (34 with quality hold)",
+   "verdict": "RECORDS ONLY"
+  },
+  {
+   "claim": "best-before date (plan: from notice)",
+   "id": "best-before",
+   "plan": "not stated",
+   "records": "2026-12-12",
+   "verdict": "RECORDS ONLY"
+  }
+ ],
+ "cursor": "2026-11-03T18:30",
+ "gaps": [
+  "brine bath, ripening room and place in the ripening store are not recorded",
+  "the records hold no road positions between recorded times (no GPS): drawn lines are estimates",
+  "the scope lists lots, not pallets: pallets in scope come from cold-pallets by lot"
+ ],
+ "journey": {
+  "10_cold_store": {
+   "best_before": "2026-12-12",
+   "counts_over_time": [
+    {
+     "as_of": "2026-11-01T14:00",
+     "packs_in_store": 32760,
+     "pallets_in_store": 30,
+     "pallets_loaded": 0,
+     "read": "/api/cold-store?run=demo-A&as_of=2026-11-01T14:00&lot=L263053A",
+     "stock_by_type": {
+      "blocked": 0,
+      "quality hold": 0,
+      "unrestricted": 32760
+     }
+    },
+    {
+     "as_of": "2026-11-01T20:00",
+     "packs_in_store": 32760,
+     "pallets_in_store": 30,
+     "pallets_loaded": 0,
+     "read": "/api/cold-store?run=demo-A&as_of=2026-11-01T20:00&lot=L263053A",
+     "stock_by_type": {
+      "blocked": 0,
+      "quality hold": 0,
+      "unrestricted": 32760
+     }
+    },
+    {
+     "as_of": "2026-11-02T05:00",
+     "packs_in_store": 32760,
+     "pallets_in_store": 30,
+     "pallets_loaded": 0,
+     "read": "/api/cold-store?run=demo-A&as_of=2026-11-02T05:00&lot=L263053A",
+     "stock_by_type": {
+      "blocked": 0,
+      "quality hold": 0,
+      "unrestricted": 32760
+     }
+    },
+    {
+     "as_of": "2026-11-02T06:30",
+     "packs_in_store": 27840,
+     "pallets_in_store": 25,
+     "pallets_loaded": 5,
+     "read": "/api/cold-store?run=demo-A&as_of=2026-11-02T06:30&lot=L263053A",
+     "stock_by_type": {
+      "blocked": 0,
+      "quality hold": 0,
+      "unrestricted": 27840
+     }
+    },
+    {
+     "as_of": "2026-11-02T07:30",
+     "packs_in_store": 3280,
+     "pallets_in_store": 3,
+     "pallets_loaded": 27,
+     "read": "/api/cold-store?run=demo-A&as_of=2026-11-02T07:30&lot=L263053A",
+     "stock_by_type": {
+      "blocked": 0,
+      "quality hold": 0,
+      "unrestricted": 3280
+     }
+    },
+    {
+     "as_of": "2026-11-02T08:30",
+     "packs_in_store": 0,
+     "pallets_in_store": 0,
+     "pallets_loaded": 30,
+     "read": "/api/cold-store?run=demo-A&as_of=2026-11-02T08:30&lot=L263053A",
+     "stock_by_type": {
+      "blocked": 0,
+      "quality hold": 0,
+      "unrestricted": 0
+     }
+    },
+    {
+     "as_of": "2026-11-03T15:00",
+     "packs_in_store": 0,
+     "pallets_in_store": 0,
+     "pallets_loaded": 30,
+     "read": "/api/cold-store?run=demo-A&as_of=2026-11-03T15:00&lot=L263053A",
+     "stock_by_type": {
+      "blocked": 0,
+      "quality hold": 0,
+      "unrestricted": 0
+     }
+    }
+   ],
+   "pallets": [
+    {
+     "aisle": "F",
+     "bay": 32,
+     "bin": "COLD-F-32-1",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 1,
+     "packs": 1200,
+     "pallet_id": "P123005",
+     "sscc": "395210010001230056",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 32,
+     "bin": "COLD-F-32-2",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 2,
+     "packs": 1200,
+     "pallet_id": "P123006",
+     "sscc": "395210010001230063",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 32,
+     "bin": "COLD-F-32-3",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 3,
+     "packs": 1200,
+     "pallet_id": "P123007",
+     "sscc": "395210010001230070",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 32,
+     "bin": "COLD-F-32-4",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 4,
+     "packs": 1200,
+     "pallet_id": "P123008",
+     "sscc": "395210010001230087",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 33,
+     "bin": "COLD-F-33-1",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 1,
+     "packs": 1200,
+     "pallet_id": "P123009",
+     "sscc": "395210010001230094",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 33,
+     "bin": "COLD-F-33-2",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 2,
+     "packs": 1200,
+     "pallet_id": "P123010",
+     "sscc": "395210010001230100",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 33,
+     "bin": "COLD-F-33-3",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 3,
+     "packs": 1200,
+     "pallet_id": "P123011",
+     "sscc": "395210010001230117",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 33,
+     "bin": "COLD-F-33-4",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 4,
+     "packs": 1200,
+     "pallet_id": "P123012",
+     "sscc": "395210010001230124",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 34,
+     "bin": "COLD-F-34-1",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 1,
+     "packs": 1200,
+     "pallet_id": "P123013",
+     "sscc": "395210010001230131",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 34,
+     "bin": "COLD-F-34-2",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 2,
+     "packs": 1200,
+     "pallet_id": "P123014",
+     "sscc": "395210010001230148",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 34,
+     "bin": "COLD-F-34-3",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 3,
+     "packs": 1200,
+     "pallet_id": "P123015",
+     "sscc": "395210010001230155",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 34,
+     "bin": "COLD-F-34-4",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 4,
+     "packs": 1200,
+     "pallet_id": "P123016",
+     "sscc": "395210010001230162",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 35,
+     "bin": "COLD-F-35-1",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 1,
+     "packs": 1200,
+     "pallet_id": "P123017",
+     "sscc": "395210010001230179",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 35,
+     "bin": "COLD-F-35-2",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 2,
+     "packs": 1200,
+     "pallet_id": "P123018",
+     "sscc": "395210010001230186",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 35,
+     "bin": "COLD-F-35-3",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 3,
+     "packs": 1200,
+     "pallet_id": "P123019",
+     "sscc": "395210010001230193",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 35,
+     "bin": "COLD-F-35-4",
+     "cases": 60,
+     "customer_gln": "9521002000139",
+     "level": 4,
+     "packs": 1200,
+     "pallet_id": "P123020",
+     "sscc": "395210010001230209",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 36,
+     "bin": "COLD-F-36-1",
+     "cases": 23,
+     "customer_gln": "9521002000139",
+     "level": 1,
+     "packs": 460,
+     "pallet_id": "P123021",
+     "sscc": "395210010001230216",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:33",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-r4-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 36,
+     "bin": "COLD-F-36-2",
+     "cases": 60,
+     "customer_gln": "9521003000114",
+     "level": 2,
+     "packs": 1200,
+     "pallet_id": "P123022",
+     "sscc": "395210010001230223",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T04:39",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-w2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 36,
+     "bin": "COLD-F-36-3",
+     "cases": 60,
+     "customer_gln": "9521003000114",
+     "level": 3,
+     "packs": 1200,
+     "pallet_id": "P123023",
+     "sscc": "395210010001230230",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T04:39",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-w2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 36,
+     "bin": "COLD-F-36-4",
+     "cases": 60,
+     "customer_gln": "9521003000114",
+     "level": 4,
+     "packs": 1200,
+     "pallet_id": "P123024",
+     "sscc": "395210010001230247",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T04:39",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-w2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 37,
+     "bin": "COLD-F-37-1",
+     "cases": 60,
+     "customer_gln": "9521003000114",
+     "level": 1,
+     "packs": 1200,
+     "pallet_id": "P123025",
+     "sscc": "395210010001230254",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T04:39",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-w2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 37,
+     "bin": "COLD-F-37-2",
+     "cases": 6,
+     "customer_gln": "9521003000114",
+     "level": 2,
+     "packs": 120,
+     "pallet_id": "P123026",
+     "sscc": "395210010001230261",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T04:39",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-w2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 37,
+     "bin": "COLD-F-37-3",
+     "cases": 60,
+     "customer_gln": "9521004000113",
+     "level": 3,
+     "packs": 1200,
+     "pallet_id": "P123027",
+     "sscc": "395210010001230278",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:05",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-m2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 37,
+     "bin": "COLD-F-37-4",
+     "cases": 60,
+     "customer_gln": "9521004000113",
+     "level": 4,
+     "packs": 1200,
+     "pallet_id": "P123028",
+     "sscc": "395210010001230285",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:05",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-m2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 38,
+     "bin": "COLD-F-38-1",
+     "cases": 60,
+     "customer_gln": "9521004000113",
+     "level": 1,
+     "packs": 1200,
+     "pallet_id": "P123029",
+     "sscc": "395210010001230292",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:05",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-m2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 38,
+     "bin": "COLD-F-38-2",
+     "cases": 60,
+     "customer_gln": "9521004000113",
+     "level": 2,
+     "packs": 1200,
+     "pallet_id": "P123030",
+     "sscc": "395210010001230308",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:05",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-m2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 38,
+     "bin": "COLD-F-38-3",
+     "cases": 5,
+     "customer_gln": "9521004000113",
+     "level": 3,
+     "packs": 100,
+     "pallet_id": "P123031",
+     "sscc": "395210010001230315",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T06:05",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-m2-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 38,
+     "bin": "COLD-F-38-4",
+     "cases": 60,
+     "customer_gln": "9521005000105",
+     "level": 4,
+     "packs": 1200,
+     "pallet_id": "P123032",
+     "sscc": "395210010001230322",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T07:20",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-e-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 39,
+     "bin": "COLD-F-39-1",
+     "cases": 60,
+     "customer_gln": "9521005000105",
+     "level": 1,
+     "packs": 1200,
+     "pallet_id": "P123033",
+     "sscc": "395210010001230339",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T07:20",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-e-01"
+    },
+    {
+     "aisle": "F",
+     "bay": 39,
+     "bin": "COLD-F-39-2",
+     "cases": 44,
+     "customer_gln": "9521005000105",
+     "level": 2,
+     "packs": 880,
+     "pallet_id": "P123034",
+     "sscc": "395210010001230346",
+     "stock_type": "unrestricted",
+     "t_load_start": "2026-11-02T07:20",
+     "t_put_away": "2026-11-01T14:00",
+     "truck_id": "TR-26306-e-01"
+    }
+   ],
+   "pallets_as_of": "2026-11-01T20:00",
+   "pallets_read": "/api/cold-pallets?run=demo-A&as_of=2026-11-01T20:00"
+  },
+  "11_12_trucks_and_customers": {
+   "customers": [
+    {
+     "cases": 983,
+     "channel": "retailer",
+     "customer_gln": "9521002000139",
+     "name": "Retailer distribution centre Horsens",
+     "packs": 19660,
+     "pallets": 17,
+     "pallets_arrived": 17,
+     "place_id": "dc4",
+     "read": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+     "t_first_arrive": "2026-11-02T08:00",
+     "town": "Horsens"
+    },
+    {
+     "cases": 246,
+     "channel": "wholesaler",
+     "customer_gln": "9521003000114",
+     "name": "Wholesaler warehouse Aalborg",
+     "packs": 4920,
+     "pallets": 5,
+     "pallets_arrived": 5,
+     "place_id": "wh2",
+     "read": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+     "t_first_arrive": "2026-11-02T08:00",
+     "town": "Aalborg"
+    },
+    {
+     "cases": 245,
+     "channel": "manufacturer",
+     "customer_gln": "9521004000113",
+     "name": "Food manufacturer store Herning",
+     "packs": 4900,
+     "pallets": 5,
+     "pallets_arrived": 5,
+     "place_id": "cg2",
+     "read": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+     "t_first_arrive": "2026-11-02T08:00",
+     "town": "Herning"
+    },
+    {
+     "cases": 164,
+     "channel": "export",
+     "customer_gln": "9521005000105",
+     "name": "Importer",
+     "packs": 3280,
+     "pallets": 3,
+     "pallets_arrived": 0,
+     "place_id": "importer",
+     "read": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+     "t_first_arrive": "2026-11-05T07:55",
+     "town": null
+    }
+   ],
+   "trucks": [
+    {
+     "arrival_is_plan": false,
+     "channel": "wholesaler",
+     "customer_gln": "9521003000114",
+     "delivery_id": "DEL-TR-26306-w2-01",
+     "hero_lot_packs": 4920,
+     "hero_lot_pallet_ids": [
+      "P123022",
+      "P123023",
+      "P123024",
+      "P123025",
+      "P123026"
+     ],
+     "hero_lot_pallets": 5,
+     "place_id": "wh2",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-11-03T15:00&days=2",
+     "read_notice": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+     "t_arrive": "2026-11-02T08:00",
+     "t_depart": "2026-11-02T05:19",
+     "t_load_start": "2026-11-02T04:39",
+     "t_unload_end": "2026-11-02T08:31",
+     "truck_id": "TR-26306-w2-01",
+     "truck_packs_all_lots": 15920,
+     "truck_pallets_all_lots": 16
+    },
+    {
+     "arrival_is_plan": false,
+     "channel": "manufacturer",
+     "customer_gln": "9521004000113",
+     "delivery_id": "DEL-TR-26306-m2-01",
+     "hero_lot_packs": 4900,
+     "hero_lot_pallet_ids": [
+      "P123027",
+      "P123028",
+      "P123029",
+      "P123030",
+      "P123031"
+     ],
+     "hero_lot_pallets": 5,
+     "place_id": "cg2",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-11-03T15:00&days=2",
+     "read_notice": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+     "t_arrive": "2026-11-02T08:00",
+     "t_depart": "2026-11-02T06:45",
+     "t_load_start": "2026-11-02T06:05",
+     "t_unload_end": "2026-11-02T08:33",
+     "truck_id": "TR-26306-m2-01",
+     "truck_packs_all_lots": 18160,
+     "truck_pallets_all_lots": 18
+    },
+    {
+     "arrival_is_plan": false,
+     "channel": "retailer",
+     "customer_gln": "9521002000139",
+     "delivery_id": "DEL-TR-26306-r4-01",
+     "hero_lot_packs": 19660,
+     "hero_lot_pallet_ids": [
+      "P123005",
+      "P123006",
+      "P123007",
+      "P123008",
+      "P123009",
+      "P123010",
+      "P123011",
+      "P123012",
+      "P123013",
+      "P123014",
+      "P123015",
+      "P123016",
+      "P123017",
+      "P123018",
+      "P123019",
+      "P123020",
+      "P123021"
+     ],
+     "hero_lot_pallets": 17,
+     "place_id": "dc4",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-11-03T15:00&days=2",
+     "read_notice": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+     "t_arrive": "2026-11-02T08:00",
+     "t_depart": "2026-11-02T07:13",
+     "t_load_start": "2026-11-02T06:33",
+     "t_unload_end": "2026-11-02T08:47",
+     "truck_id": "TR-26306-r4-01",
+     "truck_packs_all_lots": 37240,
+     "truck_pallets_all_lots": 32
+    },
+    {
+     "arrival_is_plan": true,
+     "channel": "export",
+     "customer_gln": "9521005000105",
+     "delivery_id": "DEL-TR-26306-e-01",
+     "hero_lot_packs": 3280,
+     "hero_lot_pallet_ids": [
+      "P123032",
+      "P123033",
+      "P123034"
+     ],
+     "hero_lot_pallets": 3,
+     "place_id": "importer",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-11-03T15:00&days=2",
+     "read_notice": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+     "t_arrive": "2026-11-05T07:55",
+     "t_depart": "2026-11-02T08:00",
+     "t_load_start": "2026-11-02T07:20",
+     "t_unload_end": null,
+     "truck_id": "TR-26306-e-01",
+     "truck_packs_all_lots": 25160,
+     "truck_pallets_all_lots": 24
+    }
+   ]
+  },
+  "1_2_farms_and_tankers": {
+   "farms": [
+    {
+     "farm_id": "F-0101",
+     "herd_size": 419,
+     "lat": 55.56543,
+     "lon": 9.14317,
+     "municipality": "Vejen Kommune",
+     "name": "Bække farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0101",
+       "litres": 24199,
+       "run_id": "T-1058/2026-09-19/1",
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T04:33",
+       "temp_c": 3.2
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R13",
+     "village": "Bække"
+    },
+    {
+     "farm_id": "F-0102",
+     "herd_size": 356,
+     "lat": 55.60224,
+     "lon": 9.48577,
+     "municipality": "Vejle Kommune",
+     "name": "Fredsted farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0102",
+       "litres": 20548,
+       "run_id": "T-1064/2026-09-19/1",
+       "stop_no": 2,
+       "t_pickup": "2026-09-19T04:42",
+       "temp_c": 3.4
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R17",
+     "village": "Fredsted"
+    },
+    {
+     "farm_id": "F-0113",
+     "herd_size": 127,
+     "lat": 55.38705,
+     "lon": 9.57767,
+     "municipality": "Kolding Kommune",
+     "name": "Hejls farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0113",
+       "litres": 7259,
+       "run_id": "T-1031/2026-09-19/1",
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T03:24",
+       "temp_c": 4.0
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R01",
+     "village": "Hejls"
+    },
+    {
+     "farm_id": "F-0118",
+     "herd_size": 179,
+     "lat": 55.39358,
+     "lon": 9.48284,
+     "municipality": "Kolding Kommune",
+     "name": "Taps farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0118",
+       "litres": 9505,
+       "run_id": "T-1034/2026-09-19/1",
+       "stop_no": 2,
+       "t_pickup": "2026-09-19T04:01",
+       "temp_c": 3.3
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R03",
+     "village": "Taps"
+    },
+    {
+     "farm_id": "F-0123",
+     "herd_size": 189,
+     "lat": 55.58022,
+     "lon": 9.49037,
+     "municipality": "Kolding Kommune",
+     "name": "Viuf farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0123",
+       "litres": 11423,
+       "run_id": "T-1064/2026-09-19/1",
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T04:19",
+       "temp_c": 4.6
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R17",
+     "village": "Viuf"
+    },
+    {
+     "farm_id": "F-0124",
+     "herd_size": 426,
+     "lat": 55.67389,
+     "lon": 9.39649,
+     "municipality": "Vejle Kommune",
+     "name": "Vingsted farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0124",
+       "litres": 24747,
+       "run_id": "T-1069/2026-09-19/1",
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T04:51",
+       "temp_c": 4.3
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R21",
+     "village": "Vingsted"
+    },
+    {
+     "farm_id": "F-0127",
+     "herd_size": 419,
+     "lat": 55.41034,
+     "lon": 9.37982,
+     "municipality": "Kolding Kommune",
+     "name": "Ødis farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0127",
+       "litres": 22438,
+       "run_id": "T-1042/2026-09-19/1",
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T03:55",
+       "temp_c": 3.2
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R07",
+     "village": "Ødis"
+    },
+    {
+     "farm_id": "F-0131",
+     "herd_size": 177,
+     "lat": 55.35599,
+     "lon": 9.49214,
+     "municipality": "Kolding Kommune",
+     "name": "Christiansfeld farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0131",
+       "litres": 9729,
+       "run_id": "T-1031/2026-09-19/1",
+       "stop_no": 3,
+       "t_pickup": "2026-09-19T04:05",
+       "temp_c": 3.5
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R01",
+     "village": "Christiansfeld"
+    },
+    {
+     "farm_id": "F-0142",
+     "herd_size": 171,
+     "lat": 55.35,
+     "lon": 9.52128,
+     "municipality": "Kolding Kommune",
+     "name": "Aller farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0142",
+       "litres": 8949,
+       "run_id": "T-1031/2026-09-19/1",
+       "stop_no": 2,
+       "t_pickup": "2026-09-19T03:46",
+       "temp_c": 3.2
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R01",
+     "village": "Aller"
+    },
+    {
+     "farm_id": "F-0143",
+     "herd_size": 352,
+     "lat": 55.46245,
+     "lon": 9.56357,
+     "municipality": "Kolding Kommune",
+     "name": "Sdr. Bjert farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0143",
+       "litres": 17979,
+       "run_id": "T-1034/2026-09-19/1",
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T03:22",
+       "temp_c": 3.3
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R03",
+     "village": "Sdr. Bjert"
+    },
+    {
+     "farm_id": "F-0156",
+     "herd_size": 104,
+     "lat": 55.41508,
+     "lon": 9.14344,
+     "municipality": "Vejen Kommune",
+     "name": "Skodborg farm 1",
+     "pickups": [
+      {
+       "farm_id": "F-0156",
+       "litres": 6239,
+       "run_id": "T-1042/2026-09-19/1",
+       "stop_no": 2,
+       "t_pickup": "2026-09-19T04:47",
+       "temp_c": 4.3
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R07",
+     "village": "Skodborg"
+    },
+    {
+     "farm_id": "F-0165",
+     "herd_size": 508,
+     "lat": 55.35249,
+     "lon": 9.35304,
+     "municipality": "Kolding Kommune",
+     "name": "Stepping farm 2",
+     "pickups": [
+      {
+       "farm_id": "F-0165",
+       "litres": 32349,
+       "run_id": "T-1040/2026-09-19/1",
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T03:55",
+       "temp_c": 4.4
+      }
+     ],
+     "read": "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+     "round_id": "R05",
+     "village": "Stepping"
+    }
+   ],
+   "tanker_runs": [
+    {
+     "bay": 2,
+     "intake_tests": [
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T04:58",
+       "test": "temperature",
+       "test_id": "T-1031/2026-09-19/1/2",
+       "unit": "C",
+       "value": 4.6
+      },
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T04:59",
+       "test": "acidity",
+       "test_id": "T-1031/2026-09-19/1/3",
+       "unit": "SH",
+       "value": 6.7
+      },
+      {
+       "result": "normal",
+       "t_tested": "2026-09-19T05:00",
+       "test": "sensory",
+       "test_id": "T-1031/2026-09-19/1/4",
+       "unit": null,
+       "value": null
+      },
+      {
+       "result": "negative",
+       "t_tested": "2026-09-19T05:02",
+       "test": "antibiotic",
+       "test_id": "T-1031/2026-09-19/1/1",
+       "unit": null,
+       "value": null
+      }
+     ],
+     "intake_tests_all_passed": true,
+     "litres": 25937,
+     "read_lab": "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "route": "R01",
+     "run_id": "T-1031/2026-09-19/1",
+     "source": {
+      "record": "T-1031/2026-09-19/1",
+      "table": "mc_tanker_runs"
+     },
+     "stops": [
+      {
+       "farm_id": "F-0113",
+       "litres": 7259,
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T03:24",
+       "temp_c": 4.0
+      },
+      {
+       "farm_id": "F-0142",
+       "litres": 8949,
+       "stop_no": 2,
+       "t_pickup": "2026-09-19T03:46",
+       "temp_c": 3.2
+      },
+      {
+       "farm_id": "F-0131",
+       "litres": 9729,
+       "stop_no": 3,
+       "t_pickup": "2026-09-19T04:05",
+       "temp_c": 3.5
+      }
+     ],
+     "t_arrive": "2026-09-19T04:54",
+     "t_depart": "2026-09-19T03:00",
+     "t_unload_end": "2026-09-19T05:33",
+     "tanker_id": "T-1031",
+     "tests_before_unload_end": true
+    },
+    {
+     "bay": 1,
+     "intake_tests": [
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T04:49",
+       "test": "temperature",
+       "test_id": "T-1034/2026-09-19/1/2",
+       "unit": "C",
+       "value": 4.6
+      },
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T04:50",
+       "test": "acidity",
+       "test_id": "T-1034/2026-09-19/1/3",
+       "unit": "SH",
+       "value": 6.7
+      },
+      {
+       "result": "normal",
+       "t_tested": "2026-09-19T04:51",
+       "test": "sensory",
+       "test_id": "T-1034/2026-09-19/1/4",
+       "unit": null,
+       "value": null
+      },
+      {
+       "result": "negative",
+       "t_tested": "2026-09-19T04:53",
+       "test": "antibiotic",
+       "test_id": "T-1034/2026-09-19/1/1",
+       "unit": null,
+       "value": null
+      }
+     ],
+     "intake_tests_all_passed": true,
+     "litres": 27484,
+     "read_lab": "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "route": "R03",
+     "run_id": "T-1034/2026-09-19/1",
+     "source": {
+      "record": "T-1034/2026-09-19/1",
+      "table": "mc_tanker_runs"
+     },
+     "stops": [
+      {
+       "farm_id": "F-0143",
+       "litres": 17979,
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T03:22",
+       "temp_c": 3.3
+      },
+      {
+       "farm_id": "F-0118",
+       "litres": 9505,
+       "stop_no": 2,
+       "t_pickup": "2026-09-19T04:01",
+       "temp_c": 3.3
+      }
+     ],
+     "t_arrive": "2026-09-19T04:45",
+     "t_depart": "2026-09-19T03:08",
+     "t_unload_end": "2026-09-19T05:26",
+     "tanker_id": "T-1034",
+     "tests_before_unload_end": true
+    },
+    {
+     "bay": 1,
+     "intake_tests": [
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T05:20",
+       "test": "temperature",
+       "test_id": "T-1040/2026-09-19/1/2",
+       "unit": "C",
+       "value": 4.6
+      },
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T05:21",
+       "test": "acidity",
+       "test_id": "T-1040/2026-09-19/1/3",
+       "unit": "SH",
+       "value": 6.7
+      },
+      {
+       "result": "normal",
+       "t_tested": "2026-09-19T05:22",
+       "test": "sensory",
+       "test_id": "T-1040/2026-09-19/1/4",
+       "unit": null,
+       "value": null
+      },
+      {
+       "result": "negative",
+       "t_tested": "2026-09-19T05:24",
+       "test": "antibiotic",
+       "test_id": "T-1040/2026-09-19/1/1",
+       "unit": null,
+       "value": null
+      }
+     ],
+     "intake_tests_all_passed": true,
+     "litres": 32349,
+     "read_lab": "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "route": "R05",
+     "run_id": "T-1040/2026-09-19/1",
+     "source": {
+      "record": "T-1040/2026-09-19/1",
+      "table": "mc_tanker_runs"
+     },
+     "stops": [
+      {
+       "farm_id": "F-0165",
+       "litres": 32349,
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T03:55",
+       "temp_c": 4.4
+      }
+     ],
+     "t_arrive": "2026-09-19T05:16",
+     "t_depart": "2026-09-19T03:16",
+     "t_unload_end": "2026-09-19T06:12",
+     "tanker_id": "T-1040",
+     "tests_before_unload_end": true
+    },
+    {
+     "bay": 1,
+     "intake_tests": [
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T05:53",
+       "test": "temperature",
+       "test_id": "T-1042/2026-09-19/1/2",
+       "unit": "C",
+       "value": 4.6
+      },
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T05:54",
+       "test": "acidity",
+       "test_id": "T-1042/2026-09-19/1/3",
+       "unit": "SH",
+       "value": 6.7
+      },
+      {
+       "result": "normal",
+       "t_tested": "2026-09-19T05:55",
+       "test": "sensory",
+       "test_id": "T-1042/2026-09-19/1/4",
+       "unit": null,
+       "value": null
+      },
+      {
+       "result": "negative",
+       "t_tested": "2026-09-19T05:57",
+       "test": "antibiotic",
+       "test_id": "T-1042/2026-09-19/1/1",
+       "unit": null,
+       "value": null
+      }
+     ],
+     "intake_tests_all_passed": true,
+     "litres": 28677,
+     "read_lab": "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "route": "R07",
+     "run_id": "T-1042/2026-09-19/1",
+     "source": {
+      "record": "T-1042/2026-09-19/1",
+      "table": "mc_tanker_runs"
+     },
+     "stops": [
+      {
+       "farm_id": "F-0127",
+       "litres": 22438,
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T03:55",
+       "temp_c": 3.2
+      },
+      {
+       "farm_id": "F-0156",
+       "litres": 6239,
+       "stop_no": 2,
+       "t_pickup": "2026-09-19T04:47",
+       "temp_c": 4.3
+      }
+     ],
+     "t_arrive": "2026-09-19T05:49",
+     "t_depart": "2026-09-19T03:24",
+     "t_unload_end": "2026-09-19T06:54",
+     "tanker_id": "T-1042",
+     "tests_before_unload_end": true
+    },
+    {
+     "bay": 2,
+     "intake_tests": [
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T05:55",
+       "test": "temperature",
+       "test_id": "T-1058/2026-09-19/1/2",
+       "unit": "C",
+       "value": 4.6
+      },
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T05:56",
+       "test": "acidity",
+       "test_id": "T-1058/2026-09-19/1/3",
+       "unit": "SH",
+       "value": 6.7
+      },
+      {
+       "result": "normal",
+       "t_tested": "2026-09-19T05:57",
+       "test": "sensory",
+       "test_id": "T-1058/2026-09-19/1/4",
+       "unit": null,
+       "value": null
+      },
+      {
+       "result": "negative",
+       "t_tested": "2026-09-19T05:59",
+       "test": "antibiotic",
+       "test_id": "T-1058/2026-09-19/1/1",
+       "unit": null,
+       "value": null
+      }
+     ],
+     "intake_tests_all_passed": true,
+     "litres": 24199,
+     "read_lab": "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "route": "R13",
+     "run_id": "T-1058/2026-09-19/1",
+     "source": {
+      "record": "T-1058/2026-09-19/1",
+      "table": "mc_tanker_runs"
+     },
+     "stops": [
+      {
+       "farm_id": "F-0101",
+       "litres": 24199,
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T04:33",
+       "temp_c": 3.2
+      }
+     ],
+     "t_arrive": "2026-09-19T05:51",
+     "t_depart": "2026-09-19T03:48",
+     "t_unload_end": "2026-09-19T06:56",
+     "tanker_id": "T-1058",
+     "tests_before_unload_end": true
+    },
+    {
+     "bay": 2,
+     "intake_tests": [
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T05:33",
+       "test": "temperature",
+       "test_id": "T-1064/2026-09-19/1/2",
+       "unit": "C",
+       "value": 4.6
+      },
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T05:34",
+       "test": "acidity",
+       "test_id": "T-1064/2026-09-19/1/3",
+       "unit": "SH",
+       "value": 6.7
+      },
+      {
+       "result": "normal",
+       "t_tested": "2026-09-19T05:35",
+       "test": "sensory",
+       "test_id": "T-1064/2026-09-19/1/4",
+       "unit": null,
+       "value": null
+      },
+      {
+       "result": "negative",
+       "t_tested": "2026-09-19T05:37",
+       "test": "antibiotic",
+       "test_id": "T-1064/2026-09-19/1/1",
+       "unit": null,
+       "value": null
+      }
+     ],
+     "intake_tests_all_passed": true,
+     "litres": 31971,
+     "read_lab": "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "route": "R17",
+     "run_id": "T-1064/2026-09-19/1",
+     "source": {
+      "record": "T-1064/2026-09-19/1",
+      "table": "mc_tanker_runs"
+     },
+     "stops": [
+      {
+       "farm_id": "F-0123",
+       "litres": 11423,
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T04:19",
+       "temp_c": 4.6
+      },
+      {
+       "farm_id": "F-0102",
+       "litres": 20548,
+       "stop_no": 2,
+       "t_pickup": "2026-09-19T04:42",
+       "temp_c": 3.4
+      }
+     ],
+     "t_arrive": "2026-09-19T05:29",
+     "t_depart": "2026-09-19T04:04",
+     "t_unload_end": "2026-09-19T06:19",
+     "tanker_id": "T-1064",
+     "tests_before_unload_end": true
+    },
+    {
+     "bay": 1,
+     "intake_tests": [
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T06:00",
+       "test": "temperature",
+       "test_id": "T-1069/2026-09-19/1/2",
+       "unit": "C",
+       "value": 4.6
+      },
+      {
+       "result": "passed",
+       "t_tested": "2026-09-19T06:01",
+       "test": "acidity",
+       "test_id": "T-1069/2026-09-19/1/3",
+       "unit": "SH",
+       "value": 6.7
+      },
+      {
+       "result": "normal",
+       "t_tested": "2026-09-19T06:02",
+       "test": "sensory",
+       "test_id": "T-1069/2026-09-19/1/4",
+       "unit": null,
+       "value": null
+      },
+      {
+       "result": "negative",
+       "t_tested": "2026-09-19T06:04",
+       "test": "antibiotic",
+       "test_id": "T-1069/2026-09-19/1/1",
+       "unit": null,
+       "value": null
+      }
+     ],
+     "intake_tests_all_passed": true,
+     "litres": 24747,
+     "read_lab": "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "read_moves": "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1",
+     "route": "R21",
+     "run_id": "T-1069/2026-09-19/1",
+     "source": {
+      "record": "T-1069/2026-09-19/1",
+      "table": "mc_tanker_runs"
+     },
+     "stops": [
+      {
+       "farm_id": "F-0124",
+       "litres": 24747,
+       "stop_no": 1,
+       "t_pickup": "2026-09-19T04:51",
+       "temp_c": 4.3
+      }
+     ],
+     "t_arrive": "2026-09-19T05:56",
+     "t_depart": "2026-09-19T04:20",
+     "t_unload_end": "2026-09-19T07:32",
+     "tanker_id": "T-1069",
+     "tests_before_unload_end": true
+    }
+   ]
+  },
+  "3_4_reception": {
+   "note": "bay and times are in each tanker run; the tests are in its intake_tests",
+   "read_lab": "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+   "read_moves": "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1"
+  },
+  "5_silo": {
+   "draws_for_this_lot_from_trace": [
+    {
+     "litres": 19275.0,
+     "make_lot_id": "M2665-55",
+     "source_table": "mes_silo_draws",
+     "t_event": "2026-09-20T08:30",
+     "t_recorded": "2026-09-20T08:59"
+    },
+    {
+     "litres": 19247.0,
+     "make_lot_id": "M2665-56",
+     "source_table": "mes_silo_draws",
+     "t_event": "2026-09-20T08:45",
+     "t_recorded": "2026-09-20T09:14"
+    },
+    {
+     "litres": 18980.0,
+     "make_lot_id": "M2665-57",
+     "source_table": "mes_silo_draws",
+     "t_event": "2026-09-20T10:45",
+     "t_recorded": "2026-09-20T11:14"
+    }
+   ],
+   "draws_litres_sum_for_this_lot": 57502.0,
+   "litres_total_recorded": 195364.0,
+   "read_trace": "/api/trace?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+   "receipts_from_trace": [
+    {
+     "litres": 25937.0,
+     "run_id": "T-1031/2026-09-19/1",
+     "source_table": "mc_silo_receipts",
+     "t_event": "2026-09-19T04:54",
+     "t_recorded": "2026-09-19T05:33"
+    },
+    {
+     "litres": 27484.0,
+     "run_id": "T-1034/2026-09-19/1",
+     "source_table": "mc_silo_receipts",
+     "t_event": "2026-09-19T04:45",
+     "t_recorded": "2026-09-19T05:26"
+    },
+    {
+     "litres": 32349.0,
+     "run_id": "T-1040/2026-09-19/1",
+     "source_table": "mc_silo_receipts",
+     "t_event": "2026-09-19T05:26",
+     "t_recorded": "2026-09-19T06:12"
+    },
+    {
+     "litres": 28677.0,
+     "run_id": "T-1042/2026-09-19/1",
+     "source_table": "mc_silo_receipts",
+     "t_event": "2026-09-19T06:12",
+     "t_recorded": "2026-09-19T06:54"
+    },
+    {
+     "litres": 24199.0,
+     "run_id": "T-1058/2026-09-19/1",
+     "source_table": "mc_silo_receipts",
+     "t_event": "2026-09-19T06:19",
+     "t_recorded": "2026-09-19T06:56"
+    },
+    {
+     "litres": 31971.0,
+     "run_id": "T-1064/2026-09-19/1",
+     "source_table": "mc_silo_receipts",
+     "t_event": "2026-09-19T05:33",
+     "t_recorded": "2026-09-19T06:19"
+    },
+    {
+     "litres": 24747.0,
+     "run_id": "T-1069/2026-09-19/1",
+     "source_table": "mc_silo_receipts",
+     "t_event": "2026-09-19T06:54",
+     "t_recorded": "2026-09-19T07:32"
+    }
+   ],
+   "receipts_litres_sum": 195364.0,
+   "silo_id": "SILO-1",
+   "silo_lot_id": "RM-260919-S1",
+   "silos_read": {
+    "available": true,
+    "data": {
+     "days": null,
+     "draws": [
+      {
+       "draw_id": "M2665-49/1",
+       "litres": 16980,
+       "make_lot_id": "M2665-49",
+       "order_no": "MAKE/M2665-49",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-49/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T07:26",
+       "t_recorded": "2026-09-20T07:26",
+       "t_start": "2026-09-20T07:00"
+      },
+      {
+       "draw_id": "M2665-50/1",
+       "litres": 16951,
+       "make_lot_id": "M2665-50",
+       "order_no": "MAKE/M2665-50",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-50/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T07:41",
+       "t_recorded": "2026-09-20T07:41",
+       "t_start": "2026-09-20T07:15"
+      },
+      {
+       "draw_id": "M2665-51/1",
+       "litres": 16961,
+       "make_lot_id": "M2665-51",
+       "order_no": "MAKE/M2665-51",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-51/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T07:56",
+       "t_recorded": "2026-09-20T07:56",
+       "t_start": "2026-09-20T07:30"
+      },
+      {
+       "draw_id": "M2665-52/1",
+       "litres": 19161,
+       "make_lot_id": "M2665-52",
+       "order_no": "MAKE/M2665-52",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-52/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T08:14",
+       "t_recorded": "2026-09-20T08:14",
+       "t_start": "2026-09-20T07:45"
+      },
+      {
+       "draw_id": "M2665-53/1",
+       "litres": 18808,
+       "make_lot_id": "M2665-53",
+       "order_no": "MAKE/M2665-53",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-53/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T08:29",
+       "t_recorded": "2026-09-20T08:29",
+       "t_start": "2026-09-20T08:00"
+      },
+      {
+       "draw_id": "M2665-54/1",
+       "litres": 19085,
+       "make_lot_id": "M2665-54",
+       "order_no": "MAKE/M2665-54",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-54/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T08:44",
+       "t_recorded": "2026-09-20T08:44",
+       "t_start": "2026-09-20T08:15"
+      },
+      {
+       "draw_id": "M2665-55/1",
+       "litres": 19275,
+       "make_lot_id": "M2665-55",
+       "order_no": "MAKE/M2665-55",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-55/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T08:59",
+       "t_recorded": "2026-09-20T08:59",
+       "t_start": "2026-09-20T08:30"
+      },
+      {
+       "draw_id": "M2665-56/1",
+       "litres": 19247,
+       "make_lot_id": "M2665-56",
+       "order_no": "MAKE/M2665-56",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-56/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T09:14",
+       "t_recorded": "2026-09-20T09:14",
+       "t_start": "2026-09-20T08:45"
+      },
+      {
+       "draw_id": "M2665-57/1",
+       "litres": 18980,
+       "make_lot_id": "M2665-57",
+       "order_no": "MAKE/M2665-57",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-57/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T11:14",
+       "t_recorded": "2026-09-20T11:14",
+       "t_start": "2026-09-20T10:45"
+      },
+      {
+       "draw_id": "M2665-58/1",
+       "litres": 17828,
+       "make_lot_id": "M2665-58",
+       "order_no": "MAKE/M2665-58",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-58/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T11:27",
+       "t_recorded": "2026-09-20T11:27",
+       "t_start": "2026-09-20T11:00"
+      },
+      {
+       "draw_id": "M2665-59/1",
+       "litres": 12088,
+       "make_lot_id": "M2665-59",
+       "order_no": "MAKE/M2665-59",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "M2665-59/1",
+       "source_table": "mes_silo_draws",
+       "t_end": "2026-09-20T11:34",
+       "t_recorded": "2026-09-20T11:34",
+       "t_start": "2026-09-20T11:15"
+      }
+     ],
+     "from": null,
+     "gaps": [
+      "no record or master holds a silo's capacity: it is not given (the engine's assumption is silos.capacity_litres in the assumptions read)"
+     ],
+     "level_reason": "The silo's current lot is its latest mes_silo_lots row with t_recorded_start <= as_of, if its emptying is not recorded at as_of (t_recorded_end null or later); else the silo is empty (0 L, no lot). Level = litres of that lot's mc_silo_receipts recorded at or before as_of less litres of its mes_silo_draws recorded at or before as_of. A receipt is recorded when its unloading ends and a draw when it ends: the level steps at those times. The window (days) does not change it.",
+     "receipts": [
+      {
+       "litres": 27484,
+       "receipt_id": "T-1034/2026-09-19/1",
+       "run_id": "T-1034/2026-09-19/1",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "T-1034/2026-09-19/1",
+       "source_table": "mc_silo_receipts",
+       "t_end": "2026-09-19T05:26",
+       "t_recorded": "2026-09-19T05:26",
+       "t_start": "2026-09-19T04:45",
+       "tanker_id": "T-1034"
+      },
+      {
+       "litres": 25937,
+       "receipt_id": "T-1031/2026-09-19/1",
+       "run_id": "T-1031/2026-09-19/1",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "T-1031/2026-09-19/1",
+       "source_table": "mc_silo_receipts",
+       "t_end": "2026-09-19T05:33",
+       "t_recorded": "2026-09-19T05:33",
+       "t_start": "2026-09-19T04:54",
+       "tanker_id": "T-1031"
+      },
+      {
+       "litres": 32349,
+       "receipt_id": "T-1040/2026-09-19/1",
+       "run_id": "T-1040/2026-09-19/1",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "T-1040/2026-09-19/1",
+       "source_table": "mc_silo_receipts",
+       "t_end": "2026-09-19T06:12",
+       "t_recorded": "2026-09-19T06:12",
+       "t_start": "2026-09-19T05:26",
+       "tanker_id": "T-1040"
+      },
+      {
+       "litres": 31971,
+       "receipt_id": "T-1064/2026-09-19/1",
+       "run_id": "T-1064/2026-09-19/1",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "T-1064/2026-09-19/1",
+       "source_table": "mc_silo_receipts",
+       "t_end": "2026-09-19T06:19",
+       "t_recorded": "2026-09-19T06:19",
+       "t_start": "2026-09-19T05:33",
+       "tanker_id": "T-1064"
+      },
+      {
+       "litres": 28677,
+       "receipt_id": "T-1042/2026-09-19/1",
+       "run_id": "T-1042/2026-09-19/1",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "T-1042/2026-09-19/1",
+       "source_table": "mc_silo_receipts",
+       "t_end": "2026-09-19T06:54",
+       "t_recorded": "2026-09-19T06:54",
+       "t_start": "2026-09-19T06:12",
+       "tanker_id": "T-1042"
+      },
+      {
+       "litres": 24199,
+       "receipt_id": "T-1058/2026-09-19/1",
+       "run_id": "T-1058/2026-09-19/1",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "T-1058/2026-09-19/1",
+       "source_table": "mc_silo_receipts",
+       "t_end": "2026-09-19T06:56",
+       "t_recorded": "2026-09-19T06:56",
+       "t_start": "2026-09-19T06:19",
+       "tanker_id": "T-1058"
+      },
+      {
+       "litres": 24747,
+       "receipt_id": "T-1069/2026-09-19/1",
+       "run_id": "T-1069/2026-09-19/1",
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "T-1069/2026-09-19/1",
+       "source_table": "mc_silo_receipts",
+       "t_end": "2026-09-19T07:32",
+       "t_recorded": "2026-09-19T07:32",
+       "t_start": "2026-09-19T06:54",
+       "tanker_id": "T-1069"
+      }
+     ],
+     "silo_lot": "RM-260919-S1",
+     "silo_lots": [
+      {
+       "clean_cycle_id": "SILO-CIP/RM-260919-S1",
+       "collection_date": "2026-09-19",
+       "litres_in": 195364,
+       "litres_out": 195364,
+       "silo_id": "SILO-1",
+       "silo_lot_id": "RM-260919-S1",
+       "source_record_id": "RM-260919-S1",
+       "source_table": "mes_silo_lots",
+       "t_emptied": "2026-09-20T11:34",
+       "t_first_in": "2026-09-19T04:45",
+       "t_recorded": "2026-09-20T11:34"
+      }
+     ],
+     "silos": [
+      {
+       "draws_in_window": 11,
+       "level_basis": "calculated",
+       "level_litres": 0,
+       "receipts_in_window": 7,
+       "silo_id": "SILO-1",
+       "silo_lot_id": null
+      },
+      {
+       "draws_in_window": 0,
+       "level_basis": "calculated",
+       "level_litres": 0,
+       "receipts_in_window": 0,
+       "silo_id": "SILO-2",
+       "silo_lot_id": null
+      },
+      {
+       "draws_in_window": 0,
+       "level_basis": "calculated",
+       "level_litres": 0,
+       "receipts_in_window": 0,
+       "silo_id": "SILO-3",
+       "silo_lot_id": null
+      },
+      {
+       "draws_in_window": 0,
+       "level_basis": "calculated",
+       "level_litres": 174602,
+       "receipts_in_window": 0,
+       "silo_id": "SILO-4",
+       "silo_lot_id": "RM-260920-S4"
+      },
+      {
+       "draws_in_window": 0,
+       "level_basis": "calculated",
+       "level_litres": 188842,
+       "receipts_in_window": 0,
+       "silo_id": "SILO-5",
+       "silo_lot_id": "RM-260920-S5"
+      },
+      {
+       "draws_in_window": 0,
+       "level_basis": "calculated",
+       "level_litres": 109388,
+       "receipts_in_window": 0,
+       "silo_id": "SILO-6",
+       "silo_lot_id": "RM-260920-S6"
+      }
+     ],
+     "to": "2026-09-20T23:59"
+    },
+    "note": null,
+    "path": "/api/silos?run=demo-A&as_of=2026-09-20T23:59&silo_lot=RM-260919-S1"
+   },
+   "t_event": "2026-09-19T04:45",
+   "t_recorded": "2026-09-20T11:34"
+  },
+  "6_7_pasteurisation_and_vats": {
+   "make_lots": [
+    {
+     "kg": 1940,
+     "litres": 19275,
+     "make_lot_id": "M2665-55",
+     "pasteurisation": {
+      "checked_by_role": "process operator",
+      "flow_diversions": 0,
+      "hold_limit_s": 15.0,
+      "hold_s": 16.0,
+      "litres": 19275,
+      "pasteuriser_id": "PAST-1",
+      "record_id": "PAST-1/M2665-55",
+      "result": "passed",
+      "t_end": "2026-09-20T08:59",
+      "t_start": "2026-09-20T08:30",
+      "temp_limit_c": 72.0,
+      "temp_max_c": 73.1,
+      "temp_min_c": 72.6,
+      "vat_id": "VAT-7"
+     },
+     "product": "Semi-hard cheese",
+     "read": "/api/dairy?run=demo-A&as_of=2026-09-20T23:59&days=2",
+     "silo_draw_litres": 19275.0,
+     "silo_draw_t_event": "2026-09-20T08:30",
+     "t_end": "2026-09-20T11:00",
+     "t_milk_end": "2026-09-20T08:59",
+     "t_milk_start": "2026-09-20T08:30",
+     "t_start": "2026-09-20T08:30",
+     "vat_id": "VAT-7"
+    },
+    {
+     "kg": 1940,
+     "litres": 19247,
+     "make_lot_id": "M2665-56",
+     "pasteurisation": {
+      "checked_by_role": "process operator",
+      "flow_diversions": 0,
+      "hold_limit_s": 15.0,
+      "hold_s": 16.0,
+      "litres": 19247,
+      "pasteuriser_id": "PAST-2",
+      "record_id": "PAST-2/M2665-56",
+      "result": "passed",
+      "t_end": "2026-09-20T09:14",
+      "t_start": "2026-09-20T08:45",
+      "temp_limit_c": 72.0,
+      "temp_max_c": 73.4,
+      "temp_min_c": 72.9,
+      "vat_id": "VAT-8"
+     },
+     "product": "Semi-hard cheese",
+     "read": "/api/dairy?run=demo-A&as_of=2026-09-20T23:59&days=2",
+     "silo_draw_litres": 19247.0,
+     "silo_draw_t_event": "2026-09-20T08:45",
+     "t_end": "2026-09-20T11:15",
+     "t_milk_end": "2026-09-20T09:14",
+     "t_milk_start": "2026-09-20T08:45",
+     "t_start": "2026-09-20T08:45",
+     "vat_id": "VAT-8"
+    },
+    {
+     "kg": 1910,
+     "litres": 18980,
+     "make_lot_id": "M2665-57",
+     "pasteurisation": {
+      "checked_by_role": "process operator",
+      "flow_diversions": 0,
+      "hold_limit_s": 15.0,
+      "hold_s": 16.0,
+      "litres": 18980,
+      "pasteuriser_id": "PAST-1",
+      "record_id": "PAST-1/M2665-57",
+      "result": "passed",
+      "t_end": "2026-09-20T11:14",
+      "t_start": "2026-09-20T10:45",
+      "temp_limit_c": 72.0,
+      "temp_max_c": 73.1,
+      "temp_min_c": 72.6,
+      "vat_id": "VAT-1"
+     },
+     "product": "Semi-hard cheese",
+     "read": "/api/dairy?run=demo-A&as_of=2026-09-20T23:59&days=2",
+     "silo_draw_litres": 18980.0,
+     "silo_draw_t_event": "2026-09-20T10:45",
+     "t_end": "2026-09-20T13:15",
+     "t_milk_end": "2026-09-20T11:14",
+     "t_milk_start": "2026-09-20T10:45",
+     "t_start": "2026-09-20T10:45",
+     "vat_id": "VAT-1"
+    }
+   ]
+  },
+  "8_ripening": {
+   "basis": "calculated from the records (make orders completed, not yet scanned into a pack run)",
+   "days_basis": "arithmetic on two recorded times (make order t_end to pack run t_start)",
+   "days_make_end_to_pack_start": [
+    {
+     "days": 41.8,
+     "make_lot_id": "M2665-55"
+    },
+    {
+     "days": 41.8,
+     "make_lot_id": "M2665-56"
+    },
+    {
+     "days": 41.7,
+     "make_lot_id": "M2665-57"
+    }
+   ],
+   "not_recorded": "brine bath, ripening room, weight lost while ripening",
+   "plant_wide_kg_at_make_day_end": 1946980,
+   "plant_wide_make_lots_at_make_day_end": 1008,
+   "read_make_day": "/api/dairy?run=demo-A&as_of=2026-09-20T23:59&days=2"
+  },
+  "9_pack_run": {
+   "cleaning_sheet": {
+    "cleans_on_run_day_and_after": [
+     {
+      "clean_id": "2026-11-01/SL-3/short",
+      "clean_type": "short",
+      "cut_short": false,
+      "t_end": "2026-11-01T14:28",
+      "t_start": "2026-11-01T14:10"
+     },
+     {
+      "clean_id": "2026-11-01/SL-3/daily_full",
+      "clean_type": "daily_full",
+      "cut_short": false,
+      "t_end": "2026-11-01T23:50",
+      "t_start": "2026-11-01T22:45"
+     },
+     {
+      "clean_id": "2026-11-02/SL-3/short",
+      "clean_type": "short",
+      "cut_short": false,
+      "t_end": "2026-11-02T14:27",
+      "t_start": "2026-11-02T14:10"
+     },
+     {
+      "clean_id": "2026-11-02/SL-3/daily_full",
+      "clean_type": "daily_full",
+      "cut_short": false,
+      "t_end": "2026-11-03T00:15",
+      "t_start": "2026-11-02T22:45"
+     },
+     {
+      "clean_id": "2026-11-03/SL-3/short",
+      "clean_type": "short",
+      "cut_short": false,
+      "t_end": "2026-11-03T14:28",
+      "t_start": "2026-11-03T14:10"
+     }
+    ],
+    "last_deep_clean_before_swab": {
+     "check_swabs": [
+      {
+       "result": "not_detected",
+       "sample_id": "S-26-1119",
+       "site": "blade"
+      },
+      {
+       "result": "not_detected",
+       "sample_id": "S-26-1120",
+       "site": "infeed belt"
+      },
+      {
+       "result": "not_detected",
+       "sample_id": "S-26-1121",
+       "site": "outfeed chute"
+      }
+     ],
+     "clean_id": "2026-10-28/SL-3/deep",
+     "read": "/api/clean-sheets?run=demo-A&as_of=2026-11-03T15:00",
+     "signed_by": "sanitation",
+     "steps_signed": 7,
+     "t_end": "2026-10-29T00:10",
+     "t_start": "2026-10-28T22:30",
+     "verification_known_at": "2026-11-02T09:26",
+     "verified": true
+    },
+    "machine": "SL-3"
+   },
+   "pack_run": {
+    "hall": "B",
+    "line_id": "LN-3",
+    "lot_id": "L263053A",
+    "make_lots_scanned": [
+     {
+      "make_lot_id": "M2665-55",
+      "qty_kg": 1901.2,
+      "t_scanned": "2026-11-01T06:05"
+     },
+     {
+      "make_lot_id": "M2665-56",
+      "qty_kg": 1901.2,
+      "t_scanned": "2026-11-01T06:05"
+     },
+     {
+      "make_lot_id": "M2665-57",
+      "qty_kg": 1871.8,
+      "t_scanned": "2026-11-01T06:05"
+     }
+    ],
+    "packs": 32760,
+    "packs_basis": "recorded",
+    "rate_per_h": 4140,
+    "read": "/api/dairy?run=demo-A&as_of=2026-11-01T23:00&days=1",
+    "shift": "A",
+    "slicer_id": "SL-3",
+    "stops": [],
+    "t_end": "2026-11-01T14:00",
+    "t_start": "2026-11-01T06:05"
+   },
+   "swab": {
+    "equipment_id": "SL-3",
+    "lab_id": "CL-1",
+    "lot_id": "L263053A",
+    "programme": "routine",
+    "read": "/api/lab?run=demo-A&as_of=2026-11-03T15:00&days=3",
+    "result": {
+     "listeria_spp": "detected",
+     "result": "detected",
+     "result_id": "INTAKE/S-26-1159/v1",
+     "stage": "screen",
+     "t_issued": "2026-11-03T15:00",
+     "t_received": "2026-11-03T15:00",
+     "t_recorded": "2026-11-03T15:00"
+    },
+    "sample_id": "S-26-1159",
+    "sent_how": "courier, chilled",
+    "site": "blade",
+    "t_lab_received": "2026-11-03T15:00",
+    "t_recorded": "2026-11-01T10:40",
+    "t_sent": "2026-11-01T16:00",
+    "t_taken": "2026-11-01T10:30",
+    "zone": 1
+   }
+  }
+ },
+ "lot": {
+  "barcode": "9521001100151",
+  "best_before": "2026-12-12",
+  "lot_id": "L263053A",
+  "packs_despatched": 32760,
+  "packs_made": 32760,
+  "packs_put_away": 32760,
+  "product": "Sliced semi-hard cheese, 150 g pack",
+  "read": "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A"
+ },
+ "lot_id": "L263053A",
+ "plan": "docs/plan-3d-dairy-panel.md section 5.1",
+ "reads": [
+  "/api/alarms?run=demo-A&as_of=2026-11-03T15:00",
+  "/api/clean-sheets?run=demo-A&as_of=2026-11-03T15:00",
+  "/api/cold-pallets?run=demo-A&as_of=2026-11-01T20:00",
+  "/api/cold-pallets?run=demo-A&as_of=2026-11-03T15:00",
+  "/api/cold-store?run=demo-A&as_of=2026-11-01T14:00&lot=L263053A",
+  "/api/cold-store?run=demo-A&as_of=2026-11-01T20:00&lot=L263053A",
+  "/api/cold-store?run=demo-A&as_of=2026-11-02T05:00&lot=L263053A",
+  "/api/cold-store?run=demo-A&as_of=2026-11-02T06:30&lot=L263053A",
+  "/api/cold-store?run=demo-A&as_of=2026-11-02T07:30&lot=L263053A",
+  "/api/cold-store?run=demo-A&as_of=2026-11-02T08:30&lot=L263053A",
+  "/api/cold-store?run=demo-A&as_of=2026-11-03T15:00&lot=L263053A",
+  "/api/dairy?run=demo-A&as_of=2026-09-20T23:59&days=2",
+  "/api/dairy?run=demo-A&as_of=2026-11-01T23:00&days=1",
+  "/api/dairy?run=demo-A&as_of=2026-11-03T15:00&days=6",
+  "/api/farms?run=demo-A&as_of=2026-09-19T12:00",
+  "/api/lab?run=demo-A&as_of=2026-09-19T12:00&days=1",
+  "/api/lab?run=demo-A&as_of=2026-11-03T15:00&days=3",
+  "/api/moves?run=demo-A&as_of=2026-09-19T12:00&days=1",
+  "/api/moves?run=demo-A&as_of=2026-11-03T15:00&days=2",
+  "/api/notice?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A",
+  "/api/scope?run=demo-A&as_of=2026-11-03T15:00&trigger=S-26-1159",
+  "/api/silos?run=demo-A&as_of=2026-09-20T23:59&silo_lot=RM-260919-S1",
+  "/api/trace?run=demo-A&as_of=2026-11-03T15:00&lots=L263053A"
+ ],
+ "run": "demo-A",
+ "synthetic": true
+}

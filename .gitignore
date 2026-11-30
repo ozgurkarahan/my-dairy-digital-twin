@@ -1,0 +1,25 @@
+# Environments and caches
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# The twin's databases: made on your machine (tools/bootstrap.py, the server, the tests), never committed
+data/**/*.sqlite
+data/**/*.sqlite-*
+data/runs/
+data/twin/MANIFEST.md
+deck/data/records/*.sqlite
+deck/data/records/*.sqlite-*
+tests/fixtures/**/*.sqlite
+
+# What the tests and the agents write
+tests/_out/
+agents/_out/
+
+# Screenshots of the door's checks
+doors/**/*.png
+
+# Program and test logs
+*.log
+benchmarks/results/

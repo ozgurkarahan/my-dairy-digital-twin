@@ -1,0 +1,254 @@
+{
+  "_note": "Single source of every figure the plant simulator uses. Synthetic and illustrative. source: case = a stated fact of the scenario; map = already on the chain map, its data or its storyboard; expert = an assumption made as a domain expert. Version 2 (12 November 2026): the owner asked for different numbers for each lot, tanker, truck and day; version 1 is kept as assumptions-v1.json. Version 3 (12 November 2026): four prepared alarms instead of one (A our routine check, B food authority, C small alarm from our routine check, D farm milk sample), recall-clock figures, per-lot evidence, farm records (make-history), tankers linked to make-lots; all new figures are expert assumptions except the systems list (map); version 2 is kept as assumptions-v2.json. Version 4 (12 November 2026): the owner decision in docs/decision-100-lots.md (two shifts, 100 lots, bigger lines, about 14,000 tonnes a year, alarm at 15:00); figures that note gives are estimates (expert); version 3 is kept as assumptions-v3.json. Version 5 (12 November 2026): added a model of customer responses to a notice (removed in version 6); version 4 is kept as assumptions-v4.json. Version 6 (13 November 2026): the version 5 addition (a model of what customers do after the notice) is removed; instead the notice: who is told what, built only from the dairy's own records (pallet numbers on trucks, products and barcodes, the order of telling, per-customer lists); figures are illustrative (expert); version 5 is kept as assumptions-v5.json. Version 7 (13 November 2026): alarm C is now a finished pack tested by the contract lab for our routine check (the owner found two slicer alarms redundant); it follows the same logic as alarm B with hall A, and a new assumption gives the product test result time; version 6 is kept as assumptions-v6.json. Version 9 (14 November 2026): two alarms, A and C; alarms B (food authority) and D (farm milk sample) are removed by the owner's decision, with their farm_samples record; nothing else changes. Version 10 (14 November 2026): lab testing, see docs/decision-lab-testing.md: swab results take 48 hours (alarm C second scope on Day +4); in alarm A the held clear lots are released when new swabs of the other hall B machines come back negative (48 hours after the alarm), not at the signature; the verified cleaning is a deep clean checked by swabs three hours into the next run. Version 11 (14 November 2026): alarm C first scope starts from the production records, not the whole hall (docs/decision-lab-testing.md, section 5); the hold is unchanged. Version 12 (15 November 2026): wording only. Our quality team takes and registers the samples; the outside contract lab analyses them and reports to our quality team; the alarm is raised by our own routine checks. No time, count, lot, truck or event changes. Version 13 (15 November 2026): quantities made coherent, see docs/decision-coherent-quantities.md and docs/research/data-coherence-audit.md (Fix plan, groups a and b). Every sliced lot is cut from 3 make-lots whose weight follows from the lot (yield rule below), so the cheese covers the packs; 24 make-lots a day in 8 vats, with a 75-minute wash between two batches of a vat; tankers of 25,500 to 32,000 litres, unloaded in 40 minutes. Milk a day, cheese made a day, ripening stock, make-lot codes and tanker runs move; no lot, pack, truck, pallet, delivery, alarm, scope, hold or clock figure moves.",
+  "version": 13,
+  "seed": 12,
+
+  "calendar": {
+    "day0_date": "2026-11-01",
+    "window_first_day": -7,
+    "window_last_day": 2,
+    "warmup_days": 18,
+    "sim_end_day": 5,
+    "sim_end_hour": 18,
+    "hour0": "Day -7 00:00 is hour 0; warm-up events have negative hours; times are fractional hours with one-minute precision",
+    "sim_end_note": "The run ends at Day 5 18:00 (was 12:00) so that alarm + 72 hours (Day 5 15:00) is inside the data.",
+    "works_every_day": true
+  },
+
+  "plant": {
+    "_note": "Version 13 (audit a8): packs_per_hour is an average effective rate over a shift (68 to 70 packs a minute on a packing machine of 80 to 120 packs a minute), not the machine's top speed. The offcuts of lines 1 and 2 (hall A) go to a processed-cheese buyer as a by-product; that flow is not built.",
+    "halls": { "A": [1, 2], "B": [3, 4, 5] },
+    "lines": [
+      { "line": 1, "hall": "A", "product": "sliced", "slicer": 1, "packs_per_hour": 4080, "start_minute": 0 },
+      { "line": 2, "hall": "A", "product": "sliced", "slicer": 2, "packs_per_hour": 4200, "start_minute": 10 },
+      { "line": 3, "hall": "B", "product": "sliced", "slicer": 3, "packs_per_hour": 4140, "start_minute": 5 },
+      { "line": 4, "hall": "B", "product": "sliced", "slicer": 4, "packs_per_hour": 4230, "start_minute": 15 },
+      { "line": 5, "hall": "B", "product": "grated", "slicer": null, "packs_per_hour": 920, "start_minute": 25, "offcuts_from_lines": [3, 4] }
+    ],
+    "shifts": [
+      { "id": "A", "start": "06:00", "end": "14:00" },
+      { "id": "B", "start": "14:30", "end": "22:30" }
+    ],
+    "shifts_note": "Two shifts a day, every day. A lot is one line in one shift. Start delays and short stops apply per shift. The short cleaning at 14:10 falls between the shifts and is not a verified cleaning. A verified cleaning is the deep clean after the last shift of its day, checked by swabs taken three hours into the next run, all negative.",
+    "short_stops": {
+      "per_lot_min": 0,
+      "per_lot_max": 3,
+      "minutes_min": 4,
+      "minutes_max": 22,
+      "note": "Short stops of a line during its run (film change, a jam, a check). Seeded. A stopped line packs nothing."
+    },
+    "slicer_clean_full": "05:30",
+    "slicer_clean_short": "14:10",
+    "lot_code": "L + two-digit year + three-digit day of year + line + shift letter, e.g. L263053A = 2026, day 305 (1 November), line 3, first shift (B = second shift)"
+  },
+
+  "products": {
+    "sliced": {
+      "name": "Sliced semi-hard cheese, 150 g pack",
+      "pack_grams": 150,
+      "packs_per_case": 20,
+      "cases_per_pallet": 60,
+      "split_share": { "retailer": 0.60, "wholesaler": 0.15, "manufacturer": 0.15, "export": 0.10 }
+    },
+    "grated": {
+      "name": "Grated cheese from offcuts, 200 g bag",
+      "pack_grams": 200,
+      "packs_per_case": 20,
+      "cases_per_pallet": 60,
+      "split_share": { "retailer": 0.25, "wholesaler": 0.25, "manufacturer": 0.50, "export": 0.0 }
+    },
+    "split_rule": "A lot is split between customers in whole cases by these shares (largest remainder). Lots are whole cases, not whole pallets: the last pallet of a lot is part-full."
+  },
+
+  "upstream": {
+    "litres_milk_per_kg_cheese": 10,
+    "tankers_per_day": 16,
+    "tankers_per_day_note": "tanker RUNS a day; 9 tankers, 7 of them do two runs a day",
+    "two_run_tankers": 7,
+    "tanker_bays": 2,
+    "tanker_turnaround_minutes": 30,
+    "second_run_slack_minutes": [0, 60],
+    "first_run_window": [4.5, 11.0],
+    "tanker_litres_min": 25500,
+    "tanker_litres_max": 32000,
+    "tanker_arrival_window": [4.5, 16.0],
+    "tanker_trip_rule": "real road time of the round between the dairy and its farms: driving at 1.2 times the car time, 6 minutes at each farm, pumping at 900 litres a minute (deck/sim/real_roads.py)",
+    "tanker_unload_minutes": 40,
+    "tanker_unload_note": "32,000 litres at 900 litres a minute is 36 minutes, plus the hoses.",
+    "tanker_ids": ["T-1031", "T-1034", "T-1040", "T-1042", "T-1047", "T-1053", "T-1058", "T-1061", "T-1064"],
+    "routes": [
+      { "id": "north", "tankers": ["T-1034", "T-1042", "T-1058"], "farms": ["F-0388", "F-0436", "F-0488", "F-0519"] },
+      { "id": "west", "tankers": ["T-1031", "T-1047", "T-1061"], "farms": ["F-0412", "F-0457", "F-0503"] },
+      { "id": "south", "tankers": ["T-1040", "T-1053", "T-1064"], "farms": ["F-0526", "F-0557", "F-0579"] }
+    ],
+    "make_history": {
+      "source": "expert",
+      "tankers_min": 2,
+      "tankers_max": 3,
+      "rule": "a make-lot draws its milk from a silo that held the milk of two or three tankers that day; so one make-lot traces back to several tankers and all the farms on their rounds",
+      "pinned": { "make_lot": "M2609-14", "tanker": "T-1031" }
+    },
+    "make_lot_milk": {
+      "source": "expert",
+      "tankers_per_make_lot": 2,
+      "rule": "a make-lot is made from the silo milk of the two tankers unloaded just before it started"
+    },
+    "make_lots_per_day": 24,
+    "make_lots_per_sliced_lot": [3, 3, 3, 3, 3, 3, 3, 3],
+    "make_lots_per_sliced_lot_note": "A sliced lot is cut from 3 make-lots; the eight sliced lots of a day (shift A lines 1-4, then shift B lines 1-4) take 8 x 3 = 24 make-lots. Line 3 shift A takes M2609-14, M2609-15 and M2609-16 on Day 0.",
+    "cheese_yield": {
+      "source": "expert",
+      "ripening_loss": 0.02,
+      "packs_share": 0.837,
+      "offcut_share": 0.14,
+      "cut_loss_share": 0.023,
+      "grating_keeps": 0.95,
+      "make_lot_kg_noise": 0.02,
+      "rule": "A make-lot's kg is the cheese that goes into ripening after brining. Ripening and handling lose 2%. Of the ripened cheese, 83.7% ends in packs, 14% is offcuts (trim) and 2.3% is cut loss and giveaway; grating keeps 95% of the offcuts (the audit proposed 12.5% offcuts and 3.8% loss; with 12.5% the busiest grated lots would need more offcuts than lines 3 and 4 give, up to 15.6% of their sliced weight, so the offcut share was raised and the share in packs kept). So 1 kg of sliced packs needs 1 / 0.98 / 0.837 = 1.219 kg of cheese made. The 3 make-lots of a lot share that weight, each within 2% (seeded), rounded to 10 kg. The weight follows the packs of a full shift; a lot cut short by an alarm used fewer blocks, and the rest go back to the store (not built)."
+    },
+    "make_lot_start_window": [6.0, 17.5],
+    "make_lot_vat_hours": 2.5,
+    "make_lot_wash_minutes": 75,
+    "vats": 8,
+    "vats_note": "8 vats of 3 batches a day each carry 24 make-lots: 2.5 hours a batch plus a 75-minute wash, 11.25 hours a vat (was 7 vats for 21).",
+    "ripening_days": 42,
+    "make_lot_block_days": 3,
+    "make_lot_code": "M + two-digit year + two-digit batch block + '-' + two-digit sequence, e.g. M2609-14. A batch block covers three days (72 sequence numbers at 24 make-lots a day, from 08 to 79), so codes are unique and keep two digits; M2609-14 stays the first make-lot sliced on line 3, first shift, on Day 0",
+    "note": "Milk arriving today is made into cheese today and sliced six weeks later; the ripening stock is a steady figure (ripening_days x average daily cheese made), not simulated lot by lot."
+  },
+
+  "movement": {
+    "truck_pallets": 33,
+    "truck_load_minutes": 40,
+    "dispatch_window_next_day": [4.0, 6.0],
+    "retailer": { "drive_hours": 2.3333, "town": "Køge", "road_km": 181, "stay_days": 1, "sell_days": 10, "open_hour": 8, "close_hour": 20 },
+    "wholesaler": { "drive_hours": 2.5833, "town": "Ishøj", "road_km": 198, "stay_days": 2, "use_days": 5, "open_hour": 8, "close_hour": 20 },
+    "manufacturer": { "drive_hours": 0.7, "town": "Odense", "road_km": 53, "stay_days": 1, "use_days": 2, "open_hour": 8, "close_hour": 20 },
+    "export": { "road_days": 3, "importer_stay_days": 2, "sell_days": 10, "open_hour": 8, "close_hour": 20 },
+    "weekday_sales_weight": { "Mon": 0.85, "Tue": 0.85, "Wed": 0.95, "Thu": 1.0, "Fri": 1.2, "Sat": 1.3, "Sun": 0.85 },
+    "sales_rule": "A delivery sells (or is used) over the given number of days; each day's share is proportional to that weekday's weight, in whole packs (largest remainder), so the delivery is exactly sold out at the end.",
+    "shelf_life_days": 41,
+    "not_modelled": ["stock-outs", "expiry", "returns in normal trade", "sensor readings", "what happens to a pack at home"]
+  },
+
+  "records": {
+    "_note": "The few plant records the scope rule needs. Days are relative to Day 0. A day-level record (cleaning, override, offcut record) applies to both shifts of that day; a cleaning counts from the end of the last shift of its day (the deep clean; its swabs come three hours into the next run).",
+    "verified_cleanings": [
+      { "slicer": 1, "day": -2, "note": "deep clean after the run; swabs taken three hours into the next run, negative" },
+      { "slicer": 2, "day": -5, "note": "deep clean after the run; swabs taken three hours into the next run, negative" },
+      { "slicer": 3, "day": -4, "note": "deep clean after the run; swabs taken three hours into the next run, negative" },
+      { "slicer": 4, "day": -6, "note": "deep clean after the run; swabs taken three hours into the next run, negative" }
+    ],
+    "slicer_overrides": [],
+    "offcut_records": {
+      "grated_line": 5,
+      "source_lines": [3, 4],
+      "source_day_offset": 0,
+      "record_present_days": [-1, 0],
+      "note": "A grated lot of a shift uses the offcuts of lines 3 and 4 of the same day and shift. The record exists only for Days -1 and 0; for the other days it is missing."
+    }
+  },
+
+  "scope_rule": {
+    "text": "The affected window starts at the last cleaning of the machine verified by a negative swab and ends at the alarm. A sliced lot that ran on that machine inside the window is affected. A grated lot whose offcut record names an affected lot is affected. A grated lot whose offcut record is missing is uncertain if any line that feeds the grater has an affected lot. Every other lot is clear.",
+    "source": "design brief rule, applied by the script; in the real solution the agents must find this answer"
+  },
+
+  "scenarios": [
+    {
+      "id": "A",
+      "door": "our routine check",
+      "title": "Our routine check: positive swab on slicer 3",
+      "trigger": { "type": "swab", "slicer": 3 },
+      "alarm": { "day": 2, "hour": 15, "minute": 0 },
+      "signed": { "day": 2, "hour": 15, "minute": 35 },
+      "confirm_swab_result_hours": 48,
+      "confirm_swab_result_hours_source": "expert",
+      "after_alarm": "Hall B stops packing for the rest of the run. Hall B stock in our cold store is held at once. The scope is signed once. New swabs are taken at the alarm on slicer 4, the grater and the shared points of hall B; they come back negative 48 hours later, and only then are the held lots that the scope clears released. They ship the next morning. Hall A keeps running. Everything already out keeps moving and selling.",
+      "expect": {
+        "window_lots": 100,
+        "recalled_lots": 32,
+        "affected_lots": 16,
+        "uncertain_lots": 16,
+        "clear_lots": 68,
+        "recalled_lots_in_cold_store_at_alarm": 4,
+        "recalled_lots_with_customers_at_alarm": 28,
+        "affected_grid": "line 3 Day -3..+2; line 5 Days -1,0 (both shifts)",
+        "uncertain_grid": "line 5 Days -7..-2 and +1,+2 (both shifts)",
+        "pack_totals": "computed by the script and reported; no longer fixed round numbers"
+      },
+      "timeline": "A"
+    },
+    {
+      "id": "C",
+      "door": "our routine check",
+      "title": "Our routine check: the contract lab finds listeria in a finished pack",
+      "trigger": { "type": "product", "lot_day": 0, "lot_line": 1, "lot_shift": "A", "sampled_day": 0, "result_day": 2, "by": "our routine check",
+                   "note": "our quality team takes a sample of a finished pack of the line 1 lot of Day 0, first shift, at packing, and the contract lab tests it and reports to our quality team; the script derives the lot id from the lot-code rule and checks that this lot is inside the affected window of slicer 1" },
+      "cause": "A routine test of a finished pack. Our quality team took the sample at packing on Day 0; the contract lab reported the result to our quality team about two days later (a rapid test).",
+      "alarm": { "day": 2, "hour": 15, "minute": 0 },
+      "scopes": [
+        { "kind": "records_suspect", "signed": { "day": 2, "hour": 15, "minute": 35 },
+          "text": "First scope, at once, from the production records: the pack names its lot but not the machine. The named lot is affected. Every lot the records tie to it is suspect: lots that ran on the same slicer since its last verified deep clean, lots that took their offcuts, and lots cut from the same make-lot. All other lots are clear by the records." },
+        { "kind": "rule", "slicer": 1, "signed": { "day": 4, "hour": 15, "minute": 35 },
+          "text": "Second scope, after the swab result: the same rule as alarm A on slicer 1. Hall A lots outside it become clear and their held stock is released." }
+      ],
+      "product_test_result_hours": 48,
+      "product_test_result_hours_source": "expert",
+      "product_test_plain": "a rapid test, about two days from sampling to result",
+      "swab_result_hours": 48,
+      "swab_result_hours_source": "expert",
+      "after_alarm": "Hall A stops packing for the rest of the run. All hall A stock in our cold store is held at once, even the lots that the records already clear. New swabs of the hall A machines are taken at the alarm; the result comes 48 hours later and shows slicer 1 positive. At the second signature, held lots that the scope clears are released and ship the next morning. Hall B lots are clear throughout. Everything already out keeps moving and selling.",
+      "timeline": "C",
+      "expect": {
+        "window_lots": 100,
+        "scope1": { "affected": 1, "suspect": 7, "uncertain": 0, "clear": 92 },
+        "scope2": { "affected": 8, "uncertain": 0, "clear": 92 },
+        "affected_grid": "line 1 Days -1..+2, both shifts"
+      }
+    }
+  ],
+
+  "systems": {
+    "source": "map",
+    "items": [
+      { "system": "MES (production records)", "holds": "which lot ran on which line and which slicer, when; which tankers a make-lot was made from" },
+      { "system": "Lab system", "holds": "swabs and results; the last cleaning verified by a negative swab; farm milk samples" },
+      { "system": "Maintenance system", "holds": "repairs and the sign-off after them; no repair touches a slicer in this story" },
+      { "system": "Offcut record (paper)", "holds": "which lots the offcuts of a grated lot came from; present or missing" },
+      { "system": "WMS (warehouse)", "holds": "stock in our cold store and its holds" },
+      { "system": "ERP (orders and despatch)", "holds": "deliveries to named customers" },
+      { "system": "Milk collection system", "holds": "farm pickups, tanker rounds, farm samples" }
+    ]
+  },
+
+  "notice": {
+    "source": "expert",
+    "note": "The notice: who is told what, built only from the dairy's own records (production, warehouse, despatch). Nothing after the customer's door. All figures are illustrative.",
+    "products": [
+      { "kind": "sliced", "name": "Sliced semi-hard cheese, 150 g", "pack": "150 g", "barcode_base": "000000100001" },
+      { "kind": "grated", "name": "Grated cheese, 200 g", "pack": "200 g", "barcode_base": "000000200002" }
+    ],
+    "barcode_note": "Generic names, no brand. Made-up 13-digit barcodes starting 0000 (check digit added), so they cannot be real. One barcode per product, the same on every lot.",
+    "pallet_number_start": 100001,
+    "pallet_number_digits": 6,
+    "pallet_number_plain": "A pallet gets its number when it is loaded (in reality an 18-digit code on the pallet label; here a short number): P + 6 digits, from P100001, in loading order.",
+    "pallet_rule": "Walk the truck's lots in their stored order and fill pallets of 1,200 packs lot by lot: full pallets first, then one part-full pallet for the lot's remainder. A pallet never mixes two lots.",
+    "order_of_telling": "1 the food authority at the alarm; 2 our own plant at the alarm; 3 the food authority at each signature; 4 each named customer at each signature; 5 the public at the final signature."
+  },
+
+  "recall_clock": {
+    "source": "expert",
+    "t1_minutes": 60,
+    "t72_minutes": 4320,
+    "slow_multiplier": 1.25,
+    "fast_multiplier": 0.8,
+    "note": "Moments: t1 = alarm + 60 minutes, tSign = the final signature, t72 = alarm + 72 hours. Slow and fast selling multiply every sell/use duration (a fractional last day sells a fractional share)."
+  },
+
+  "knowledge": {
+    "dairy": "Inside the plant, on our trucks, and the fact of delivery to a named customer: known to the dairy by lot and pallet number.",
+    "customer": "Inside the customer's business (their warehouse, shops, kitchens): known to the customer only.",
+    "nobody": "Sold or used: known to nobody; reached only by the public notice (product, barcode, lot code, best-before date)."
+  }
+}

@@ -1,0 +1,11 @@
+/* The new 3D dairy, wave 3, task 3E: the map steps inside the twin (tour-map.js). The model's canvas fades out by this
+   transition and the page turns see-through, so the twin's map under the frame shows; page elements stay. */
+#dairy-live { transition: opacity .9s ease; }
+html.dairy-tour-see, html.dairy-tour-see body.dairy-page { background: transparent; }
+html.dairy-tour-map #dairy-live, html.dairy-tour-map #dairy-stop { opacity: 0; pointer-events: none; }
+/* the card's thin line points at a place of the model: it shows only when the model is shown (the way in at step 3) */
+html.dairy-tour-map svg.dairy-anchor { display: none !important; }
+/* wave 4 (4A-J): the alarm's numbered labels (alarm.js) stand on places of the model: they fade with the model's canvas
+   when the map shows a step (A4 inside the twin), and come back with it */
+html.dairy-tour-see .dairy-alarm { transition: opacity .9s ease; }
+html.dairy-tour-map .dairy-alarm { opacity: 0; pointer-events: none; }

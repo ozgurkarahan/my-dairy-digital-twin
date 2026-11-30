@@ -1,0 +1,2750 @@
+{
+ "as_of": "2026-11-03T15:00",
+ "cursor": "2026-11-03T15:00",
+ "data": {
+  "basis": "Calculated from the records visible at as_of. Packs made: finished packing runs (MES). Cold store: put-away pallets (WMS) not yet loaded. Customer: despatch lines (ERP). On our trucks: despatch lines of trucks with no recorded arrival (TMS). Pallets: pallets loaded on those trucks (WMS).",
+  "calculated": true,
+  "customers": [
+   {
+    "cases": 3036,
+    "channel": "retailer",
+    "customer_gln": "9521002000108",
+    "deliveries": 5,
+    "lots": [
+     "L263023A",
+     "L263033A",
+     "L263035B",
+     "L263043B",
+     "L263045B",
+     "L263065A"
+    ],
+    "name": "Retailer distribution centre",
+    "on_road": {
+     "packs": 0,
+     "pallets": 0,
+     "trucks": 0
+    },
+    "packs": 60720,
+    "packs_arrived": 60720,
+    "pallets": 54,
+    "pallets_arrived": 54,
+    "place_id": "dc",
+    "source_record_id": "9521002000108",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-10-30T08:00",
+    "t_last_arrive": "2026-11-03T08:00",
+    "town": "K\u00f8ge",
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26303-r-01",
+      "lines": [
+       {
+        "cases": 946,
+        "lot_id": "L263023A",
+        "packs": 18920,
+        "pallet_first": "P122286",
+        "pallet_ids": [
+         "P122286",
+         "P122287",
+         "P122288",
+         "P122289",
+         "P122290",
+         "P122291",
+         "P122292",
+         "P122293",
+         "P122294",
+         "P122295",
+         "P122296",
+         "P122297",
+         "P122298",
+         "P122299",
+         "P122300",
+         "P122301"
+        ],
+        "pallet_last": "P122301",
+        "pallets": 16,
+        "source_record_id": "DEL-TR-26303-r-01/1",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 18920,
+      "pallets": 16,
+      "source_record_id": "TR-26303-r-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-30T08:00",
+      "t_depart": "2026-10-30T05:40",
+      "t_planned_arrive": "2026-10-30T07:55",
+      "truck_id": "TR-26303-r-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26304-r-01",
+      "lines": [
+       {
+        "cases": 930,
+        "lot_id": "L263033A",
+        "packs": 18600,
+        "pallet_first": "P122588",
+        "pallet_ids": [
+         "P122588",
+         "P122589",
+         "P122590",
+         "P122591",
+         "P122592",
+         "P122593",
+         "P122594",
+         "P122595",
+         "P122596",
+         "P122597",
+         "P122598",
+         "P122599",
+         "P122600",
+         "P122601",
+         "P122602",
+         "P122603"
+        ],
+        "pallet_last": "P122603",
+        "pallets": 16,
+        "source_record_id": "DEL-TR-26304-r-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 80,
+        "lot_id": "L263035B",
+        "packs": 1600,
+        "pallet_first": "P122642",
+        "pallet_ids": [
+         "P122642",
+         "P122643"
+        ],
+        "pallet_last": "P122643",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26304-r-01/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 20200,
+      "pallets": 18,
+      "source_record_id": "TR-26304-r-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-31T08:00",
+      "t_depart": "2026-10-31T05:40",
+      "t_planned_arrive": "2026-10-31T07:55",
+      "truck_id": "TR-26304-r-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26305-r-01",
+      "lines": [
+       {
+        "cases": 84,
+        "lot_id": "L263045B",
+        "packs": 1680,
+        "pallet_first": "P122887",
+        "pallet_ids": [
+         "P122887",
+         "P122888"
+        ],
+        "pallet_last": "P122888",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26305-r-01/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 1680,
+      "pallets": 2,
+      "source_record_id": "TR-26305-r-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-01T08:00",
+      "t_depart": "2026-11-01T05:40",
+      "t_planned_arrive": "2026-11-01T07:55",
+      "truck_id": "TR-26305-r-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26305-r-02",
+      "lines": [
+       {
+        "cases": 913,
+        "lot_id": "L263043B",
+        "packs": 18260,
+        "pallet_first": "P122951",
+        "pallet_ids": [
+         "P122951",
+         "P122952",
+         "P122953",
+         "P122954",
+         "P122955",
+         "P122956",
+         "P122957",
+         "P122958",
+         "P122959",
+         "P122960",
+         "P122961",
+         "P122962",
+         "P122963",
+         "P122964",
+         "P122965",
+         "P122966"
+        ],
+        "pallet_last": "P122966",
+        "pallets": 16,
+        "source_record_id": "DEL-TR-26305-r-02/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 18260,
+      "pallets": 16,
+      "source_record_id": "TR-26305-r-02",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-01T08:45",
+      "t_depart": "2026-11-01T06:25",
+      "t_planned_arrive": "2026-11-01T08:40",
+      "truck_id": "TR-26305-r-02"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26307-r-01",
+      "lines": [
+       {
+        "cases": 83,
+        "lot_id": "L263065A",
+        "packs": 1660,
+        "pallet_first": "P123328",
+        "pallet_ids": [
+         "P123328",
+         "P123329"
+        ],
+        "pallet_last": "P123329",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26307-r-01/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 1660,
+      "pallets": 2,
+      "source_record_id": "TR-26307-r-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-03T08:00",
+      "t_depart": "2026-11-03T05:40",
+      "t_planned_arrive": "2026-11-03T07:55",
+      "truck_id": "TR-26307-r-01"
+     }
+    ]
+   },
+   {
+    "cases": 3698,
+    "channel": "retailer",
+    "customer_gln": "9521002000115",
+    "deliveries": 3,
+    "lots": [
+     "L263023B",
+     "L263043A",
+     "L263063A",
+     "L263063B"
+    ],
+    "name": "Retailer distribution centre Hasselager",
+    "on_road": {
+     "packs": 0,
+     "pallets": 0,
+     "trucks": 0
+    },
+    "packs": 73960,
+    "packs_arrived": 73960,
+    "pallets": 63,
+    "pallets_arrived": 63,
+    "place_id": "dc2",
+    "source_record_id": "9521002000115",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-10-30T08:00",
+    "t_last_arrive": "2026-11-03T08:00",
+    "town": "Hasselager",
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26303-r2-01",
+      "lines": [
+       {
+        "cases": 921,
+        "lot_id": "L263023B",
+        "packs": 18420,
+        "pallet_first": "P122468",
+        "pallet_ids": [
+         "P122468",
+         "P122469",
+         "P122470",
+         "P122471",
+         "P122472",
+         "P122473",
+         "P122474",
+         "P122475",
+         "P122476",
+         "P122477",
+         "P122478",
+         "P122479",
+         "P122480",
+         "P122481",
+         "P122482",
+         "P122483"
+        ],
+        "pallet_last": "P122483",
+        "pallets": 16,
+        "source_record_id": "DEL-TR-26303-r2-01/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 18420,
+      "pallets": 16,
+      "source_record_id": "TR-26303-r2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-30T08:00",
+      "t_depart": "2026-10-30T06:48",
+      "t_planned_arrive": "2026-10-30T07:55",
+      "truck_id": "TR-26303-r2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26305-r2-01",
+      "lines": [
+       {
+        "cases": 983,
+        "lot_id": "L263043A",
+        "packs": 19660,
+        "pallet_first": "P122766",
+        "pallet_ids": [
+         "P122766",
+         "P122767",
+         "P122768",
+         "P122769",
+         "P122770",
+         "P122771",
+         "P122772",
+         "P122773",
+         "P122774",
+         "P122775",
+         "P122776",
+         "P122777",
+         "P122778",
+         "P122779",
+         "P122780",
+         "P122781",
+         "P122782"
+        ],
+        "pallet_last": "P122782",
+        "pallets": 17,
+        "source_record_id": "DEL-TR-26305-r2-01/1",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 19660,
+      "pallets": 17,
+      "source_record_id": "TR-26305-r2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-01T08:00",
+      "t_depart": "2026-11-01T06:48",
+      "t_planned_arrive": "2026-11-01T07:55",
+      "truck_id": "TR-26305-r2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26307-r2-01",
+      "lines": [
+       {
+        "cases": 894,
+        "lot_id": "L263063A",
+        "packs": 17880,
+        "pallet_first": "P123302",
+        "pallet_ids": [
+         "P123302",
+         "P123303",
+         "P123304",
+         "P123305",
+         "P123306",
+         "P123307",
+         "P123308",
+         "P123309",
+         "P123310",
+         "P123311",
+         "P123312",
+         "P123313",
+         "P123314",
+         "P123315",
+         "P123316"
+        ],
+        "pallet_last": "P123316",
+        "pallets": 15,
+        "source_record_id": "DEL-TR-26307-r2-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 900,
+        "lot_id": "L263063B",
+        "packs": 18000,
+        "pallet_first": "P123365",
+        "pallet_ids": [
+         "P123365",
+         "P123366",
+         "P123367",
+         "P123368",
+         "P123369",
+         "P123370",
+         "P123371",
+         "P123372",
+         "P123373",
+         "P123374",
+         "P123375",
+         "P123376",
+         "P123377",
+         "P123378",
+         "P123379"
+        ],
+        "pallet_last": "P123379",
+        "pallets": 15,
+        "source_record_id": "DEL-TR-26307-r2-01/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 35880,
+      "pallets": 30,
+      "source_record_id": "TR-26307-r2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-03T08:00",
+      "t_depart": "2026-11-03T06:48",
+      "t_planned_arrive": "2026-11-03T07:55",
+      "truck_id": "TR-26307-r2-01"
+     }
+    ]
+   },
+   {
+    "cases": 2227,
+    "channel": "retailer",
+    "customer_gln": "9521002000122",
+    "deliveries": 4,
+    "lots": [
+     "L263025A",
+     "L263033B",
+     "L263035A",
+     "L263053B",
+     "L263055A",
+     "L263055B"
+    ],
+    "name": "Retailer distribution centre Ringsted",
+    "on_road": {
+     "packs": 0,
+     "pallets": 0,
+     "trucks": 0
+    },
+    "packs": 44540,
+    "packs_arrived": 44540,
+    "pallets": 41,
+    "pallets_arrived": 41,
+    "place_id": "dc3",
+    "source_record_id": "9521002000122",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-10-30T08:00",
+    "t_last_arrive": "2026-11-02T08:00",
+    "town": "Ringsted",
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26303-r3-01",
+      "lines": [
+       {
+        "cases": 87,
+        "lot_id": "L263025A",
+        "packs": 1740,
+        "pallet_first": "P122370",
+        "pallet_ids": [
+         "P122370",
+         "P122371"
+        ],
+        "pallet_last": "P122371",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26303-r3-01/1",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 1740,
+      "pallets": 2,
+      "source_record_id": "TR-26303-r3-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-30T08:00",
+      "t_depart": "2026-10-30T05:58",
+      "t_planned_arrive": "2026-10-30T07:55",
+      "truck_id": "TR-26303-r3-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26304-r3-01",
+      "lines": [
+       {
+        "cases": 83,
+        "lot_id": "L263035A",
+        "packs": 1660,
+        "pallet_first": "P122525",
+        "pallet_ids": [
+         "P122525",
+         "P122526"
+        ],
+        "pallet_last": "P122526",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26304-r3-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 900,
+        "lot_id": "L263033B",
+        "packs": 18000,
+        "pallet_first": "P122679",
+        "pallet_ids": [
+         "P122679",
+         "P122680",
+         "P122681",
+         "P122682",
+         "P122683",
+         "P122684",
+         "P122685",
+         "P122686",
+         "P122687",
+         "P122688",
+         "P122689",
+         "P122690",
+         "P122691",
+         "P122692",
+         "P122693"
+        ],
+        "pallet_last": "P122693",
+        "pallets": 15,
+        "source_record_id": "DEL-TR-26304-r3-01/3",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 19660,
+      "pallets": 17,
+      "source_record_id": "TR-26304-r3-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-31T08:00",
+      "t_depart": "2026-10-31T05:58",
+      "t_planned_arrive": "2026-10-31T07:55",
+      "truck_id": "TR-26304-r3-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26304-r3-02",
+      "lines": [
+       {
+        "cases": 21,
+        "lot_id": "L263033B",
+        "packs": 420,
+        "pallet_first": "P122694",
+        "pallet_ids": [
+         "P122694"
+        ],
+        "pallet_last": "P122694",
+        "pallets": 1,
+        "source_record_id": "DEL-TR-26304-r3-02/1",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 420,
+      "pallets": 1,
+      "source_record_id": "TR-26304-r3-02",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-31T08:45",
+      "t_depart": "2026-10-31T06:43",
+      "t_planned_arrive": "2026-10-31T08:40",
+      "truck_id": "TR-26304-r3-02"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26306-r3-01",
+      "lines": [
+       {
+        "cases": 86,
+        "lot_id": "L263055A",
+        "packs": 1720,
+        "pallet_first": "P123092",
+        "pallet_ids": [
+         "P123092",
+         "P123093"
+        ],
+        "pallet_last": "P123093",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26306-r3-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 84,
+        "lot_id": "L263055B",
+        "packs": 1680,
+        "pallet_first": "P123125",
+        "pallet_ids": [
+         "P123125",
+         "P123126"
+        ],
+        "pallet_last": "P123126",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26306-r3-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 966,
+        "lot_id": "L263053B",
+        "packs": 19320,
+        "pallet_first": "P123132",
+        "pallet_ids": [
+         "P123132",
+         "P123133",
+         "P123134",
+         "P123135",
+         "P123136",
+         "P123137",
+         "P123138",
+         "P123139",
+         "P123140",
+         "P123141",
+         "P123142",
+         "P123143",
+         "P123144",
+         "P123145",
+         "P123146",
+         "P123147",
+         "P123148"
+        ],
+        "pallet_last": "P123148",
+        "pallets": 17,
+        "source_record_id": "DEL-TR-26306-r3-01/3",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 22720,
+      "pallets": 21,
+      "source_record_id": "TR-26306-r3-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-02T08:00",
+      "t_depart": "2026-11-02T05:58",
+      "t_planned_arrive": "2026-11-02T07:55",
+      "truck_id": "TR-26306-r3-01"
+     }
+    ]
+   },
+   {
+    "cases": 1240,
+    "channel": "retailer",
+    "customer_gln": "9521002000139",
+    "deliveries": 4,
+    "lots": [
+     "L263025B",
+     "L263045A",
+     "L263053A",
+     "L263065B"
+    ],
+    "name": "Retailer distribution centre Horsens",
+    "on_road": {
+     "packs": 0,
+     "pallets": 0,
+     "trucks": 0
+    },
+    "packs": 24800,
+    "packs_arrived": 24800,
+    "pallets": 23,
+    "pallets_arrived": 23,
+    "place_id": "dc4",
+    "source_record_id": "9521002000139",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-10-30T08:00",
+    "t_last_arrive": "2026-11-03T08:00",
+    "town": "Horsens",
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26303-r4-01",
+      "lines": [
+       {
+        "cases": 85,
+        "lot_id": "L263025B",
+        "packs": 1700,
+        "pallet_first": "P122434",
+        "pallet_ids": [
+         "P122434",
+         "P122435"
+        ],
+        "pallet_last": "P122435",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26303-r4-01/1",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 1700,
+      "pallets": 2,
+      "source_record_id": "TR-26303-r4-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-30T08:00",
+      "t_depart": "2026-10-30T07:13",
+      "t_planned_arrive": "2026-10-30T07:55",
+      "truck_id": "TR-26303-r4-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26305-r4-01",
+      "lines": [
+       {
+        "cases": 85,
+        "lot_id": "L263045A",
+        "packs": 1700,
+        "pallet_first": "P122853",
+        "pallet_ids": [
+         "P122853",
+         "P122854"
+        ],
+        "pallet_last": "P122854",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26305-r4-01/1",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 1700,
+      "pallets": 2,
+      "source_record_id": "TR-26305-r4-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-01T08:00",
+      "t_depart": "2026-11-01T07:13",
+      "t_planned_arrive": "2026-11-01T07:55",
+      "truck_id": "TR-26305-r4-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26306-r4-01",
+      "lines": [
+       {
+        "cases": 983,
+        "lot_id": "L263053A",
+        "packs": 19660,
+        "pallet_first": "P123005",
+        "pallet_ids": [
+         "P123005",
+         "P123006",
+         "P123007",
+         "P123008",
+         "P123009",
+         "P123010",
+         "P123011",
+         "P123012",
+         "P123013",
+         "P123014",
+         "P123015",
+         "P123016",
+         "P123017",
+         "P123018",
+         "P123019",
+         "P123020",
+         "P123021"
+        ],
+        "pallet_last": "P123021",
+        "pallets": 17,
+        "source_record_id": "DEL-TR-26306-r4-01/1",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 19660,
+      "pallets": 17,
+      "source_record_id": "TR-26306-r4-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-02T08:00",
+      "t_depart": "2026-11-02T07:13",
+      "t_planned_arrive": "2026-11-02T07:55",
+      "truck_id": "TR-26306-r4-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26307-r4-01",
+      "lines": [
+       {
+        "cases": 87,
+        "lot_id": "L263065B",
+        "packs": 1740,
+        "pallet_first": "P123418",
+        "pallet_ids": [
+         "P123418",
+         "P123419"
+        ],
+        "pallet_last": "P123419",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26307-r4-01/1",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 1740,
+      "pallets": 2,
+      "source_record_id": "TR-26307-r4-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-03T08:00",
+      "t_depart": "2026-11-03T07:13",
+      "t_planned_arrive": "2026-11-03T07:55",
+      "truck_id": "TR-26307-r4-01"
+     }
+    ]
+   },
+   {
+    "cases": 1373,
+    "channel": "wholesaler",
+    "customer_gln": "9521003000107",
+    "deliveries": 4,
+    "lots": [
+     "L263033A",
+     "L263033B",
+     "L263043A",
+     "L263045A",
+     "L263045B",
+     "L263053B",
+     "L263055B",
+     "L263065A",
+     "L263065B"
+    ],
+    "name": "Wholesaler warehouse",
+    "on_road": {
+     "packs": 0,
+     "pallets": 0,
+     "trucks": 0
+    },
+    "packs": 27460,
+    "packs_arrived": 27460,
+    "pallets": 28,
+    "pallets_arrived": 28,
+    "place_id": "wh",
+    "source_record_id": "9521003000107",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-10-31T08:00",
+    "t_last_arrive": "2026-11-03T08:00",
+    "town": "Ish\u00f8j",
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26304-w-01",
+      "lines": [
+       {
+        "cases": 232,
+        "lot_id": "L263033A",
+        "packs": 4640,
+        "pallet_first": "P122604",
+        "pallet_ids": [
+         "P122604",
+         "P122605",
+         "P122606",
+         "P122607"
+        ],
+        "pallet_last": "P122607",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26304-w-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 230,
+        "lot_id": "L263033B",
+        "packs": 4600,
+        "pallet_first": "P122695",
+        "pallet_ids": [
+         "P122695",
+         "P122696",
+         "P122697",
+         "P122698"
+        ],
+        "pallet_last": "P122698",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26304-w-01/4",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 9240,
+      "pallets": 8,
+      "source_record_id": "TR-26304-w-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-31T08:00",
+      "t_depart": "2026-10-31T05:25",
+      "t_planned_arrive": "2026-10-31T07:55",
+      "truck_id": "TR-26304-w-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26305-w-01",
+      "lines": [
+       {
+        "cases": 246,
+        "lot_id": "L263043A",
+        "packs": 4920,
+        "pallet_first": "P122783",
+        "pallet_ids": [
+         "P122783",
+         "P122784",
+         "P122785",
+         "P122786",
+         "P122787"
+        ],
+        "pallet_last": "P122787",
+        "pallets": 5,
+        "source_record_id": "DEL-TR-26305-w-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 85,
+        "lot_id": "L263045A",
+        "packs": 1700,
+        "pallet_first": "P122855",
+        "pallet_ids": [
+         "P122855",
+         "P122856"
+        ],
+        "pallet_last": "P122856",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26305-w-01/3",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 84,
+        "lot_id": "L263045B",
+        "packs": 1680,
+        "pallet_first": "P122889",
+        "pallet_ids": [
+         "P122889",
+         "P122890"
+        ],
+        "pallet_last": "P122890",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26305-w-01/4",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 8300,
+      "pallets": 9,
+      "source_record_id": "TR-26305-w-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-01T08:00",
+      "t_depart": "2026-11-01T05:25",
+      "t_planned_arrive": "2026-11-01T07:55",
+      "truck_id": "TR-26305-w-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26306-w-01",
+      "lines": [
+       {
+        "cases": 84,
+        "lot_id": "L263055B",
+        "packs": 1680,
+        "pallet_first": "P123127",
+        "pallet_ids": [
+         "P123127",
+         "P123128"
+        ],
+        "pallet_last": "P123128",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26306-w-01/3",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 242,
+        "lot_id": "L263053B",
+        "packs": 4840,
+        "pallet_first": "P123149",
+        "pallet_ids": [
+         "P123149",
+         "P123150",
+         "P123151",
+         "P123152",
+         "P123153"
+        ],
+        "pallet_last": "P123153",
+        "pallets": 5,
+        "source_record_id": "DEL-TR-26306-w-01/4",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 6520,
+      "pallets": 7,
+      "source_record_id": "TR-26306-w-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-02T08:00",
+      "t_depart": "2026-11-02T05:25",
+      "t_planned_arrive": "2026-11-02T07:55",
+      "truck_id": "TR-26306-w-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26307-w-01",
+      "lines": [
+       {
+        "cases": 83,
+        "lot_id": "L263065A",
+        "packs": 1660,
+        "pallet_first": "P123330",
+        "pallet_ids": [
+         "P123330",
+         "P123331"
+        ],
+        "pallet_last": "P123331",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26307-w-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 87,
+        "lot_id": "L263065B",
+        "packs": 1740,
+        "pallet_first": "P123420",
+        "pallet_ids": [
+         "P123420",
+         "P123421"
+        ],
+        "pallet_last": "P123421",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26307-w-01/5",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 3400,
+      "pallets": 4,
+      "source_record_id": "TR-26307-w-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-03T08:00",
+      "t_depart": "2026-11-03T05:25",
+      "t_planned_arrive": "2026-11-03T07:55",
+      "truck_id": "TR-26307-w-01"
+     }
+    ]
+   },
+   {
+    "cases": 1807,
+    "channel": "wholesaler",
+    "customer_gln": "9521003000114",
+    "deliveries": 5,
+    "lots": [
+     "L263023A",
+     "L263023B",
+     "L263025A",
+     "L263025B",
+     "L263035A",
+     "L263035B",
+     "L263043B",
+     "L263053A",
+     "L263055A",
+     "L263063A",
+     "L263063B"
+    ],
+    "name": "Wholesaler warehouse Aalborg",
+    "on_road": {
+     "packs": 0,
+     "pallets": 0,
+     "trucks": 0
+    },
+    "packs": 36140,
+    "packs_arrived": 36140,
+    "pallets": 35,
+    "pallets_arrived": 35,
+    "place_id": "wh2",
+    "source_record_id": "9521003000114",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-10-30T08:00",
+    "t_last_arrive": "2026-11-03T08:00",
+    "town": "Aalborg",
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26303-w2-01",
+      "lines": [
+       {
+        "cases": 236,
+        "lot_id": "L263023A",
+        "packs": 4720,
+        "pallet_first": "P122302",
+        "pallet_ids": [
+         "P122302",
+         "P122303",
+         "P122304",
+         "P122305"
+        ],
+        "pallet_last": "P122305",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26303-w2-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 87,
+        "lot_id": "L263025A",
+        "packs": 1740,
+        "pallet_first": "P122372",
+        "pallet_ids": [
+         "P122372",
+         "P122373"
+        ],
+        "pallet_last": "P122373",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26303-w2-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 84,
+        "lot_id": "L263025B",
+        "packs": 1680,
+        "pallet_first": "P122436",
+        "pallet_ids": [
+         "P122436",
+         "P122437"
+        ],
+        "pallet_last": "P122437",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26303-w2-01/4",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 230,
+        "lot_id": "L263023B",
+        "packs": 4600,
+        "pallet_first": "P122484",
+        "pallet_ids": [
+         "P122484",
+         "P122485",
+         "P122486",
+         "P122487"
+        ],
+        "pallet_last": "P122487",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26303-w2-01/5",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 12740,
+      "pallets": 12,
+      "source_record_id": "TR-26303-w2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-30T08:00",
+      "t_depart": "2026-10-30T05:19",
+      "t_planned_arrive": "2026-10-30T07:55",
+      "truck_id": "TR-26303-w2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26304-w2-01",
+      "lines": [
+       {
+        "cases": 82,
+        "lot_id": "L263035A",
+        "packs": 1640,
+        "pallet_first": "P122527",
+        "pallet_ids": [
+         "P122527",
+         "P122528"
+        ],
+        "pallet_last": "P122528",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26304-w2-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 79,
+        "lot_id": "L263035B",
+        "packs": 1580,
+        "pallet_first": "P122644",
+        "pallet_ids": [
+         "P122644",
+         "P122645"
+        ],
+        "pallet_last": "P122645",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26304-w2-01/3",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 3220,
+      "pallets": 4,
+      "source_record_id": "TR-26304-w2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-31T08:00",
+      "t_depart": "2026-10-31T05:19",
+      "t_planned_arrive": "2026-10-31T07:55",
+      "truck_id": "TR-26304-w2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26305-w2-01",
+      "lines": [
+       {
+        "cases": 228,
+        "lot_id": "L263043B",
+        "packs": 4560,
+        "pallet_first": "P122967",
+        "pallet_ids": [
+         "P122967",
+         "P122968",
+         "P122969",
+         "P122970"
+        ],
+        "pallet_last": "P122970",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26305-w2-01/3",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 4560,
+      "pallets": 4,
+      "source_record_id": "TR-26305-w2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-01T08:00",
+      "t_depart": "2026-11-01T05:19",
+      "t_planned_arrive": "2026-11-01T07:55",
+      "truck_id": "TR-26305-w2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26306-w2-01",
+      "lines": [
+       {
+        "cases": 246,
+        "lot_id": "L263053A",
+        "packs": 4920,
+        "pallet_first": "P123022",
+        "pallet_ids": [
+         "P123022",
+         "P123023",
+         "P123024",
+         "P123025",
+         "P123026"
+        ],
+        "pallet_last": "P123026",
+        "pallets": 5,
+        "source_record_id": "DEL-TR-26306-w2-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 86,
+        "lot_id": "L263055A",
+        "packs": 1720,
+        "pallet_first": "P123094",
+        "pallet_ids": [
+         "P123094",
+         "P123095"
+        ],
+        "pallet_last": "P123095",
+        "pallets": 2,
+        "source_record_id": "DEL-TR-26306-w2-01/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 6640,
+      "pallets": 7,
+      "source_record_id": "TR-26306-w2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-02T08:00",
+      "t_depart": "2026-11-02T05:19",
+      "t_planned_arrive": "2026-11-02T07:55",
+      "truck_id": "TR-26306-w2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26307-w2-01",
+      "lines": [
+       {
+        "cases": 224,
+        "lot_id": "L263063A",
+        "packs": 4480,
+        "pallet_first": "P123317",
+        "pallet_ids": [
+         "P123317",
+         "P123318",
+         "P123319",
+         "P123320"
+        ],
+        "pallet_last": "P123320",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26307-w2-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 225,
+        "lot_id": "L263063B",
+        "packs": 4500,
+        "pallet_first": "P123380",
+        "pallet_ids": [
+         "P123380",
+         "P123381",
+         "P123382",
+         "P123383"
+        ],
+        "pallet_last": "P123383",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26307-w2-01/3",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 8980,
+      "pallets": 8,
+      "source_record_id": "TR-26307-w2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-03T08:00",
+      "t_depart": "2026-11-03T05:19",
+      "t_planned_arrive": "2026-11-03T07:55",
+      "truck_id": "TR-26307-w2-01"
+     }
+    ]
+   },
+   {
+    "cases": 1769,
+    "channel": "manufacturer",
+    "customer_gln": "9521004000106",
+    "deliveries": 5,
+    "lots": [
+     "L263023B",
+     "L263025B",
+     "L263033A",
+     "L263035B",
+     "L263043B",
+     "L263045A",
+     "L263053B",
+     "L263055A",
+     "L263065A"
+    ],
+    "name": "Food manufacturer store",
+    "on_road": {
+     "packs": 0,
+     "pallets": 0,
+     "trucks": 0
+    },
+    "packs": 35380,
+    "packs_arrived": 35380,
+    "pallets": 32,
+    "pallets_arrived": 32,
+    "place_id": "cg",
+    "source_record_id": "9521004000106",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-10-30T08:00",
+    "t_last_arrive": "2026-11-03T08:00",
+    "town": "Odense",
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26303-m-01",
+      "lines": [
+       {
+        "cases": 169,
+        "lot_id": "L263025B",
+        "packs": 3380,
+        "pallet_first": "P122438",
+        "pallet_ids": [
+         "P122438",
+         "P122439",
+         "P122440"
+        ],
+        "pallet_last": "P122440",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26303-m-01/4",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 230,
+        "lot_id": "L263023B",
+        "packs": 4600,
+        "pallet_first": "P122488",
+        "pallet_ids": [
+         "P122488",
+         "P122489",
+         "P122490",
+         "P122491"
+        ],
+        "pallet_last": "P122491",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26303-m-01/5",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 7980,
+      "pallets": 7,
+      "source_record_id": "TR-26303-m-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-30T08:00",
+      "t_depart": "2026-10-30T07:18",
+      "t_planned_arrive": "2026-10-30T07:55",
+      "truck_id": "TR-26303-m-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26304-m-01",
+      "lines": [
+       {
+        "cases": 232,
+        "lot_id": "L263033A",
+        "packs": 4640,
+        "pallet_first": "P122608",
+        "pallet_ids": [
+         "P122608",
+         "P122609",
+         "P122610",
+         "P122611"
+        ],
+        "pallet_last": "P122611",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26304-m-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 159,
+        "lot_id": "L263035B",
+        "packs": 3180,
+        "pallet_first": "P122646",
+        "pallet_ids": [
+         "P122646",
+         "P122647",
+         "P122648"
+        ],
+        "pallet_last": "P122648",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26304-m-01/3",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 7820,
+      "pallets": 7,
+      "source_record_id": "TR-26304-m-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-31T08:00",
+      "t_depart": "2026-10-31T07:18",
+      "t_planned_arrive": "2026-10-31T07:55",
+      "truck_id": "TR-26304-m-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26305-m-01",
+      "lines": [
+       {
+        "cases": 171,
+        "lot_id": "L263045A",
+        "packs": 3420,
+        "pallet_first": "P122857",
+        "pallet_ids": [
+         "P122857",
+         "P122858",
+         "P122859"
+        ],
+        "pallet_last": "P122859",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26305-m-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 228,
+        "lot_id": "L263043B",
+        "packs": 4560,
+        "pallet_first": "P122971",
+        "pallet_ids": [
+         "P122971",
+         "P122972",
+         "P122973",
+         "P122974"
+        ],
+        "pallet_last": "P122974",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26305-m-01/5",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 7980,
+      "pallets": 7,
+      "source_record_id": "TR-26305-m-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-01T08:00",
+      "t_depart": "2026-11-01T07:18",
+      "t_planned_arrive": "2026-11-01T07:55",
+      "truck_id": "TR-26305-m-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26306-m-01",
+      "lines": [
+       {
+        "cases": 172,
+        "lot_id": "L263055A",
+        "packs": 3440,
+        "pallet_first": "P123096",
+        "pallet_ids": [
+         "P123096",
+         "P123097",
+         "P123098"
+        ],
+        "pallet_last": "P123098",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26306-m-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 242,
+        "lot_id": "L263053B",
+        "packs": 4840,
+        "pallet_first": "P123154",
+        "pallet_ids": [
+         "P123154",
+         "P123155",
+         "P123156",
+         "P123157",
+         "P123158"
+        ],
+        "pallet_last": "P123158",
+        "pallets": 5,
+        "source_record_id": "DEL-TR-26306-m-01/4",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 8280,
+      "pallets": 8,
+      "source_record_id": "TR-26306-m-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-02T08:00",
+      "t_depart": "2026-11-02T07:18",
+      "t_planned_arrive": "2026-11-02T07:55",
+      "truck_id": "TR-26306-m-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26307-m-01",
+      "lines": [
+       {
+        "cases": 166,
+        "lot_id": "L263065A",
+        "packs": 3320,
+        "pallet_first": "P123332",
+        "pallet_ids": [
+         "P123332",
+         "P123333",
+         "P123334"
+        ],
+        "pallet_last": "P123334",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26307-m-01/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 3320,
+      "pallets": 3,
+      "source_record_id": "TR-26307-m-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-03T08:00",
+      "t_depart": "2026-11-03T07:18",
+      "t_planned_arrive": "2026-11-03T07:55",
+      "truck_id": "TR-26307-m-01"
+     }
+    ]
+   },
+   {
+    "cases": 2253,
+    "channel": "manufacturer",
+    "customer_gln": "9521004000113",
+    "deliveries": 5,
+    "lots": [
+     "L263023A",
+     "L263025A",
+     "L263033B",
+     "L263035A",
+     "L263043A",
+     "L263045B",
+     "L263053A",
+     "L263055B",
+     "L263063A",
+     "L263063B",
+     "L263065B"
+    ],
+    "name": "Food manufacturer store Herning",
+    "on_road": {
+     "packs": 0,
+     "pallets": 0,
+     "trucks": 0
+    },
+    "packs": 45060,
+    "packs_arrived": 45060,
+    "pallets": 41,
+    "pallets_arrived": 41,
+    "place_id": "cg2",
+    "source_record_id": "9521004000113",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-10-30T08:00",
+    "t_last_arrive": "2026-11-03T08:00",
+    "town": "Herning",
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26303-m2-01",
+      "lines": [
+       {
+        "cases": 236,
+        "lot_id": "L263023A",
+        "packs": 4720,
+        "pallet_first": "P122306",
+        "pallet_ids": [
+         "P122306",
+         "P122307",
+         "P122308",
+         "P122309"
+        ],
+        "pallet_last": "P122309",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26303-m2-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 174,
+        "lot_id": "L263025A",
+        "packs": 3480,
+        "pallet_first": "P122374",
+        "pallet_ids": [
+         "P122374",
+         "P122375",
+         "P122376"
+        ],
+        "pallet_last": "P122376",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26303-m2-01/2",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 8200,
+      "pallets": 7,
+      "source_record_id": "TR-26303-m2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-30T08:00",
+      "t_depart": "2026-10-30T06:45",
+      "t_planned_arrive": "2026-10-30T07:55",
+      "truck_id": "TR-26303-m2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26304-m2-01",
+      "lines": [
+       {
+        "cases": 165,
+        "lot_id": "L263035A",
+        "packs": 3300,
+        "pallet_first": "P122529",
+        "pallet_ids": [
+         "P122529",
+         "P122530",
+         "P122531"
+        ],
+        "pallet_last": "P122531",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26304-m2-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 230,
+        "lot_id": "L263033B",
+        "packs": 4600,
+        "pallet_first": "P122699",
+        "pallet_ids": [
+         "P122699",
+         "P122700",
+         "P122701",
+         "P122702"
+        ],
+        "pallet_last": "P122702",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26304-m2-01/4",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 7900,
+      "pallets": 7,
+      "source_record_id": "TR-26304-m2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-10-31T08:00",
+      "t_depart": "2026-10-31T06:45",
+      "t_planned_arrive": "2026-10-31T07:55",
+      "truck_id": "TR-26304-m2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26305-m2-01",
+      "lines": [
+       {
+        "cases": 245,
+        "lot_id": "L263043A",
+        "packs": 4900,
+        "pallet_first": "P122788",
+        "pallet_ids": [
+         "P122788",
+         "P122789",
+         "P122790",
+         "P122791",
+         "P122792"
+        ],
+        "pallet_last": "P122792",
+        "pallets": 5,
+        "source_record_id": "DEL-TR-26305-m2-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 167,
+        "lot_id": "L263045B",
+        "packs": 3340,
+        "pallet_first": "P122891",
+        "pallet_ids": [
+         "P122891",
+         "P122892",
+         "P122893"
+        ],
+        "pallet_last": "P122893",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26305-m2-01/3",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 8240,
+      "pallets": 8,
+      "source_record_id": "TR-26305-m2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-01T08:00",
+      "t_depart": "2026-11-01T06:45",
+      "t_planned_arrive": "2026-11-01T07:55",
+      "truck_id": "TR-26305-m2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26306-m2-01",
+      "lines": [
+       {
+        "cases": 245,
+        "lot_id": "L263053A",
+        "packs": 4900,
+        "pallet_first": "P123027",
+        "pallet_ids": [
+         "P123027",
+         "P123028",
+         "P123029",
+         "P123030",
+         "P123031"
+        ],
+        "pallet_last": "P123031",
+        "pallets": 5,
+        "source_record_id": "DEL-TR-26306-m2-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 169,
+        "lot_id": "L263055B",
+        "packs": 3380,
+        "pallet_first": "P123129",
+        "pallet_ids": [
+         "P123129",
+         "P123130",
+         "P123131"
+        ],
+        "pallet_last": "P123131",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26306-m2-01/3",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 8280,
+      "pallets": 8,
+      "source_record_id": "TR-26306-m2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-02T08:00",
+      "t_depart": "2026-11-02T06:45",
+      "t_planned_arrive": "2026-11-02T07:55",
+      "truck_id": "TR-26306-m2-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26307-m2-01",
+      "lines": [
+       {
+        "cases": 223,
+        "lot_id": "L263063A",
+        "packs": 4460,
+        "pallet_first": "P123321",
+        "pallet_ids": [
+         "P123321",
+         "P123322",
+         "P123323",
+         "P123324"
+        ],
+        "pallet_last": "P123324",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26307-m2-01/2",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 225,
+        "lot_id": "L263063B",
+        "packs": 4500,
+        "pallet_first": "P123384",
+        "pallet_ids": [
+         "P123384",
+         "P123385",
+         "P123386",
+         "P123387"
+        ],
+        "pallet_last": "P123387",
+        "pallets": 4,
+        "source_record_id": "DEL-TR-26307-m2-01/3",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 174,
+        "lot_id": "L263065B",
+        "packs": 3480,
+        "pallet_first": "P123422",
+        "pallet_ids": [
+         "P123422",
+         "P123423",
+         "P123424"
+        ],
+        "pallet_last": "P123424",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26307-m2-01/4",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 12440,
+      "pallets": 11,
+      "source_record_id": "TR-26307-m2-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-03T08:00",
+      "t_depart": "2026-11-03T06:45",
+      "t_planned_arrive": "2026-11-03T07:55",
+      "truck_id": "TR-26307-m2-01"
+     }
+    ]
+   },
+   {
+    "cases": 1561,
+    "channel": "export",
+    "customer_gln": "9521005000105",
+    "deliveries": 5,
+    "lots": [
+     "L263023A",
+     "L263023B",
+     "L263033A",
+     "L263033B",
+     "L263043A",
+     "L263043B",
+     "L263053A",
+     "L263053B",
+     "L263063A",
+     "L263063B"
+    ],
+    "name": "Importer",
+    "on_road": {
+     "packs": 18800,
+     "pallets": 18,
+     "trucks": 3
+    },
+    "packs": 31220,
+    "packs_arrived": 12420,
+    "pallets": 30,
+    "pallets_arrived": 12,
+    "place_id": "importer",
+    "source_record_id": "9521005000105",
+    "source_table": "erp_customers",
+    "t_first_arrive": "2026-11-02T08:00",
+    "t_last_arrive": "2026-11-06T07:55",
+    "town": null,
+    "trucks": [
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26303-e-01",
+      "lines": [
+       {
+        "cases": 158,
+        "lot_id": "L263023A",
+        "packs": 3160,
+        "pallet_first": "P122310",
+        "pallet_ids": [
+         "P122310",
+         "P122311",
+         "P122312"
+        ],
+        "pallet_last": "P122312",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26303-e-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 154,
+        "lot_id": "L263023B",
+        "packs": 3080,
+        "pallet_first": "P122492",
+        "pallet_ids": [
+         "P122492",
+         "P122493",
+         "P122494"
+        ],
+        "pallet_last": "P122494",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26303-e-01/7",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 6240,
+      "pallets": 6,
+      "source_record_id": "TR-26303-e-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-02T08:00",
+      "t_depart": "2026-10-30T08:00",
+      "t_planned_arrive": "2026-11-02T07:55",
+      "truck_id": "TR-26303-e-01"
+     },
+     {
+      "arrived": true,
+      "delivery_id": "DEL-TR-26304-e-01",
+      "lines": [
+       {
+        "cases": 155,
+        "lot_id": "L263033A",
+        "packs": 3100,
+        "pallet_first": "P122612",
+        "pallet_ids": [
+         "P122612",
+         "P122613",
+         "P122614"
+        ],
+        "pallet_last": "P122614",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26304-e-01/3",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 154,
+        "lot_id": "L263033B",
+        "packs": 3080,
+        "pallet_first": "P122703",
+        "pallet_ids": [
+         "P122703",
+         "P122704",
+         "P122705"
+        ],
+        "pallet_last": "P122705",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26304-e-01/6",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 6180,
+      "pallets": 6,
+      "source_record_id": "TR-26304-e-01",
+      "source_table": "tms_shipments",
+      "t_arrive": "2026-11-03T08:00",
+      "t_depart": "2026-10-31T08:00",
+      "t_planned_arrive": "2026-11-03T07:55",
+      "truck_id": "TR-26304-e-01"
+     },
+     {
+      "arrived": false,
+      "delivery_id": "DEL-TR-26305-e-01",
+      "lines": [
+       {
+        "cases": 164,
+        "lot_id": "L263043A",
+        "packs": 3280,
+        "pallet_first": "P122793",
+        "pallet_ids": [
+         "P122793",
+         "P122794",
+         "P122795"
+        ],
+        "pallet_last": "P122795",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26305-e-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 152,
+        "lot_id": "L263043B",
+        "packs": 3040,
+        "pallet_first": "P122975",
+        "pallet_ids": [
+         "P122975",
+         "P122976",
+         "P122977"
+        ],
+        "pallet_last": "P122977",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26305-e-01/7",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 6320,
+      "pallets": 6,
+      "source_record_id": "TR-26305-e-01",
+      "source_table": "tms_shipments",
+      "t_arrive": null,
+      "t_depart": "2026-11-01T08:00",
+      "t_planned_arrive": "2026-11-04T07:55",
+      "truck_id": "TR-26305-e-01"
+     },
+     {
+      "arrived": false,
+      "delivery_id": "DEL-TR-26306-e-01",
+      "lines": [
+       {
+        "cases": 164,
+        "lot_id": "L263053A",
+        "packs": 3280,
+        "pallet_first": "P123032",
+        "pallet_ids": [
+         "P123032",
+         "P123033",
+         "P123034"
+        ],
+        "pallet_last": "P123034",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26306-e-01/1",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 161,
+        "lot_id": "L263053B",
+        "packs": 3220,
+        "pallet_first": "P123159",
+        "pallet_ids": [
+         "P123159",
+         "P123160",
+         "P123161"
+        ],
+        "pallet_last": "P123161",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26306-e-01/5",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 6500,
+      "pallets": 6,
+      "source_record_id": "TR-26306-e-01",
+      "source_table": "tms_shipments",
+      "t_arrive": null,
+      "t_depart": "2026-11-02T08:00",
+      "t_planned_arrive": "2026-11-05T07:55",
+      "truck_id": "TR-26306-e-01"
+     },
+     {
+      "arrived": false,
+      "delivery_id": "DEL-TR-26307-e-01",
+      "lines": [
+       {
+        "cases": 149,
+        "lot_id": "L263063A",
+        "packs": 2980,
+        "pallet_first": "P123325",
+        "pallet_ids": [
+         "P123325",
+         "P123326",
+         "P123327"
+        ],
+        "pallet_last": "P123327",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26307-e-01/3",
+        "source_table": "erp_delivery_lines"
+       },
+       {
+        "cases": 150,
+        "lot_id": "L263063B",
+        "packs": 3000,
+        "pallet_first": "P123388",
+        "pallet_ids": [
+         "P123388",
+         "P123389",
+         "P123390"
+        ],
+        "pallet_last": "P123390",
+        "pallets": 3,
+        "source_record_id": "DEL-TR-26307-e-01/5",
+        "source_table": "erp_delivery_lines"
+       }
+      ],
+      "packs": 5980,
+      "pallets": 6,
+      "source_record_id": "TR-26307-e-01",
+      "source_table": "tms_shipments",
+      "t_arrive": null,
+      "t_depart": "2026-11-03T08:00",
+      "t_planned_arrive": "2026-11-06T07:55",
+      "truck_id": "TR-26307-e-01"
+     }
+    ]
+   }
+  ],
+  "gaps": [],
+  "lots": [
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-09",
+    "best_before_batch": "2026-12-09",
+    "line_id": "LN-3",
+    "lot_id": "L263023A",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 31520,
+    "packs_in_cold_store": 0,
+    "packs_made": 31520,
+    "packs_put_away": 31520,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263023A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-29T14:00",
+    "t_start": "2026-10-29T06:05"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-09",
+    "best_before_batch": "2026-12-09",
+    "line_id": "LN-3",
+    "lot_id": "L263023B",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 30700,
+    "packs_in_cold_store": 0,
+    "packs_made": 30700,
+    "packs_put_away": 30700,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263023B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-29T22:30",
+    "t_start": "2026-10-29T14:35"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-09",
+    "best_before_batch": "2026-12-09",
+    "line_id": "LN-5",
+    "lot_id": "L263025A",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6960,
+    "packs_in_cold_store": 0,
+    "packs_made": 6960,
+    "packs_put_away": 6960,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263025A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-29T14:00",
+    "t_start": "2026-10-29T06:25"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-09",
+    "best_before_batch": "2026-12-09",
+    "line_id": "LN-5",
+    "lot_id": "L263025B",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6760,
+    "packs_in_cold_store": 0,
+    "packs_made": 6760,
+    "packs_put_away": 6760,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263025B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-29T22:30",
+    "t_start": "2026-10-29T14:55"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-10",
+    "best_before_batch": "2026-12-10",
+    "line_id": "LN-3",
+    "lot_id": "L263033A",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 30980,
+    "packs_in_cold_store": 0,
+    "packs_made": 30980,
+    "packs_put_away": 30980,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263033A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-30T14:00",
+    "t_start": "2026-10-30T06:05"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-10",
+    "best_before_batch": "2026-12-10",
+    "line_id": "LN-3",
+    "lot_id": "L263033B",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 30700,
+    "packs_in_cold_store": 0,
+    "packs_made": 30700,
+    "packs_put_away": 30700,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263033B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-30T22:30",
+    "t_start": "2026-10-30T14:35"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-10",
+    "best_before_batch": "2026-12-10",
+    "line_id": "LN-5",
+    "lot_id": "L263035A",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6600,
+    "packs_in_cold_store": 0,
+    "packs_made": 6600,
+    "packs_put_away": 6600,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263035A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-30T14:00",
+    "t_start": "2026-10-30T06:25"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-10",
+    "best_before_batch": "2026-12-10",
+    "line_id": "LN-5",
+    "lot_id": "L263035B",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6360,
+    "packs_in_cold_store": 0,
+    "packs_made": 6360,
+    "packs_put_away": 6360,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263035B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-30T22:30",
+    "t_start": "2026-10-30T14:55"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-11",
+    "best_before_batch": "2026-12-11",
+    "line_id": "LN-3",
+    "lot_id": "L263043A",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 32760,
+    "packs_in_cold_store": 0,
+    "packs_made": 32760,
+    "packs_put_away": 32760,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263043A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-31T14:00",
+    "t_start": "2026-10-31T06:05"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-11",
+    "best_before_batch": "2026-12-11",
+    "line_id": "LN-3",
+    "lot_id": "L263043B",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 30420,
+    "packs_in_cold_store": 0,
+    "packs_made": 30420,
+    "packs_put_away": 30420,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263043B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-31T22:30",
+    "t_start": "2026-10-31T14:35"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-11",
+    "best_before_batch": "2026-12-11",
+    "line_id": "LN-5",
+    "lot_id": "L263045A",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6820,
+    "packs_in_cold_store": 0,
+    "packs_made": 6820,
+    "packs_put_away": 6820,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263045A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-31T14:00",
+    "t_start": "2026-10-31T06:25"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-11",
+    "best_before_batch": "2026-12-11",
+    "line_id": "LN-5",
+    "lot_id": "L263045B",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6700,
+    "packs_in_cold_store": 0,
+    "packs_made": 6700,
+    "packs_put_away": 6700,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263045B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-10-31T22:30",
+    "t_start": "2026-10-31T14:55"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-12",
+    "best_before_batch": "2026-12-12",
+    "line_id": "LN-3",
+    "lot_id": "L263053A",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 32760,
+    "packs_in_cold_store": 0,
+    "packs_made": 32760,
+    "packs_put_away": 32760,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263053A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-01T14:00",
+    "t_start": "2026-11-01T06:05"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-12",
+    "best_before_batch": "2026-12-12",
+    "line_id": "LN-3",
+    "lot_id": "L263053B",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 32220,
+    "packs_in_cold_store": 0,
+    "packs_made": 32220,
+    "packs_put_away": 32220,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263053B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-01T22:30",
+    "t_start": "2026-11-01T14:35"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-12",
+    "best_before_batch": "2026-12-12",
+    "line_id": "LN-5",
+    "lot_id": "L263055A",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6880,
+    "packs_in_cold_store": 0,
+    "packs_made": 6880,
+    "packs_put_away": 6880,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263055A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-01T14:00",
+    "t_start": "2026-11-01T06:25"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-12",
+    "best_before_batch": "2026-12-12",
+    "line_id": "LN-5",
+    "lot_id": "L263055B",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6740,
+    "packs_in_cold_store": 0,
+    "packs_made": 6740,
+    "packs_put_away": 6740,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263055B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-01T22:30",
+    "t_start": "2026-11-01T14:55"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-13",
+    "best_before_batch": "2026-12-13",
+    "line_id": "LN-3",
+    "lot_id": "L263063A",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 29800,
+    "packs_in_cold_store": 0,
+    "packs_made": 29800,
+    "packs_put_away": 29800,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263063A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-02T14:00",
+    "t_start": "2026-11-02T06:05"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-13",
+    "best_before_batch": "2026-12-13",
+    "line_id": "LN-3",
+    "lot_id": "L263063B",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 30000,
+    "packs_in_cold_store": 0,
+    "packs_made": 30000,
+    "packs_put_away": 30000,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263063B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-02T22:30",
+    "t_start": "2026-11-02T14:35"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-13",
+    "best_before_batch": "2026-12-13",
+    "line_id": "LN-5",
+    "lot_id": "L263065A",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6640,
+    "packs_in_cold_store": 0,
+    "packs_made": 6640,
+    "packs_put_away": 6640,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263065A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-02T14:00",
+    "t_start": "2026-11-02T06:25"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-13",
+    "best_before_batch": "2026-12-13",
+    "line_id": "LN-5",
+    "lot_id": "L263065B",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 6960,
+    "packs_in_cold_store": 0,
+    "packs_made": 6960,
+    "packs_put_away": 6960,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263065B",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-02T22:30",
+    "t_start": "2026-11-02T14:55"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-14",
+    "best_before_batch": "2026-12-14",
+    "line_id": "LN-3",
+    "lot_id": "L263073A",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 0,
+    "packs_in_cold_store": 31100,
+    "packs_made": 31100,
+    "packs_put_away": 31100,
+    "pallets_in_cold_store": 27,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263073A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-03T14:00",
+    "t_start": "2026-11-03T06:05"
+   },
+   {
+    "barcode": "9521001100151",
+    "best_before": "2026-12-14",
+    "best_before_batch": null,
+    "line_id": "LN-3",
+    "lot_id": "L263073B",
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_despatched": 0,
+    "packs_in_cold_store": 0,
+    "packs_made": null,
+    "packs_put_away": 0,
+    "pallets_in_cold_store": 0,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "L263073B",
+    "source_table": "mes_pack_runs",
+    "state": "packing",
+    "t_end": null,
+    "t_start": "2026-11-03T14:35"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-14",
+    "best_before_batch": "2026-12-14",
+    "line_id": "LN-5",
+    "lot_id": "L263075A",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 0,
+    "packs_in_cold_store": 6760,
+    "packs_made": 6760,
+    "packs_put_away": 6760,
+    "pallets_in_cold_store": 7,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263075A",
+    "source_table": "mes_pack_runs",
+    "state": "packed",
+    "t_end": "2026-11-03T14:00",
+    "t_start": "2026-11-03T06:25"
+   },
+   {
+    "barcode": "9521001200202",
+    "best_before": "2026-12-14",
+    "best_before_batch": null,
+    "line_id": "LN-5",
+    "lot_id": "L263075B",
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_despatched": 0,
+    "packs_in_cold_store": 0,
+    "packs_made": null,
+    "packs_put_away": 0,
+    "pallets_in_cold_store": 0,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "L263075B",
+    "source_table": "mes_pack_runs",
+    "state": "packing",
+    "t_end": null,
+    "t_start": "2026-11-03T14:55"
+   }
+  ],
+  "products": [
+   {
+    "barcode": "9521001100151",
+    "lots": [
+     {
+      "best_before": "2026-12-09",
+      "lot_id": "L263023A",
+      "source_record_id": "L263023A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-09",
+      "lot_id": "L263023B",
+      "source_record_id": "L263023B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-10",
+      "lot_id": "L263033A",
+      "source_record_id": "L263033A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-10",
+      "lot_id": "L263033B",
+      "source_record_id": "L263033B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-11",
+      "lot_id": "L263043A",
+      "source_record_id": "L263043A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-11",
+      "lot_id": "L263043B",
+      "source_record_id": "L263043B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-12",
+      "lot_id": "L263053A",
+      "source_record_id": "L263053A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-12",
+      "lot_id": "L263053B",
+      "source_record_id": "L263053B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-13",
+      "lot_id": "L263063A",
+      "source_record_id": "L263063A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-13",
+      "lot_id": "L263063B",
+      "source_record_id": "L263063B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-14",
+      "lot_id": "L263073A",
+      "source_record_id": "L263073A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-14",
+      "lot_id": "L263073B",
+      "source_record_id": "L263073B",
+      "source_table": "mes_pack_runs"
+     }
+    ],
+    "material_no": "30000150",
+    "pack_g": 150,
+    "packs_per_case": 20,
+    "product": "Sliced semi-hard cheese, 150 g pack",
+    "source_record_id": "30000150",
+    "source_table": "erp_materials"
+   },
+   {
+    "barcode": "9521001200202",
+    "lots": [
+     {
+      "best_before": "2026-12-09",
+      "lot_id": "L263025A",
+      "source_record_id": "L263025A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-09",
+      "lot_id": "L263025B",
+      "source_record_id": "L263025B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-10",
+      "lot_id": "L263035A",
+      "source_record_id": "L263035A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-10",
+      "lot_id": "L263035B",
+      "source_record_id": "L263035B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-11",
+      "lot_id": "L263045A",
+      "source_record_id": "L263045A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-11",
+      "lot_id": "L263045B",
+      "source_record_id": "L263045B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-12",
+      "lot_id": "L263055A",
+      "source_record_id": "L263055A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-12",
+      "lot_id": "L263055B",
+      "source_record_id": "L263055B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-13",
+      "lot_id": "L263065A",
+      "source_record_id": "L263065A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-13",
+      "lot_id": "L263065B",
+      "source_record_id": "L263065B",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-14",
+      "lot_id": "L263075A",
+      "source_record_id": "L263075A",
+      "source_table": "mes_pack_runs"
+     },
+     {
+      "best_before": "2026-12-14",
+      "lot_id": "L263075B",
+      "source_record_id": "L263075B",
+      "source_table": "mes_pack_runs"
+     }
+    ],
+    "material_no": "30000200",
+    "pack_g": 200,
+    "packs_per_case": 20,
+    "product": "Grated cheese from offcuts, 200 g bag",
+    "source_record_id": "30000200",
+    "source_table": "erp_materials"
+   }
+  ],
+  "sent": false,
+  "totals": {
+   "customers": 9,
+   "difference": 0,
+   "difference_basis": "packs made less cold store, on our trucks and at customers; 0 when the records add up",
+   "lots": 24,
+   "lots_packing": 2,
+   "packs_at_customers": 360480,
+   "packs_at_customers_by_channel": {
+    "export": 12420,
+    "manufacturer": 80440,
+    "retailer": 204020,
+    "wholesaler": 63600
+   },
+   "packs_despatched": 379280,
+   "packs_in_cold_store": 37860,
+   "packs_made": 417140,
+   "packs_on_trucks": 18800,
+   "packs_put_away": 417140,
+   "pallets_despatched": 347,
+   "pallets_in_cold_store": 34,
+   "pallets_on_trucks": 18,
+   "trucks_on_road": 3
+  }
+ },
+ "run": "doors-A",
+ "synthetic": true
+}

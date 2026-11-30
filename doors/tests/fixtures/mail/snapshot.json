@@ -1,0 +1,111 @@
+{
+ "agent_runs": [
+  {
+   "agent": "quality-signal",
+   "agent_run_id": "AR-quality-signal-MAIL-0001-1",
+   "case_id": "MAIL-0001",
+   "cost": null,
+   "cost_note": "The provider reported no price per call; cost is computed from its price list, not here.",
+   "findings": [
+    {
+     "agent_run_id": "AR-quality-signal-MAIL-0001-1",
+     "case_id": "MAIL-0001",
+     "evidence": [
+      {
+       "record": "S-26-1159 is waiting for its result: environmental swab, SL-3, blade, lot L263053A, taken 2026-11-01T10:30",
+       "seq": 1
+      }
+     ],
+     "finding_id": "AR-quality-signal-MAIL-0001-1/F01",
+     "kind": "proposal",
+     "lots": [
+      "L263053A"
+     ],
+     "match": {
+      "candidates": [],
+      "confidence": "high",
+      "conflicts": [],
+      "message_id": "MAIL-0001",
+      "reason": "The e-mail\u2019s environmental swab matches the blade on slicer 3 sampled at 2026-11-01T10:30, which uniquely identifies this waiting sample.",
+      "sample_id": "S-26-1159",
+      "sample_quote": "sampling point: blade, slicer 3\nsampled: 1 November 2026, 10:30",
+      "verdict": "detected",
+      "verdict_quote": "Listeria monocytogenes was detected."
+     },
+     "proposed_change": "Register the result of sample S-26-1159 as detected, once a person has confirmed the match.",
+     "recorded_at": "2026-11-03T15:00",
+     "text": "The e-mail\u2019s environmental swab matches the blade on slicer 3 sampled at 2026-11-01T10:30, which uniquely identifies this waiting sample.",
+     "title": "E-mail MAIL-0001 is about sample S-26-1159: detected"
+    }
+   ],
+   "input_tokens": 12155,
+   "model": "recall-agents-gpt-6-luna",
+   "output_tokens": 311,
+   "provider": "foundry",
+   "recorded_at": "2026-11-03T15:00",
+   "refused": [],
+   "runner": "github-copilot-sdk 1.0.31",
+   "status": "completed",
+   "tool_calls": [
+    {
+     "answer_chars": 26863,
+     "args": {
+      "as_of": "2026-11-03T15:00",
+      "run": "demo-mail"
+     },
+     "seq": 1,
+     "tool": "twin_samples"
+    }
+   ],
+   "wall_seconds": 52.9,
+   "wall_started": "2026-11-16T14:56:50Z"
+  }
+ ],
+ "cases": {
+  "cases": [],
+  "holds": []
+ },
+ "cursor": "2026-11-03T15:00",
+ "decisions": [],
+ "inbox": [
+  {
+   "decision": null,
+   "email": "Subject: Laboratory report LR-2026-48219\n\nHello,\n\nour report LR-2026-48219 concerns the environmental swab you sent us with the courier of 1 November:\nsampling point: blade, slicer 3\nsampled: 1 November 2026, 10:30\n\nListeria monocytogenes was detected. Please call us if you need more detail.\n\nBest regards\nSample reception, contract laboratory",
+   "message_id": "MAIL-0001",
+   "proposal": {
+    "agent_run_id": "AR-quality-signal-MAIL-0001-1",
+    "by": "agent quality-signal",
+    "candidates": [],
+    "confidence": "high",
+    "conflicts": [],
+    "finding_id": "AR-quality-signal-MAIL-0001-1/F01",
+    "mark": "proposed by an agent",
+    "proposed_at": "2026-11-03T15:00",
+    "reason": "The e-mail\u2019s environmental swab matches the blade on slicer 3 sampled at 2026-11-01T10:30, which uniquely identifies this waiting sample.",
+    "sample_id": "S-26-1159",
+    "sample_quote": "sampling point: blade, slicer 3\nsampled: 1 November 2026, 10:30",
+    "verdict": "detected",
+    "verdict_quote": "Listeria monocytogenes was detected."
+   },
+   "received_at": "2026-11-03T15:00",
+   "state": "proposed",
+   "state_text": "Match proposed by agent quality-signal: sample S-26-1159, detected; not yet confirmed by a person",
+   "unconfirmed_positive": {
+    "proposed_at": "2026-11-03T15:00",
+    "raised_by": "agent and e-mail text",
+    "received_at": "2026-11-03T15:00",
+    "sample_id": "S-26-1159",
+    "text": "Positive result read by an agent, not yet confirmed by a person. No case is opened and no stock is held until a person confirms.",
+    "verdict": "detected"
+   }
+  }
+ ],
+ "job": {
+  "busy": false,
+  "job": null
+ },
+ "notice": {},
+ "proposals": [],
+ "run": "demo-mail",
+ "scope_brief": {}
+}

@@ -1,0 +1,8 @@
+{
+  "name": "three-bundle",
+  "private": true,
+  "description": "Builds frontend/vendor/three-0.187.0/three-r187.global.min.js from the npm package three and entry-global.js.",
+  "type": "commonjs",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "esbuild": "0.28.2", "three": "0.187.0" }
+}

@@ -1,0 +1,255 @@
+{
+  "procedure": "RP-01",
+  "title": "Withdrawal and recall procedure, as the Incident Supervisor runs it",
+  "about": "Written by hand from RP-01 and AP-01 and reviewed. The Supervisor follows this file; no model derives the steps from the documents. The order of the investigation is the order of the list 'investigation'. Every step and every action cites a section of a document of the folder procedures/.",
+  "documents": [
+    {"number": "RP-01", "version": 1},
+    {"number": "AP-01", "version": 1},
+    {"number": "NT-01", "version": 1},
+    {"number": "SC-01", "version": 2},
+    {"number": "EM-01", "version": 2},
+    {"number": "HR-01", "version": 1},
+    {"number": "IM-01", "version": 1}
+  ],
+  "steps": [
+    {
+      "id": "4.1",
+      "title": "Check the laboratory mail",
+      "who": "agent",
+      "mark": "~",
+      "kind": "mail_check",
+      "agent": "quality-signal",
+      "produces": "proposed_match",
+      "cite": {"doc": "RP-01", "section": "4.1"},
+      "also": [],
+      "skip_when": ["opened_by_report"],
+      "needs": []
+    },
+    {
+      "id": "4.2",
+      "title": "Confirm the match: the case opens, own stock is held",
+      "who": "person",
+      "mark": "!",
+      "kind": "confirm_match",
+      "approval": {
+        "action": "Confirm the match of a laboratory e-mail",
+        "roles": ["qa_manager"],
+        "cite": {"doc": "AP-01", "section": "3"}
+      },
+      "cite": {"doc": "RP-01", "section": "4.2"},
+      "also": [{"doc": "HR-01", "section": "2.1"}, {"doc": "HR-01", "section": "3.1"}],
+      "skip_when": ["opened_by_report"],
+      "needs": []
+    },
+    {
+      "id": "4.3",
+      "title": "Start the investigation",
+      "who": "rule",
+      "mark": "?",
+      "kind": "propose_start",
+      "approval": {
+        "action": "Start the investigation",
+        "roles": ["qa_manager"],
+        "cite": {"doc": "AP-01", "section": "3"}
+      },
+      "cite": {"doc": "RP-01", "section": "4.3"},
+      "also": [{"doc": "HR-01", "section": "2.1"}],
+      "skip_when": [],
+      "needs": ["case_open"]
+    },
+    {
+      "id": "4.4",
+      "title": "The investigation: first notice (draft), challenge of the list, likely causes",
+      "who": "agent",
+      "mark": "~",
+      "kind": "investigation",
+      "cite": {"doc": "RP-01", "section": "4.4"},
+      "also": [],
+      "skip_when": [],
+      "needs": ["start_confirmed"]
+    },
+    {
+      "id": "4.5",
+      "title": "Approve the first notice",
+      "who": "person",
+      "mark": "!",
+      "kind": "approve_action",
+      "covers": "first_notice",
+      "approval": {
+        "action": "First notice to the authority",
+        "roles": ["qa_manager", "on_call_duty_manager"],
+        "cite": {"doc": "AP-01", "section": "3"}
+      },
+      "cite": {"doc": "RP-01", "section": "4.5"},
+      "also": [],
+      "skip_when": ["no_lot_left_dairy", "signed_before_first_notice"],
+      "needs": ["first_notice_draft"]
+    },
+    {
+      "id": "4.6",
+      "title": "Sign the scope: hold, withdrawal or recall",
+      "who": "person",
+      "mark": "!",
+      "kind": "sign_scope",
+      "approval": {
+        "action": "Signature of the scope (hold, withdrawal or recall)",
+        "roles": ["qa_manager"],
+        "cite": {"doc": "AP-01", "section": "3"}
+      },
+      "cite": {"doc": "RP-01", "section": "4.6"},
+      "also": [{"doc": "RP-01", "section": "3"}, {"doc": "IM-01", "section": "3.2"}],
+      "skip_when": [],
+      "needs": ["start_confirmed"]
+    },
+    {
+      "id": "4.7",
+      "title": "Plan the next actions and prepare the drafts",
+      "who": "rule",
+      "mark": "?",
+      "kind": "plan_actions",
+      "cite": {"doc": "RP-01", "section": "4.7"},
+      "also": [{"doc": "NT-01", "section": "8.2"}],
+      "skip_when": [],
+      "needs": ["start_confirmed", "signature_in_force"]
+    },
+    {
+      "id": "4.8",
+      "title": "Approve each kind of action",
+      "who": "person",
+      "mark": "!",
+      "kind": "approve_action",
+      "covers": "signed_actions",
+      "approval": {
+        "action": "One approval per kind of action",
+        "roles": [],
+        "cite": {"doc": "AP-01", "section": "4"}
+      },
+      "cite": {"doc": "RP-01", "section": "4.8"},
+      "also": [{"doc": "AP-01", "section": "3"}],
+      "skip_when": [],
+      "needs": ["signature_in_force", "drafts_ready"]
+    },
+    {
+      "id": "4.9",
+      "title": "Close: nothing is sent by the twin",
+      "who": "code",
+      "mark": "=",
+      "kind": "close",
+      "cite": {"doc": "RP-01", "section": "4.9"},
+      "also": [],
+      "skip_when": [],
+      "needs": []
+    }
+  ],
+  "investigation": [
+    {
+      "id": "4.4a",
+      "title": "First notice to the authority (draft, not released)",
+      "who": "agent",
+      "mark": "~",
+      "kind": "agent_run",
+      "agent": "regulatory-notification",
+      "produces": "first_notice",
+      "cite": {"doc": "RP-01", "section": "4.4"},
+      "also": [{"doc": "NT-01", "section": "3"}],
+      "skip_when": ["no_lot_left_dairy", "signed_before_first_notice"],
+      "needs": ["start_confirmed"]
+    },
+    {
+      "id": "4.4b",
+      "title": "Lot Scoping: challenges the rule's list",
+      "who": "agent",
+      "mark": "~",
+      "kind": "agent_run",
+      "agent": "lot-scoping",
+      "produces": "challenge",
+      "cite": {"doc": "RP-01", "section": "4.4"},
+      "also": [{"doc": "SC-01", "section": "5"}],
+      "skip_when": [],
+      "needs": ["start_confirmed"]
+    },
+    {
+      "id": "4.4c",
+      "title": "Root-Cause: likely causes",
+      "who": "agent",
+      "mark": "~",
+      "kind": "agent_run",
+      "agent": "root-cause",
+      "produces": "likely_causes",
+      "cite": {"doc": "RP-01", "section": "4.4"},
+      "also": [{"doc": "EM-01", "section": "4"}],
+      "skip_when": [],
+      "needs": ["start_confirmed"]
+    }
+  ],
+  "actions": {
+    "cite": {"doc": "RP-01", "section": "4.7"},
+    "kinds": {
+      "first_notice": {
+        "title": "First notice to the authority",
+        "drafted_by": "regulatory-notification",
+        "draft_title": "Draft: First notice to the authority",
+        "wording": {"doc": "NT-01", "section": "3.1"},
+        "approval": {
+          "action": "First notice to the authority",
+          "roles": ["qa_manager", "on_call_duty_manager"],
+          "cite": {"doc": "AP-01", "section": "3"}
+        }
+      },
+      "authority_update": {
+        "title": "Update to the authority",
+        "drafted_by": "regulatory-notification",
+        "draft_title": "Draft: Update to the authority",
+        "wording": {"doc": "NT-01", "section": "4.1"},
+        "approval": {
+          "action": "Update to the authority",
+          "roles": ["qa_manager"],
+          "cite": {"doc": "AP-01", "section": "3"}
+        }
+      },
+      "customer_notices": {
+        "title": "Customer notices",
+        "drafted_by": "regulatory-notification",
+        "draft_title": "Draft: notice to customer ",
+        "wording": {"doc": "NT-01", "section": "5.1"},
+        "approval": {
+          "action": "Customer notices",
+          "roles": ["qa_manager"],
+          "cite": {"doc": "AP-01", "section": "3"}
+        }
+      },
+      "consumer_notice": {
+        "title": "Consumer notice",
+        "drafted_by": "regulatory-notification",
+        "draft_title": "Draft: notice to consumers",
+        "wording": {"doc": "NT-01", "section": "6.1"},
+        "approval": {
+          "action": "Consumer notice (recall only)",
+          "roles": ["managing_director"],
+          "cite": {"doc": "AP-01", "section": "3"}
+        }
+      },
+      "customer_instructions": {
+        "title": "Customer instructions",
+        "drafted_by": "recall-coordination",
+        "draft_title": "Draft: instructions for ",
+        "wording": {"doc": "NT-01", "section": "7.1"},
+        "approval": {
+          "action": "Customer instructions",
+          "roles": ["qa_manager", "logistics_lead"],
+          "cite": {"doc": "AP-01", "section": "3"}
+        }
+      }
+    },
+    "after_signature": {
+      "hold": ["authority_update"],
+      "withdrawal": ["authority_update", "customer_notices", "customer_instructions"],
+      "recall": ["authority_update", "customer_notices", "consumer_notice", "customer_instructions"]
+    }
+  },
+  "limits": {
+    "steps_per_chain": 6,
+    "chains_per_run": 12,
+    "cite": {"doc": "RP-01", "section": "5"}
+  }
+}

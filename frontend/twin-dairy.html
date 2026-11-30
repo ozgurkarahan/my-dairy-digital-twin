@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>The dairy, live in 3D</title>
+<!-- The live 3D dairy (wave 2, issue 226). The still model is drawn; what the records drive comes from the reads at the
+     clock (twin-dairy/data.js). Script order as in twin-dairy/README.md, section "Wave 2". live.js, panels.js, follow.js
+     and journey.js may be missing while they are built: a missing classic script does not stop the ones after it. -->
+<link rel="stylesheet" href="twin-dairy/dairy.css">
+<!-- wave 3 (issue 249): each module has its own style file; one that is missing does no harm -->
+<link rel="stylesheet" href="twin-dairy/stops.css">
+<link rel="stylesheet" href="twin-dairy/tour-cold.css">
+<link rel="stylesheet" href="twin-dairy/tour-map.css">
+<!-- the plant model in the map (issues 262, 263): the figures on the things, the in-map view (inmap=1) -->
+<link rel="stylesheet" href="twin-dairy/labels.css">
+<link rel="stylesheet" href="twin-dairy/inmap.css">
+<!-- wave 4 (issues 265 to 268): the alarm's four numbered labels on the model -->
+<link rel="stylesheet" href="twin-dairy/alarm.css">
+<style>
+/* this page only: the clock bar, bottom left; the standing line stays bottom right */
+.dairy-bar{position:fixed;left:calc(28 * var(--u));bottom:calc(18 * var(--u));display:flex;align-items:center;flex-wrap:wrap;gap:calc(12 * var(--u));
+ max-width:calc(100vw - 56 * var(--u));box-sizing:border-box;background:rgba(255,255,255,.94);border-radius:calc(12 * var(--u));
+ padding:calc(10 * var(--u)) calc(16 * var(--u));box-shadow:0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(40,30,20,.2);font-size:calc(22 * var(--u))}
+.dairy-bar button{font:inherit;border:calc(1 * var(--u)) solid #b9b6b0;background:#fff;color:var(--dairy-ink);border-radius:calc(8 * var(--u));padding:calc(4 * var(--u)) calc(12 * var(--u));cursor:pointer}
+.dairy-bar button.on{background:var(--dairy-ink);color:#fff;border-color:var(--dairy-ink)}
+.dairy-bar #dairy-play{min-width:calc(56 * var(--u))}
+.dairy-bar #dairy-clock{font-weight:650;font-variant-numeric:tabular-nums;min-width:calc(270 * var(--u))}
+.dairy-bar input{font:inherit;border:calc(1 * var(--u)) solid #b9b6b0;border-radius:calc(8 * var(--u));padding:calc(3 * var(--u)) calc(8 * var(--u))}
+.dairy-bar #dairy-speeds{display:flex;gap:calc(6 * var(--u))}
+.dairy-bar #dairy-limit{color:var(--dairy-soft);font-size:calc(18 * var(--u))}
+.dairy-status{position:fixed;left:50%;top:calc(110 * var(--u));transform:translateX(-50%);background:rgba(255,255,255,.95);border-left:calc(6 * var(--u)) solid var(--dairy-amber);
+ padding:calc(8 * var(--u)) calc(18 * var(--u));border-radius:calc(8 * var(--u));font-size:calc(22 * var(--u))}
+.dairy-page .dairy-standing{bottom:calc(96 * var(--u))}
+/* the time is shown once, in the large clock top left: the bar keeps its controls only (its clock text and the note on the
+   run's limit stay in the page for readers and checks, but are not drawn; the note is the bar's tooltip) */
+.dairy-bar #dairy-clock,.dairy-bar #dairy-limit{display:none}
+/* alone on a wide screen the standing line stands in the bottom row, between the bar and the journey's button, on two
+   lines: it no longer lies over the model. A narrower window keeps it above the bar. */
+@media (min-aspect-ratio: 3/2){
+ body:not(.embed):not(.dairy-journey-on) .dairy-standing{right:calc(282 * var(--u));bottom:calc(16 * var(--u));max-width:calc(700 * var(--u));line-height:1.2;padding:calc(5 * var(--u)) calc(14 * var(--u))}
+ .dairy-bar{max-width:calc(100vw - 1010 * var(--u))}
+}
+body.embed .dairy-bar,body.bare .dairy-bar,body.bare .dairy-layer,body.bare .dairy-status{display:none}
+</style></head>
+<body class="dairy-page">
+<canvas class="dairy-canvas" id="dairy-live"></canvas>
+<div class="dairy-bar" role="group" aria-label="The clock">
+  <button id="dairy-play" type="button" aria-label="Play">&#9654;</button>
+  <span id="dairy-clock"></span>
+  <span id="dairy-speeds" role="group" aria-label="Speed"><button type="button" data-s="10">10 min/s</button><button type="button" data-s="60">1 h/s</button><button type="button" data-s="360">6 h/s</button></span>
+  <label>Go to <input id="dairy-jump" type="datetime-local" step="60"></label><button id="dairy-go" type="button">Go</button>
+  <span id="dairy-limit"></span>
+</div>
+<p class="dairy-status" id="dairy-status" role="status" hidden></p>
+<script src="vendor/three-0.187.0/three-r187.global.min.js"></script>
+<script src="twin-dairy/plan.js"></script>
+<script src="twin-dairy/look.js"></script>
+<script src="twin-dairy/cards.js"></script>
+<script src="twin-dairy/reads.js"></script>
+<script src="twin-dairy/model-kit.js"></script>
+<script src="twin-dairy/model-site.js"></script>
+<script src="twin-dairy/model-plant.js"></script>
+<script src="twin-dairy/data.js"></script>
+<script src="twin-dairy/live.js"></script>
+<script src="twin-dairy/panels.js"></script>
+<script src="twin-dairy/follow.js"></script>
+<script src="twin-dairy/journey.js"></script>
+<!-- wave 3: the eye-level scenes (kit, the second picture layer, one file a scene), the cold store's tour, the map's.
+     Each is used only if it is there (README, section "Wave 3"). -->
+<script src="twin-dairy/stop-kit.js"></script>
+<script src="twin-dairy/stops.js"></script>
+<script src="twin-dairy/stop-pasteuriser.js"></script>
+<script src="twin-dairy/stop-reception.js"></script>
+<script src="twin-dairy/stop-vats.js"></script>
+<script src="twin-dairy/stop-slicer.js"></script>
+<script src="twin-dairy/tour-cold.js"></script>
+<script src="twin-dairy/tour-map.js"></script>
+<!-- the plant model in the map (README, "The plant model in the map"): labels (M3), the in-map view (M2) -->
+<script src="twin-dairy/labels.js"></script>
+<script src="twin-dairy/alarm.js"></script>
+<script src="twin-dairy/inmap.js"></script>
+<script src="twin-dairy/page.js"></script>
+</body></html>

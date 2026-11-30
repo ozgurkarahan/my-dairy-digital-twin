@@ -1,0 +1,852 @@
+/* twin.css 1/6: was <style> in twin.html */
+:root{
+  --bg:#F3F6FB;--paper:#FFFFFF;--line:#E2E8F2;--ink:#16202F;--muted:#53617A;--node:#F7F9FC;
+  --primary:#0F6CBD;--primary-soft:#EAF3FC;--primary-line:#BBD7F0;
+  --accent:#C2620A;--accent-text:#A3520A;--accent-soft:#FFF4E4;--accent-line:#F0C078;
+  --red:#D13438;--green:#107C10;
+  --heading:"Bricolage Grotesque","Trebuchet MS","Segoe UI",sans-serif;
+  --body:"Segoe UI","Instrument Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px}
+body{display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+#top{display:flex;align-items:center;gap:10px;padding:6px 12px;background:var(--paper);border-bottom:1px solid var(--line);flex:none}
+#top h1{font-family:var(--heading);font-size:16px;margin:0 8px 0 0;color:var(--primary);white-space:nowrap}
+.tabs{display:flex;gap:4px}
+.tab{border:1px solid var(--primary-line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:13px}
+.tab.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.sp{flex:1}
+.btn{border:1px solid var(--primary-line);background:var(--paper);border-radius:8px;padding:4px 10px;font-size:13px;min-width:32px}
+.btn:hover{background:var(--primary-soft)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-text);font-weight:600}
+#lvl{font-size:12px;color:var(--muted);min-width:150px;text-align:right}
+#legend{display:flex;flex-wrap:wrap;gap:4px 6px;padding:5px 12px 5px;background:var(--paper);border-bottom:1px solid var(--line);flex:none}
+.lg{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 10px 2px 4px;font-size:12px}
+.lg i{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.lg.on{outline:2px solid var(--ink);background:var(--node)}
+#marks{display:none;padding:2px 12px 4px;background:var(--paper);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted);flex:none}
+#marks.show{display:block}
+#marks b{display:inline-block;width:15px;height:15px;line-height:15px;text-align:center;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-text);font-size:9.5px;margin:0 2px 0 8px}
+#stage{position:relative;flex:1;min-height:0;background:var(--bg);overflow:hidden}
+svg#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}
+svg#map:active{cursor:grabbing}
+svg text{font-family:var(--body)}
+.pl .b{fill:#fff;stroke:var(--c);stroke-width:3}
+.pl .t{fill:var(--c);fill-opacity:.17;stroke:none}
+.pl .s{stroke:var(--c);stroke-width:3;fill:none;stroke-linecap:round}
+.pl .f{fill:var(--c)}
+.pl .w{fill:#fff;stroke:var(--c);stroke-width:3}
+.pl .plate{fill:var(--c);fill-opacity:.07;stroke:var(--c);stroke-width:1.5;stroke-dasharray:6 5}
+.allred .pl,.allred .lbl{--c:#D13438!important}
+.allred .plate{fill-opacity:.16}
+.allred .cx{fill:#FBE3E5;stroke:#D13438}
+.allred .room rect.rb{fill:#FFF5F5;stroke:#D13438}
+.dim{opacity:.2}
+.pl,.lbl,.room{transition:opacity .5s}
+.pl[data-click],.room{cursor:pointer}
+.lbl text{fill:var(--c);font-weight:700;paint-order:stroke;stroke:#F3F6FB;stroke-width:4px;stroke-linejoin:round}
+.lbl text.sub{fill:var(--muted);font-weight:500}
+.room rect.rb{fill:#fff;stroke:var(--c);stroke-width:3}
+.room,.lvl1,.hdr,.panel,.r1{display:none}
+.allsteps .room,.allsteps .lvl1,.allsteps .hdr,.allsteps .panel,.allsteps .r1{display:inline}
+.allsteps .line{display:none}
+.st{cursor:pointer}
+.st rect{fill:#fff;stroke:var(--c);stroke-width:1.5}
+.st:hover rect{fill:var(--primary-soft)}
+.st text{fill:var(--ink);font-size:9.5px}
+.st .mk circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.st .mk text{fill:var(--accent-text);font-size:7.5px;font-weight:700}
+.st.nc{opacity:.2}
+.st.cz rect{stroke-width:2.6;fill:var(--primary-soft)}
+.st.hl rect{stroke:var(--accent);stroke-width:3.5;fill:var(--accent-soft)}
+.st.sel rect{stroke:var(--ink);stroke-width:3}
+.panel{pointer-events:none}
+.panel.vis{pointer-events:auto}
+.it{cursor:pointer}.it .ring{fill:none;stroke:none}.it:hover .ring{stroke:#BBD7F0;stroke-width:3}.it.hl .ring{stroke:var(--accent);stroke-width:4}
+.pill rect{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+.pill text{fill:var(--ink);font-size:12px;font-weight:600}
+.pill.red rect{fill:#FDE7E9;stroke:var(--red)}
+.pill.red text{fill:#8A1F23}
+.pill.ill rect{fill:var(--accent-soft);stroke:var(--accent-line)}
+.pill.sys rect{fill:#F3F5F9;stroke:#5A6A85;stroke-dasharray:4 3}
+.sys{display:none}
+.layer-on .sys{display:inline}
+.ag rect{fill:var(--accent);stroke:#fff;stroke-width:1.5}
+.ag text{fill:#fff;font-size:12.5px;font-weight:700}
+.ag.eng rect,.ag.per rect{fill:#fff;stroke:var(--accent);stroke-width:2}
+.ag.eng text,.ag.per text{fill:var(--accent-text)}
+.ptr{stroke:var(--accent);stroke-width:2;stroke-dasharray:4 3;fill:none}
+.hand{fill:none;stroke:#98A6BE;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+.hand.deco{stroke:#B6C1D4}
+.hand:hover{stroke:var(--primary)}
+.dot circle{stroke:#fff;stroke-width:1.5}
+.suspect .dot circle{stroke:var(--red);stroke-width:2.5}
+.obj rect.bg{fill:#fff;stroke:#16202F;stroke-width:2.5;filter:drop-shadow(0 6px 10px rgba(22,32,47,.3))}
+.obj text{font-family:Consolas,"Courier New",monospace;fill:var(--ink)}
+.obj text.ti{font-family:var(--body);font-weight:700;fill:var(--primary)}
+.obj text.cp{font-family:var(--body);fill:var(--muted)}
+.obj text.bd{font-weight:700}
+.obj .ln{stroke:var(--ink);fill:none;stroke-width:1.5}
+.tlab rect{fill:#fff;stroke:#6B4FBB;stroke-width:1.5}.tlab text{fill:#4a2f9c;font-weight:700;font-size:12px}
+.gc rect{fill:#C9D6E8;stroke:#fff;stroke-width:1;transition:fill .6s}
+.gc text{fill:#fff;font-size:17px;font-weight:700;text-anchor:middle;font-family:var(--body)}
+.gc.e rect{fill:#2E8B3A}.gc.a rect,.gc.r rect{fill:#D13438}.gc.u rect{fill:#E8A317}.gc.u text{fill:#3a2a00}
+.gc.cur rect{stroke:#16202F;stroke-width:3}
+.gc.off{opacity:.18}
+.gc.bl rect{stroke:#16202F;stroke-width:3.5}.gc.wd rect{stroke:#0F6CBD;stroke-width:3.5}
+#lotgrid text.gs{font-size:14.5px;text-anchor:middle;fill:#16202F}
+#lotgrid text.gt{font-size:20px;font-weight:700;fill:#16202F}
+#lotgrid text.gd{font-size:14.5px;fill:#53617A;text-anchor:middle}
+#lotgrid text.gl{font-size:15.5px;fill:#16202F;text-anchor:end;font-weight:600}
+#lotgrid text.ge{font-size:16.5px;fill:#16202F}
+.chip20 rect{stroke:#16202F;stroke-width:1.5}
+i.ill{font-style:normal;font-size:9.5px;font-weight:700;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-text);border-radius:999px;padding:0 5px;margin-left:4px;white-space:nowrap}
+#hud{position:absolute;left:12px;bottom:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;pointer-events:none}
+#hud .box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-weight:600}
+#clock{font-family:var(--heading);font-size:26px;color:var(--red)}
+#banner{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--paper);border:2px solid var(--red);color:#8A1F23;font-family:var(--heading);font-size:22px;font-weight:700;border-radius:10px;padding:6px 18px;pointer-events:none;white-space:nowrap}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;font-size:11px;color:var(--muted);pointer-events:none;text-align:center;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:6px;white-space:nowrap}
+#know{position:absolute;right:12px;bottom:34px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:none;box-shadow:0 2px 8px rgba(22,32,47,.12)}
+#know h4{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+#know div.r{display:flex;gap:4px}
+#know span.k{border-radius:8px;padding:3px 8px;font-size:12px;border:1px solid var(--line);background:var(--node);text-align:center;line-height:1.25}
+#know span.k b{display:block;font-size:13px}
+#know .y b{color:var(--green)}#know .p b{color:#B7791F}#know .n b{color:var(--red)}#know .h b{color:var(--muted)}
+#card{position:absolute;top:10px;right:10px;bottom:10px;width:min(380px,92%);background:var(--paper);border:1px solid var(--primary-line);border-radius:12px;box-shadow:0 8px 28px rgba(22,32,47,.2);overflow:auto;padding:12px 14px;display:none;font-size:13px;line-height:1.4}
+#card h2{font-family:var(--heading);font-size:17px;margin:0 22px 2px 0;color:var(--primary)}
+#card h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 0 3px}
+#card .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;line-height:1}
+#card ul{margin:0;padding-left:18px}
+.ac{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px 1px 3px;margin:2px 3px 2px 0;font-size:12px}
+.ac i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.mkc{display:flex;gap:6px;align-items:flex-start;margin:2px 0}
+.mkc b{flex:none;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-text);font-size:10px}
+.fl{border-left:3px solid var(--red);background:#FFF6F6;padding:4px 8px;margin:5px 0;border-radius:0 6px 6px 0}
+.fl small{display:block;color:var(--muted)}
+.fl .ty{font-weight:700;color:#8A1F23;font-size:11px;text-transform:uppercase}
+#fin{position:absolute;inset:0;background:rgba(255,255,255,.97);display:none;grid-template-columns:1fr 1fr}
+#fin.on{display:grid}
+#fin section{padding:14px 28px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+#fin section+section{border-left:2px solid var(--line)}
+#fin h2{font-family:var(--heading);font-size:22px;margin:0}
+#fin .big{font-family:var(--heading);font-size:34px;font-weight:700;line-height:1.05}
+#fin .mid{font-size:18px;font-weight:600}
+#fin .grid{display:grid;grid-template-columns:90px repeat(10,22px);gap:3px;align-items:center;font-size:11px;color:var(--muted)}
+#fin .grid .c{width:22px;height:22px;line-height:22px;border-radius:4px;color:#fff;text-align:center;font-size:12px;font-weight:700}
+#fin .c.r,#fin .c.a{background:var(--red)}#fin .c.u{background:#E8A317;color:#3a2a00}#fin .c.e{background:#2E8B3A}
+#fin .money{font-size:18px;font-weight:700}
+#bar{flex:none;background:var(--paper);border-top:1px solid var(--line)}
+#prog{display:flex;height:9px;cursor:pointer;background:var(--line)}
+#prog div{flex:1;border-right:1px solid #fff;background:var(--primary-line)}
+#prog div.done{background:var(--primary)}
+#prog div.cur{background:var(--accent)}
+#prog div.actb{border-right:3px solid #fff}
+#cap{display:flex;align-items:center;gap:12px;padding:8px 12px}
+#sid{font-family:var(--heading);font-size:24px;font-weight:700;color:var(--accent-text);min-width:52px}
+#ct{flex:1;font-size:16px;line-height:1.35;min-height:44px;display:flex;align-items:center}
+#ct span{display:block}
+#ctrl{display:flex;gap:6px}
+.btn.big{padding:6px 14px;font-weight:600}
+.btn.play{background:var(--primary);color:#fff;border-color:var(--primary);min-width:84px}
+.pill.green rect{fill:#E6F4E8;stroke:#2E8B3A}.pill.green text{fill:#0B5A12}
+.trace{fill:none;stroke:#C2620A;stroke-width:8;stroke-dasharray:14 12;stroke-linecap:round;animation:tr 1.2s linear infinite;opacity:.85}
+@keyframes tr{to{stroke-dashoffset:52}}
+#banner.rw{border-color:var(--primary);color:var(--primary)}
+#wc{position:absolute;left:12px;top:12px;max-width:min(660px,62%);background:#fff;border:2px solid var(--accent-line);border-radius:12px;padding:8px 12px 8px 10px;display:none;z-index:3;font-size:13px;line-height:1.35;box-shadow:0 4px 14px rgba(22,32,47,.18)}
+#wc .w,#words .w{display:flex;gap:10px;align-items:center;margin:2px 0}
+#wc .w b,#words .w b{color:var(--accent-text);font-size:14px}
+#wc .x,#words .x{position:absolute;top:4px;right:8px;border:0;background:none;font-size:18px;line-height:1}
+#words{position:absolute;inset:16px;background:#fff;border:1px solid var(--primary-line);border-radius:12px;padding:14px 20px;display:none;z-index:5;overflow:auto;box-shadow:0 8px 28px rgba(22,32,47,.25)}
+#words h2{font-family:var(--heading);font-size:18px;margin:0 0 6px;color:var(--primary)}
+#why{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+#start{position:absolute;inset:0;background:rgba(243,246,251,.94);display:none;align-items:center;justify-content:center;z-index:6;overflow:auto}
+#start .in{max-width:900px;width:92%;padding:10px 0}
+#start h1{font-family:var(--heading);font-size:34px;margin:0 0 4px;color:var(--primary)}
+#start p{font-size:18px;margin:0 0 12px;color:var(--ink)}
+#start h2{font-family:var(--heading);font-size:22px;margin:16px 0 2px}
+#start .sub{font-size:14px;color:var(--muted);margin-bottom:8px}
+#start button.ent{font-size:20px;font-weight:700;padding:12px 18px;border-radius:12px;border:2px solid var(--primary);background:var(--primary);color:#fff;width:100%;text-align:left}
+.doors{display:flex;flex-direction:column;gap:6px}
+.door{display:grid;grid-template-columns:64px 1fr 310px 90px;align-items:center;gap:10px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:6px 12px;font-size:16px;text-align:left}
+.door.go{border:2px solid var(--primary);cursor:pointer;font-weight:700}.door.go:hover{background:var(--primary-soft)}
+.door.off{color:#8A94A6;background:#F3F5F9}
+.door small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.door .bar{display:block;height:20px;background:#EEF1F6;border-radius:4px}.door .bar i{display:block;height:20px;border-radius:4px;background:#98A6BE}.door.go .bar i{background:var(--primary)}
+.door b{text-align:right}
+#story{position:absolute;left:12px;top:10px;background:var(--primary);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;z-index:2;pointer-events:none}
+#panel{position:absolute;display:none;background:rgba(255,255,255,.97);border:1px solid var(--primary-line);border-radius:12px;box-shadow:0 6px 20px rgba(22,32,47,.2);padding:10px 14px;z-index:3;overflow:auto;font-size:15px;line-height:1.4}
+#panel.pn-bottom{left:10px;right:10px;bottom:8px}
+#panel.pn-right{right:10px;top:46px;bottom:10px;width:min(440px,36%)}
+#panel h3{font-family:var(--heading);font-size:18px;margin:0 0 4px;color:var(--primary)}
+#panel h4{margin:8px 0 2px;font-size:15px}
+#panel h4.ok{color:var(--green)}#panel h4.hand{color:#8A1F23}
+#panel ul{margin:0;padding-left:20px}
+#panel .tiny{font-size:13px;color:var(--muted);margin-bottom:4px}
+#panel .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#panel .card{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+#panel .rec{margin:4px 0 0;font-size:15px}
+#chips{display:none;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 12px 0;font-size:14px}
+#chips span{color:var(--muted)}
+#chips button{border:1px solid var(--primary-line);background:#fff;border-radius:999px;padding:3px 12px;font-size:14px}
+#chips button:hover{background:var(--primary-soft)}
+#gpan{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(96%,1030px);background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(22,32,47,.18);padding:4px 6px;display:none;z-index:2}
+#gpan svg{display:block;width:100%;height:auto}
+@media (max-width:1100px){#ct{font-size:14px}#sid{font-size:20px}#clock{font-size:20px}#banner{font-size:17px}#know span.k{padding:2px 5px;font-size:11px}}
+
+#top{position:relative;flex-wrap:nowrap;white-space:nowrap}
+#top h1{font-size:18px;margin:0 6px 0 0}
+.tab{font-size:15px;padding:4px 12px}
+.btn{font-size:14px}
+#menu{display:none;position:absolute;right:8px;top:100%;z-index:9;background:#fff;border:1px solid var(--primary-line);border-radius:10px;padding:8px;box-shadow:0 8px 20px rgba(22,32,47,.22);flex-direction:column;gap:6px;min-width:190px}
+#menu.on{display:flex}
+#menu .zr{display:flex;gap:6px}#menu .zr .btn{flex:1}
+#lvl{font-size:13px;min-width:0;text-align:left}
+#legend{display:none;position:absolute;right:8px;top:100%;z-index:8;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--primary-line);border-radius:10px;padding:8px;box-shadow:0 8px 20px rgba(22,32,47,.22);border-bottom:1px solid var(--primary-line)}
+#legend.on{display:flex}
+.lg{font-size:14px}
+#sid{font-size:26px}
+#ct{font-size:22px;font-weight:600;line-height:1.25;min-height:56px;flex-direction:column;align-items:flex-start;justify-content:center}
+#ct>span:first-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#why{font-size:14px;font-weight:400;color:var(--muted)}
+#hint{left:auto;right:10px;transform:none;bottom:4px;font-size:12px;background:none;padding:0}
+#know{left:50%;transform:translateX(-50%);right:auto;bottom:12px}
+#know span.k,#know h4,#hud .box,#wc{font-size:14px}
+.dim{opacity:.25}
+.incident .dim{opacity:.45;filter:grayscale(1)}
+.hideobj .obj{display:none}
+.lbl text{font-size:14px}
+.lbl text.sub{font-size:14px}
+.ag rect{fill:#16202F;stroke:#fff}.ag text{font-size:14px;fill:#fff}
+.ag.eng rect,.ag.per rect{fill:#fff;stroke:#16202F}.ag.eng text,.ag.per text{fill:#16202F}
+.ptr{stroke:#16202F}
+.pill text{font-size:14px}
+.tlab text{font-size:14px}
+i.ill{background:#EEF1F6;border-color:#98A6BE;color:#3B4A63;font-size:12px}
+.pill.ill rect{fill:#EEF1F6;stroke:#98A6BE}
+#lotgrid text.gcnt{font-size:16px}
+.obj text{font-family:var(--body)}
+.obj text.cd{font-family:Consolas,"Courier New",monospace}
+.minor{}
+
+#top h1{font-size:17px;margin:0 6px 0 0}
+.tab{font-size:15px;padding:4px 12px}
+#storyname{font-weight:700;color:var(--primary);font-size:15px;margin-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
+#trail{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;padding:3px 12px;background:#fff;border-bottom:1px solid var(--line);flex:none;overflow:hidden;font-size:14px;white-space:nowrap;min-height:30px}
+#trail .t{border:1px solid var(--line);border-radius:999px;padding:0 9px;background:var(--node);visibility:hidden;transition:background .5s,border-color .5s}
+#trail .t b{font-family:Consolas,"Courier New",monospace}
+#trail .t.on{visibility:visible}
+#trail .t.new,#trail .t.lit{border-color:#C2620A;background:#FFE2B8}
+#trail .a{color:#98A6BE;visibility:hidden}#trail .a.on{visibility:visible}
+#cap{padding:4px 12px;gap:10px;height:46px}
+#sid{font-size:17px;font-weight:500;min-width:44px}
+#ct{font-size:17px;font-weight:500;line-height:1.25;min-height:0}
+#ct>span:first-child{-webkit-line-clamp:2}
+#prog{height:5px}
+.btn.big{padding:3px 12px;font-size:14px}
+.ag rect{fill:var(--accent);stroke:#fff}.ag text{font-size:14px;fill:#fff}
+.ag.eng rect,.ag.per rect{fill:#fff;stroke:var(--accent)}.ag.eng text,.ag.per text{fill:var(--accent-text)}
+.ptr{stroke:var(--accent)}
+#chips{position:absolute;right:10px;bottom:10px;display:none;flex-direction:column;align-items:flex-end;gap:6px;z-index:4;padding:0}
+#chips button{box-shadow:0 2px 8px rgba(22,32,47,.18)}
+#legend{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:10px;flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:92%;gap:5px 6px;background:rgba(255,255,255,.95);border:1px solid var(--primary-line);border-radius:10px;padding:6px 10px;z-index:4;top:auto;right:auto}
+#legend.on{display:flex}
+#know{bottom:12px}
+body.leg-open #know{bottom:78px}
+#gpan{left:auto;right:10px;transform:none;width:min(52%,700px)}
+#lotgrid text.gt{font-size:21px}#lotgrid text.gd{font-size:16.5px}#lotgrid text.gl{font-size:17.5px}#lotgrid text.ge{font-size:18.5px}#lotgrid text.gs{font-size:16.5px}
+.gc.rl rect{fill:#9AD7A6}.gc.rl text{fill:#0B5A12}
+.gc.wd rect{stroke-dasharray:5 3}
+#fin section{justify-content:center;gap:14px}
+#fin .grid{grid-template-columns:100px repeat(10,30px);font-size:14px;gap:4px}
+#fin .grid .c{width:30px;height:30px;line-height:30px;font-size:15px}
+#fin .mid{font-size:20px}
+#panel .tiny{font-size:14px}
+#panel .door{grid-template-columns:46px 1fr 64px 56px;font-size:14px;padding:5px 8px;gap:6px}
+#panel .door small{font-size:13px}
+#panel .door .bar i{height:16px}#panel .door .bar{height:16px}
+.sign{border:2px solid var(--ink);border-radius:8px;padding:10px 12px;background:#fff}
+.sign .sg{border-top:2px solid var(--ink);margin-top:34px;padding-top:2px;font-size:14px;color:var(--muted)}
+.chp{display:inline-block;border-radius:999px;padding:0 9px;font-size:14px;font-weight:700}
+.chp.y{background:#DFF3E1;color:#0B5A12}.chp.p{background:#FFF0CC;color:#7a4a00}.chp.n{background:#FBE3E5;color:#8A1F23}.chp.h{background:#EEF1F6;color:#3B4A63}
+#panel table{border-collapse:collapse;width:100%;font-size:14px}#panel td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+#hud{left:12px;top:10px;bottom:auto}
+#chips{right:10px;left:auto;top:10px;bottom:auto;align-items:flex-end}
+#chips.cb{left:12px;right:auto;top:auto;bottom:12px;align-items:flex-start}
+#fin{padding-bottom:70px}
+#fplan{position:absolute;display:none;background:#fff;border:1px solid var(--primary-line);border-radius:12px;box-shadow:0 6px 20px rgba(22,32,47,.18);padding:6px;z-index:2;top:10px;bottom:10px;width:min(46%,640px)}
+#fplan.pl-left{left:10px}#fplan.pl-right{right:10px}#fplan.pl-center{left:50%;transform:translateX(-50%);width:min(72%,820px)}
+#fplan svg{display:block;width:100%;height:100%}
+#stage.plan-mode svg#map{visibility:hidden}
+#gpan{width:min(50%,680px)}
+#panel.pn-right{bottom:28px}#gpan{bottom:28px}#fplan{bottom:28px}
+#gpan{left:auto;right:10px;top:10px;bottom:auto;transform:none;width:420px;padding:4px}
+#gpan svg{width:100%;height:auto}
+#lotgrid text.gt{font-size:14px}#lotgrid text.gd{font-size:13px}#lotgrid text.gl{font-size:13px}#lotgrid text.ge{font-size:13px}#lotgrid text.gs{font-size:13px}
+.gc text{font-size:13px}
+.it[data-st=g]{--c:#2E8B3A!important}.it[data-st=r]{--c:#D13438!important}.it[data-st=a]{--c:#E8A317!important}.it[data-st=l]{--c:#6BC27B!important}
+.it .sr{fill:none;stroke:none}
+.it[data-ring=rR] .sr{stroke:#D13438;stroke-width:6}.it[data-ring=rD] .sr{stroke:#D13438;stroke-width:6;stroke-dasharray:10 6}.it[data-ring=aD] .sr{stroke:#E8A317;stroke-width:6;stroke-dasharray:10 6}
+.pill.amber rect{fill:#FFF0CC;stroke:#E8A317}.pill.amber text{fill:#7a4a00}
+.lbl.sm text{font-size:12px}
+#trail{min-height:36px;padding:1px 12px;gap:2px}
+#trail .t{display:inline-flex;flex-direction:column;padding:1px 7px;border-radius:8px;line-height:1.15;border-radius:8px}
+#trail .t .l{font-size:10.5px;color:#5A6B85;font-family:var(--body)}
+#trail .t .n{font:11px Consolas,"Courier New",monospace;color:#16202F}
+#trail .t .n b{font-weight:700}#trail .ai{color:#8A94A6}
+#trail .a{font-size:14px;color:#98A6BE;padding:0}
+.lbl[data-iid] text{font-size:12px}
+.lbl.sm text{font-size:12px}
+#legend{width:max-content}
+#chips{left:12px;right:auto;top:auto;bottom:12px;align-items:flex-start}
+/* twin.css 2/6: was <style id="sim-style"> in twin.html */
+/* === PLANT SIMULATOR START === */
+#top,#tabs,#storyname,#trail,#prog,#ctrl,#legend,#hud,#banner,#chips,#hint,#know,#panel,#fplan,#gpan,#wc,#words,#card,#fin,#marks,#bLeg,#bMenu,#menu{display:none!important}
+#map{visibility:hidden!important;pointer-events:none!important}
+#simmap{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;background:var(--bg)}
+#simmap.drag{cursor:grabbing}
+#simmap text{font-family:var(--body)}
+#simveil{pointer-events:none}
+#simlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.simc{position:absolute;left:0;top:0;font:13px/17px var(--body);color:var(--ink);white-space:nowrap;will-change:transform}
+.simc b{font-weight:700}
+/* labels: bold 12 px in the party colour with a background-coloured halo, as on the chain map */
+.simc.lb{--c:#0F6CBD;--h:#F3F6FB;font:700 12px/15px var(--body);color:var(--c);text-align:center;padding-top:2px;-webkit-text-stroke:4px var(--h);paint-order:stroke fill}
+.simc.lb>span{display:block}
+.simc.lb .n{font-weight:400;color:var(--ink)}
+.simc.lb .n b{font-weight:700}
+.simc.lb .n.red{color:var(--red);font-weight:700}
+.simc.lb .n2{font-weight:400;color:var(--ink)}
+.simc.lb .n2 b{font-weight:700}
+.simc.lb .x{font-weight:400;color:var(--muted);font-size:11.5px;line-height:14px;white-space:normal}
+.simc.lb.al{text-align:left}
+.simc.lb.ar{text-align:right}
+.simc.lb.rg{text-align:left;padding:6px 9px}
+.simc.lb .rn{font:700 14px/18px var(--heading)}
+.simc.lb.lh{text-align:left;padding:7px 12px;letter-spacing:.05em}
+.simc.lb.lh>span{display:inline}
+.simc.lb.lh .n{letter-spacing:0}
+.simc.lb.alarm{color:#A4262C}
+.simc.lb .chip{-webkit-text-stroke:0;font-size:11px;line-height:14px}
+.simc.lb .sq{-webkit-text-stroke:0}
+.simc.tag{--c:#6B4FBB;background:#fff;border:1.5px solid var(--c);border-radius:12px;padding:0 8px;font:700 12px/18px var(--body);color:var(--c)}
+.simc.tag b{color:inherit}
+.sq{display:inline-block;width:8px;height:8px;flex:none;vertical-align:1px;border:1.5px solid #53617A;box-sizing:border-box}
+.sq.s{background:#53617A}
+.chip{display:inline-block;font-weight:700;border-radius:999px;padding:0 7px;border:1px solid}
+.chip.running{color:#0B5CA3;background:#EAF3FC;border-color:#BBD7F0}
+.chip.stopped{color:#A3520A;background:#FFF4E4;border-color:#F0C078}
+.chip.idle{color:#53617A;background:#F1F3F7;border-color:#D6DCE6}
+.chip.halted{color:#fff;background:#D13438;border-color:#D13438}
+/* levels of detail: 1 whole chain, 2 region, 3 close-up */
+#simlay.simL1 .sim-lod2,#simlay.simL1 .sim-lod3,#simlay.simL2 .sim-lod3{display:none!important}
+#simlay.simL2 .sim-lod1only,#simlay.simL3 .sim-lod1only{display:none!important}
+.simc.cull{visibility:hidden!important}
+.simc.cull *{visibility:hidden!important}
+/* one toolbar row */
+#simctl{display:flex;align-items:center;gap:6px;padding:5px 10px;background:var(--paper);border-bottom:1px solid var(--line);flex:none;min-width:0}
+#simctl .grp{display:flex;gap:3px;flex:none}
+#simctl .btn{padding:3px 6px;font-size:12px;white-space:nowrap;min-width:0;flex:none}
+#simctl .btn.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
+#simstops .btn{display:flex;align-items:center;text-align:left;line-height:13px;height:34px;padding:2px 7px 2px 4px}
+#simstops .btn b{display:inline-block;flex:none;width:17px;height:17px;line-height:17px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:11px;text-align:center;margin-right:5px}
+#simstops .btn.sel b{background:#fff}
+#simplay{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;font-weight:700;min-width:58px!important}
+#simctl{flex-wrap:wrap;row-gap:2px}
+/* the time slider has its own full-width row under the buttons */
+/* the three time jumps sit left of the slider, on its row, so that the top row has room for the three drawer buttons */
+#simjmp{order:9}
+#simtl{position:relative;order:10;flex:1 1 calc(100% - 335px);height:44px;min-width:120px;margin:0 4px}
+#simsl{position:absolute;left:0;right:0;top:15px;width:100%;margin:0;height:16px;accent-color:var(--primary)}
+#simtl .mk{position:absolute;top:2px;font-size:11px;font-weight:700;white-space:nowrap;color:var(--muted);line-height:12px}
+#simtl .mk::after{content:"";position:absolute;top:12px;width:2px;height:21px;background:currentColor;opacity:.75}
+#simtl .mk.red{color:var(--red)}
+#simtl .mk.l{transform:translateX(-100%);padding-right:3px}#simtl .mk.l::after{right:0}
+#simtl .mk.r{padding-left:3px}#simtl .mk.r::after{left:0}
+#simtl .dl{position:absolute;top:31px;font-size:10.5px;color:var(--muted);transform:translateX(-50%);white-space:nowrap;line-height:12px}
+#simtag{flex:none;margin-left:auto;font-size:10.5px;line-height:13px;color:var(--muted);text-align:right;white-space:nowrap}
+#simmini{position:absolute;left:10px;bottom:10px;width:180px;height:81px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 4px rgba(22,32,47,.15);display:none;cursor:pointer;overflow:hidden;z-index:5}
+#simmini svg{display:block;width:100%;height:100%}
+#sid{font-size:22px!important;font-weight:700!important;min-width:0!important;white-space:nowrap;flex:none;color:var(--ink)!important}
+#sid.al{color:var(--red)!important}
+#ct{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+#ct>span{display:inline!important}
+#cap{height:46px}
+#simasm{position:absolute;inset:0;background:rgba(243,246,251,.97);overflow:auto;padding:16px 24px 30px;z-index:20;display:none}
+#simasm.on{display:block}
+#simasm h2{font:700 20px var(--heading);color:var(--primary);margin:0 0 4px}
+#simasm .lead{font-size:15px;font-weight:600;color:var(--accent-text);margin:0 0 12px}
+#simasm h3{font:700 15px var(--heading);margin:16px 0 4px}
+#simasm table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}
+#simasm th,#simasm td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+#simasm th{background:var(--primary-soft);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+#simasm .x{position:absolute;right:16px;top:12px}
+#simout{display:none}
+/* the alarm ring on slicer 3: pulses about 10 s of real time, then stays steady */
+@keyframes simp{0%{r:230px;opacity:.9}100%{r:600px;opacity:0}}
+.simpulse{animation:simp 1.6s ease-out 6 forwards;fill:none;stroke:#D13438;stroke-width:18}
+/* moving dashes on belts and pipes: fixed screen size and speed; solid at 6 h/s */
+.simfl{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-dasharray:7 9;stroke-linecap:butt;opacity:0}
+#simmini.r{left:auto;right:10px}
+#stage.simdr #simmini.r{right:386px}
+#simlay.simtiny .sim-notiny{display:none!important}
+.simc.lb .red{color:var(--red);font-weight:700}
+.simc.lb .simlbar{display:inline-block;width:46px;height:7px;margin-left:7px;vertical-align:1px;border:1px solid #BBD7F0;border-radius:4px;background:#fff;overflow:hidden;-webkit-text-stroke:0}
+.simc.lb .simlbar i{display:block;height:100%;width:0;background:var(--c)}
+.simc.tag.amb{border-color:#C2620A;color:#A3520A;background:#FFF8EE}
+.simc.lb.simbadge{background:#FFF8EE;border:1.5px solid #C2620A;border-radius:10px;padding:2px 8px;color:#A3520A;font-weight:600;-webkit-text-stroke:0;line-height:15px}
+.simc.lb.simbadge b{color:#A3520A}
+.simcell[data-li]{cursor:pointer}
+/* the lot tracker drawer */
+#stage.simdr #simmap{width:calc(100% - 376px);right:auto}
+#stage.simdr #simlay{right:376px}
+#simdrawer{position:absolute;top:8px;right:8px;bottom:8px;width:360px;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(22,32,47,.16);overflow-y:auto;overflow-x:hidden;padding:10px 16px 14px;display:none;z-index:6;font:13px/18px var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+#simdrawer.on{display:block}
+#simdrawer .simdh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+#simdrawer .simdh span{font:700 15px var(--heading);color:var(--primary)}
+#simdrawer .btn{padding:2px 9px;font-size:12px}
+#simdrawer section{border-top:1px solid var(--line);padding:9px 0 4px;margin-top:8px}
+#simdrawer h4{margin:0;font:700 13.5px var(--heading);color:var(--ink)}
+#simdrawer .sub{margin:0 0 6px;font-size:11.5px;color:var(--muted)}
+#simdrawer p{margin:1px 0}
+#simdrawer .none{color:var(--muted);font-size:12px}
+.simlg{display:grid;grid-template-columns:42px repeat(20,1fr);gap:3px 1px;align-items:center}
+.simlg .simgh.s2{grid-column:span 2}
+.simlg .simgc.shB{margin-right:3px}
+.simlg .simgh{font-size:10.5px;color:var(--muted);text-align:center;line-height:12px}
+.simlg .simgh:first-child{text-align:left}
+.simlg .simgr{font-size:11px;color:var(--muted);white-space:nowrap}
+.simlg .simgc{height:14px;border-radius:4px;box-sizing:border-box;border:1.5px solid #BBD7F0;background:#fff;position:relative;overflow:hidden;cursor:pointer}
+.simlg .simgc i{position:absolute;left:0;top:0;bottom:0;width:0}
+.simlg .simgc.np{border-style:dashed;border-color:#C9D3E3}
+.simlg .simgc.bp{background:#CFE3F7;border-color:#9CC4F0}
+.simlg .simgc.dn{background:#E3E9F2;border-color:#C9D3E3}
+.simlg .simgc.dn.hA{border-color:#0F6CBD}.simlg .simgc.dn.hA i{background:#0F6CBD}
+.simlg .simgc.dn.hB{border-color:#5BA3E6}.simlg .simgc.dn.hB i{background:#5BA3E6}
+.simlg .simgc.fol{outline:2.5px solid #C2620A;outline-offset:1px}
+#simdrawer .simgl{display:flex;flex-wrap:wrap;gap:2px 12px;margin:6px 0 0;font-size:11px;color:var(--muted)}
+#simdrawer .simgl i{display:inline-block;width:10px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0;box-sizing:border-box}
+#simdrawer .simgl .k1{background:#0F6CBD}#simdrawer .simgl .k2{background:#E3E9F2;border:1px solid #C9D3E3}#simdrawer .simgl .k3{background:#CFE3F7}#simdrawer .simgl .k4{border:1px dashed #98A6BE}
+#simdrawer .simlotid{font:700 20px/26px var(--heading);color:var(--ink);margin-bottom:2px}
+#simdrawer .simbar{display:flex;height:14px;border-radius:5px;overflow:hidden;background:#F1F3F7;margin:2px 0 7px}
+#simdrawer .simbar i{display:block;height:100%}
+#simdrawer .simbar i.ha,#simdrawer .simlr .sw.ha{background:repeating-linear-gradient(45deg,#D13438 0 2px,#0F6CBD 2px 6px)!important}
+#simdrawer .est .simbar{opacity:.85}
+#simdrawer .simlr{display:grid;grid-template-columns:14px 1fr 50px 58px;align-items:center;font-size:12px;line-height:18px}
+#simdrawer .simlr .sw{width:9px;height:9px;border-radius:2px;box-sizing:border-box}
+#simdrawer .simlr .sw.ho{border:1.5px solid;background:#fff}
+#simdrawer .simlr .v,#simdrawer .simlr .p{text-align:right;font-variant-numeric:tabular-nums}
+#simdrawer .simlr .v{font-weight:700}
+#simdrawer .simlr .p{color:var(--muted);font-size:11px}
+#simdrawer .simlr.z{color:#98A6BE}#simdrawer .simlr.z .v{font-weight:400}
+#simdrawer .simlr.tot{border-top:1px solid var(--line);margin-top:2px;padding-top:2px}
+#simdrawer .est{color:#53617A}
+#simdrawer .est .simlr .v{font-weight:600;color:#53617A}
+#simch{display:block;cursor:pointer;margin-top:2px}
+#simch text{font:10px var(--body);fill:#53617A}
+#simdrawer .simdr{padding:5px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:16px}
+#simdrawer .simdr:last-child{border-bottom:0}
+#simdrawer .simdr .loc{color:var(--muted);font-size:11px}
+#simdrawer .simdr2{display:flex;justify-content:space-between;color:var(--muted)}
+#simdrawer .simdr2 .num{color:var(--ink)}
+.simfl.on{opacity:1}
+#simmap.solid .simfl{stroke-dasharray:none}
+/* cold-store cells: line number from 12 px, lot code at close-up */
+.simcell .cn,.simcell .cl{display:none;font-family:var(--body);font-weight:700;text-anchor:middle;pointer-events:none}
+#simmap.simcn .simcell[data-f] .cn{display:inline}
+#simmap.simclot .simcell[data-f] .cl{display:inline}
+#simmap.simclot .simcell .cn{transform:translateX(-15px)}
+.simc.lb .nt{color:#A4262C;font-weight:700}
+.simc.lb .n.est{color:#7A879C}
+.simc.lb .n.est b{font-weight:600}
+.simc.lb.inl>span{display:inline}
+
+/* ---- Step 3: alarm picker, alarm tab, recall clock ---- */
+#simasmb,#simwordb{order:11}
+#simctl .simalml{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);flex:none}
+#simctl select{max-width:190px;font:12.5px var(--body);border:1px solid var(--primary-line);border-radius:8px;padding:3px 6px;background:var(--paper);color:var(--ink)}
+#simdrawer .simdh{gap:8px}
+#simdrawer .simtabs{display:flex;gap:3px}
+#simdrawer .simtabs button{border:1px solid var(--primary-line);background:var(--paper);border-radius:999px;padding:3px 9px;font:600 12.5px var(--body);color:var(--primary);white-space:nowrap}
+#simdrawer .simtabs button.sel{background:var(--primary);border-color:var(--primary);color:#fff}
+#simdrawer .simatitle{font:700 17px/22px var(--heading);color:var(--ink);margin:2px 0}
+#simdrawer .simanone{margin:8px 0 6px;font-weight:600}
+#simdrawer .simlogr{display:grid;grid-template-columns:82px 1fr;gap:6px;font-size:12px;line-height:16px;padding:2px 0}
+#simdrawer .simlogr .tm{color:var(--muted);font-variant-numeric:tabular-nums}
+.simlg .simgc.g-n{background:#fff;border-color:#C9D3E3}
+.simlg .simgc.g-affected{background:#D13438;border-color:#D13438}
+.simlg .simgc.g-uncertain{background:#E0A100;border-color:#E0A100}
+.simlg .simgc.g-suspect{background:repeating-linear-gradient(45deg,#E0A100 0 2px,#FFF3D1 2px 5px);border-color:#E0A100}
+.simlg .simgc.g-clear{background:#2E9E57;border-color:#2E9E57}
+.simlg .simgc.g-checking{background:repeating-linear-gradient(45deg,#98A6BE 0 2px,#EEF1F6 2px 5px);border-color:#98A6BE}
+.simlg .simgc.sel{outline:2.5px solid #16202F;outline-offset:1px}
+#simdrawer .simgl .ka{background:#D13438}#simdrawer .simgl .ku{background:#E0A100}#simdrawer .simgl .ks{background:repeating-linear-gradient(45deg,#E0A100 0 2px,#FFF3D1 2px 4px)}#simdrawer .simgl .kc{background:#2E9E57}#simdrawer .simgl .kk{background:repeating-linear-gradient(45deg,#98A6BE 0 2px,#EEF1F6 2px 4px)}
+#simdrawer .simcnt{margin:6px 0 2px;font-size:12.5px;line-height:17px}
+#simdrawer .simasel{margin-top:6px;padding:7px 9px;background:#F7F9FC;border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:16px}
+#simdrawer .simasel ul{margin:4px 0 4px 16px;padding:0}
+#simdrawer .simasel li{margin:1px 0}
+#simdrawer .simasel a{color:var(--primary);font-weight:600}
+.simvchip{display:inline-block;border-radius:999px;padding:0 7px;font:700 11px/16px var(--body);color:#fff;vertical-align:1px}
+.simvchip.g-affected{background:#D13438}.simvchip.g-uncertain{background:#E0A100}.simvchip.g-suspect{background:#C88E00}.simvchip.g-clear{background:#2E9E57}.simvchip.g-checking{background:#8A94A6}
+#simdrawer .simverd{margin-top:4px}
+#simdrawer .simcall{padding:4px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:16px}
+#simdrawer .simcall.z{color:#98A6BE}
+#simdrawer .simcall .loc{color:var(--muted);font-size:11px}
+#simdrawer .simrcols{display:grid;gap:8px;margin:4px 0 6px}
+#simdrawer .simrcols.c2{grid-template-columns:1fr 1fr}#simdrawer .simrcols.c3{grid-template-columns:1fr 1fr 1fr}
+#simdrawer .simrcol b{display:block;font-size:12px;line-height:15px}
+#simdrawer .simrcol .sub{display:block;font-size:10.5px;line-height:13px;color:var(--muted);min-height:26px}
+#simdrawer .simrcol .simbar{margin:3px 0 0}
+#simdrawer .simbar i.ho{opacity:.6}
+#simdrawer .simrct{width:100%;border-collapse:collapse;font-size:11.5px;line-height:16px;font-variant-numeric:tabular-nums}
+#simdrawer .simrct th{font-size:11px;color:var(--muted);text-align:right;font-weight:600}
+#simdrawer .simrct td{padding:1px 0}
+#simdrawer .simrct td+td{text-align:right;white-space:nowrap;padding-left:6px}
+#simdrawer .simrct tr.grp td{font:700 10.5px/16px var(--body);letter-spacing:.04em;color:#44546A;padding-top:5px}
+#simdrawer .simrct tr.tot td{border-top:1px solid var(--line);font-weight:700}
+#simdrawer .simrct .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0;box-sizing:border-box}
+#simdrawer .simrct .sw.ho{border:1.5px solid;background:#fff}
+#simdrawer .simsent{margin:7px 0 3px;font-size:12.5px;line-height:17px}
+#simdrawer .simruns{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:11px;color:var(--muted);margin:2px 0 4px}
+#simdrawer .simruns span{white-space:nowrap}
+#simdrawer .simmkg{display:grid;grid-template-columns:42px repeat(10,1fr);gap:3px 2px;align-items:start;margin-top:4px}
+#simdrawer .simmkg .simgh{font-size:10.5px;color:var(--muted);text-align:center}
+#simdrawer .simmkg .simgr{font-size:10.5px;color:var(--muted)}
+#simdrawer .simmkd{display:flex;flex-wrap:wrap;gap:1px}
+#simdrawer .simmkd i{width:7px;height:7px;border-radius:1.5px;background:#fff;border:1px solid #C9D3E3;box-sizing:border-box;cursor:pointer}
+#simdrawer .simmkd i.g-affected{background:#D13438;border-color:#D13438}#simdrawer .simmkd i.g-clear{background:#2E9E57;border-color:#2E9E57}
+#simdrawer .simmkd i.sel{outline:2px solid #16202F}
+#simdrawer .simmk{padding:4px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:16px}
+#simdrawer .simmkt{color:var(--muted);font-size:11.5px}
+#simdrawer b.amb{color:#A3520A}
+#simrclock{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:4;background:#fff;border:2px solid #D13438;color:#A4262C;border-radius:10px;padding:3px 14px;font:700 20px/26px var(--heading);font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(22,32,47,.15);pointer-events:none;white-space:nowrap}
+#stage.simdr #simrclock{left:calc((100% - 376px) / 2)}
+.simc.lb.simbadge.red.nw{white-space:nowrap!important;max-width:none!important}
+.simc.lb.simbadge.red{background:#FDECEC;border-color:#D13438;color:#A4262C}
+.simc.lb.simbadge.red b{color:#A4262C}
+.simc.tag.red{border-color:#D13438;color:#A4262C;background:#FDECEC}
+@keyframes simp2{0%{r:260px;opacity:.9}100%{r:700px;opacity:0}}
+.simpulse2{animation:simp2 1.8s ease-out infinite;fill:none;stroke:#D13438;stroke-width:20}
+#simdrawer .simnsteps{list-style:none;margin:6px 0 0;padding:0 0 0 14px;border-left:2px solid #D6E4F3}
+#simdrawer .simnsteps li{position:relative;margin:0 0 9px;font-size:12px;line-height:16px}
+#simdrawer .simnsteps li::before{content:"";position:absolute;left:-20px;top:4px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #0F6CBD}
+#simdrawer .simnsteps li.first::before{background:#0F6CBD;width:11px;height:11px;left:-21px;top:3px}
+#simdrawer .simnsteps li.first .simntitle{color:#0B5CA3}
+#simdrawer .simntime{border:0;background:none;padding:0;font:700 11.5px var(--body);color:var(--primary);cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-variant-numeric:tabular-nums}
+#simdrawer .simnto{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#EAF3FC;border:1px solid #BBD7F0;color:#0B5CA3;font:600 10.5px/15px var(--body)}
+#simdrawer .simntitle{font-weight:700;margin-top:1px}
+#simdrawer .simnfirst{display:inline-block;padding:0 6px;border-radius:999px;background:#0F6CBD;color:#fff;font:700 10px/15px var(--body);vertical-align:1px}
+#simdrawer .simntext{color:#44546A}
+#simdrawer .simnsw{display:flex;gap:3px}
+#simdrawer .simnsw button{border:1px solid var(--primary-line);background:var(--paper);border-radius:999px;padding:2px 11px;font:600 12px var(--body);color:var(--primary)}
+#simdrawer .simnsw button.sel{background:var(--primary);border-color:var(--primary);color:#fff}
+#simdrawer .simncard{margin:6px 0;border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:8px;background:#fff}
+#simdrawer .simnch{padding:6px 9px;cursor:pointer;font-size:12px;line-height:16px}
+#simdrawer .simncard.open .simnch,#simdrawer .simnch:hover{background:#F7F9FC}
+#simdrawer .simnch .loc{color:var(--muted);font-size:11px}
+#simdrawer .simnnum{font-variant-numeric:tabular-nums;margin-top:2px}
+#simdrawer .simnroad{margin-top:3px;color:#6B4FBB;font-weight:600}
+#simdrawer .simntr{max-height:260px;overflow-y:auto;border-top:1px solid var(--line);padding:4px 9px 6px}
+#simdrawer .simntrk{padding:4px 0;border-bottom:1px dashed var(--line)}
+#simdrawer .simntrk:last-child{border-bottom:0}
+#simdrawer .simntrh{font-size:11.5px;line-height:16px}
+#simdrawer .simnl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:2px 0 2px 8px;font-size:11px;line-height:15px;font-variant-numeric:tabular-nums;color:#44546A}
+#simdrawer .simnl .r{text-align:right}
+#simdrawer .simnl .pal{font-family:Consolas,"Courier New",monospace;font-size:10.5px}
+#simdrawer .simnprod{margin:6px 0 4px;font-size:12px;line-height:16px}
+#simdrawer .simnlots{display:grid;grid-template-columns:1fr 1fr;gap:1px 8px;max-height:180px;overflow-y:auto;margin-top:3px;font-size:11px;line-height:15px;font-variant-numeric:tabular-nums}
+#simdrawer .simnlots i{font-style:normal;color:var(--muted)}
+#simdrawer .simnbar{height:16px;margin:4px 0 0}
+#simdrawer .simnnums{display:flex;flex-wrap:wrap;gap:2px 10px;margin:4px 0 4px;font-size:11px;line-height:15px;font-variant-numeric:tabular-nums}
+#simdrawer .simnnums i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+#simdrawer .simnclose{margin-top:10px;padding-top:6px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+/* ---- Step 5: the followed lot on its line, the farm trace on request, the scoreboard ---- */
+.simc.lb .simft:not(.on),.simc.lb .simfh:not(.on){display:none!important}
+.simc.lb .simft{display:none;margin-top:2px;-webkit-text-stroke:0;font:700 11.5px/16px var(--body);color:#A3520A;background:#FFF8EE;border:1.5px solid #C2620A;border-radius:9px;padding:0 7px;width:max-content}
+.simc.lb .simft.on{display:block}
+.simc.lb .simfh{display:none;-webkit-text-stroke:0;font:700 11.5px/15px var(--body);color:#A3520A;background:#FFF8EE;border:1.5px solid #C2620A;border-radius:9px;padding:0 6px;margin-left:6px}
+.simc.lb .simfh.on{display:inline}
+#simdrawer .simtrace{margin:8px 0 2px}
+#simdrawer .simtrace .btn{padding:3px 10px;font-size:12px;border-color:#C2620A;color:#A3520A;background:#FFF8EE}
+#simdrawer .simtrace .btn.sel{background:#C2620A;color:#fff}
+#simdrawer .simtrace p{margin:5px 0 0;font-size:12px;line-height:16px;color:#44546A}
+#simdrawer .simtrace a{color:var(--primary);font-weight:600}
+#simval{position:absolute;left:0;right:0;bottom:0;z-index:5;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(255,255,255,.97);border-top:2px solid #D6E1EE;box-shadow:0 -3px 12px rgba(22,32,47,.10);font:13px/16px var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+#simval.on{display:grid}
+#stage.simdr #simval{right:376px}
+#simmini{transition:bottom .35s}
+#simval .simvt{position:relative;padding:7px 16px 8px;border-left:1px solid #E3E9F2;min-width:0;overflow:hidden}
+#simval .simvt:first-child{border-left:0}
+#simval .simvl{font:700 11px/14px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#53617A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:26px}
+#simval .simvn{display:flex;align-items:flex-start;gap:12px;margin-top:3px;min-width:0}
+#simval .simvf{display:flex;flex-direction:column;min-width:0;flex:none}
+#simval .simvf.g{flex:1 1 0}
+#simval .simvf>b{font:700 30px/34px var(--heading);white-space:nowrap;letter-spacing:-.01em}
+#simval .simvf>b u{text-decoration:none;font-size:.62em;font-weight:700;margin-left:4px}
+#simval .simvf>b em{font-style:normal;font-size:.7em;margin-left:5px}
+#simval .simvf>small{font-size:11px;line-height:13px;color:#53617A;white-space:normal}
+#simval .simvf>small .sq{margin-right:3px}
+#simval .bl{color:var(--primary)}
+#simval .rd{color:var(--red)}
+#simval .simvf.pend>b{opacity:.38}
+#simval .simvvs{font:600 13px/34px var(--body);color:#8A94A6;flex:none}
+#simval .simvbar{flex:1 1 auto;min-width:50px;margin-top:13px}
+#simval .simvbar .tr{position:relative;height:6px;border-radius:3px;background:#F1F3F7;border:1px solid #E3B7B9}
+#simval .simvbar .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#F3C2C4}
+#simval .simvbar .tr em{position:absolute;top:-4px;width:3px;height:12px;margin-left:-1px;border-radius:2px;background:#16202F}
+#simval .simvbar .ax{display:flex;justify-content:space-between;font-size:10.5px;line-height:13px;color:#53617A;margin-top:2px}
+#simval .simvline{font-size:12px;line-height:15px;color:#44546A;margin-top:3px;height:30px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#simval .simvline b{color:var(--ink)}
+#simvalx{position:absolute;right:6px;top:5px;z-index:2;width:22px;height:20px;padding:0;border:1px solid #C9D3E3;border-radius:6px;background:#fff;color:#53617A;font:700 12px/18px var(--body);cursor:pointer}
+#simvalx:hover{border-color:var(--primary);color:var(--primary)}
+#simval.nar .simvt{padding:6px 10px 7px}
+#simval.nar .simvf>b{font-size:26px;line-height:30px}
+#simval.nar .simvvs{line-height:30px}
+#simval.nar .simvn{gap:8px}
+#simval.nar2 .simvf>b{font-size:24px;line-height:28px}
+#simval.min .simvl,#simval.min .simvline,#simval.min .simvf>small,#simval.min .simvbar{display:none}
+#simval.min .simvt{padding:3px 12px 4px}
+#simval.min .simvn{margin-top:0}
+#simval.min .simvf>b{font-size:24px;line-height:30px}
+#simval.min .simvvs{line-height:30px}
+#simval.min #simvalx{top:5px}
+/* === PLANT SIMULATOR END === */
+/* twin.css 3/6: was <style id="clean-sheets"> in twin.html */
+/* === CLEAN SHEETS START === cleaning records inside the drawn dairy as simulated paper (data/map-info.js): clipboard badges, compact card (look C), paper sheet (look A), pasteuriser strip, slider marks; JS between the same markers */
+#csbox{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#stage.simdr #csbox{right:376px}
+body.geowait #csbox{display:none}
+.csbadge{position:absolute;left:0;top:0;width:20px;height:24px;pointer-events:auto;cursor:pointer;display:none;filter:drop-shadow(0 1px 2px rgba(22,32,47,.35))}
+.csbadge svg{display:block;width:20px;height:24px}
+.csbadge:hover .cbb,.csbadge.on .cbb{stroke:#0F6CBD;stroke-width:2.4}
+.cslead{position:absolute;left:0;top:0;height:2px;background:#6b7785;display:none;pointer-events:none;transform-origin:0 50%}
+.cscard{position:absolute;left:0;top:0;box-sizing:border-box;width:312px;display:none;pointer-events:auto;cursor:pointer;background:#fff;border:1px solid #9aa6b4;border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.22);padding:8px 22px 7px 8px;font:11.5px/1.3 var(--body);color:#1d2733;white-space:normal}
+.cscard .csmini{display:flex;gap:10px;align-items:flex-start}
+.cscard svg.csth{flex:none;display:block}
+.csfacts{margin:0;padding:0;list-style:none;min-width:0}
+.csfacts li{margin:0 0 3px}
+.csfacts b{display:block;font-size:9.5px;font-weight:600;color:#6b7785;text-transform:uppercase;letter-spacing:.4px}
+.cscard .ok,.cssheet .ok{color:#1d7a4a;font-weight:700}
+.cscard .no,.cssheet .no{color:#b3261e;font-weight:700}
+.cscard .aw,.cssheet .aw{color:#8a5a00;font-weight:700}
+.csdeep{margin-top:4px;padding-top:4px;border-top:1px solid #e3e8ef;font-size:11px}
+.csdeep a{color:#0F6CBD;text-decoration:underline;cursor:pointer}
+.cshint{margin-top:3px;font-size:10px;color:#6b7785}
+.csgrey{margin-top:2px;font-size:10px;color:#8a94a6}
+.csx{position:absolute;right:3px;top:1px;border:0;background:none;font-size:17px;line-height:17px;color:#6b7785;cursor:pointer;padding:2px 4px}
+.csx:hover{color:#1d2733}
+.cspast{width:286px;cursor:default;padding-right:20px}
+.cspast .csstrip{display:block;margin:0 0 5px}
+.cspast h5{margin:0 0 3px;font-size:12px}
+.cspast .csl{display:block;margin:0 0 2px}
+.cssheet{position:absolute;left:10px;top:8px;display:none;box-sizing:border-box;pointer-events:auto;background:rgba(243,246,251,.97);border:1px solid #c5ccd6;border-radius:10px;box-shadow:0 6px 18px rgba(22,32,47,.22);padding:7px 10px 8px;font:12px/1.3 var(--body);color:#1d2733;cursor:default}
+.cshd{display:flex;align-items:center;gap:5px;margin:0 0 6px;white-space:nowrap}
+.cshd b{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis}
+.cshd .csn{color:#6b7785;font-size:11px;margin-right:2px}
+.cshd button{border:1px solid #c5ccd6;background:#fff;border-radius:6px;font:12px var(--body);padding:2px 7px;cursor:pointer;color:#1d2733}
+.cshd button:disabled{opacity:.4;cursor:default}
+.cshd .csx{position:static;border:0;background:none;font-size:18px;padding:0 3px}
+.csdesk{background:#c9b99a;border-radius:8px;padding:18px 16px 12px;display:flex;justify-content:center}
+.csboard{position:relative;background:#8a6a45;padding:22px 10px 10px;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-1.2deg)}
+.csboard.r2{transform:rotate(1deg)}
+.csclip{position:absolute;top:-8px;left:50%;margin-left:-45px;width:90px;height:26px;background:linear-gradient(#d7d9dc,#9ea3a8);border-radius:4px;border:1px solid #6c7075;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.csclip:after{content:"";position:absolute;left:30px;top:6px;width:28px;height:8px;border-radius:4px;background:#5d6166}
+.cspaper{display:block;background:#fbf8ef;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.cspaper .pr{font:12px Arial,Helvetica,sans-serif;fill:#3a3a3a}
+.cspaper .prb{font:700 12px Arial,Helvetica,sans-serif;fill:#3a3a3a}
+.cspaper .prh{font:700 15px Arial,Helvetica,sans-serif;fill:#222;letter-spacing:1px}
+.cspaper .prs{font:10.5px Arial,Helvetica,sans-serif;fill:#777}
+.cspaper .hw{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:14px;fill:#1f3fa8}
+.cspaper .hws{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:12.5px;fill:#1f3fa8}
+.cspaper .hwa{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:13px;fill:#8a5a00}
+.cspaper .bx{fill:none;stroke:#555;stroke-width:1.1}
+.cspaper .ln{stroke:#9a9a9a;stroke-width:1}
+.cspaper .tk{fill:none;stroke:#1f3fa8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cspaper .sok{fill:none;stroke:#1d7a4a;stroke-width:2.5}
+.cspaper .sokt{font:700 17px Arial,Helvetica,sans-serif;fill:#1d7a4a;letter-spacing:2px}
+.cspaper .sno{fill:none;stroke:#b3261e;stroke-width:2.5}
+.cspaper .snot{font:700 15.5px Arial,Helvetica,sans-serif;fill:#b3261e;letter-spacing:1.5px}
+.csnote{margin-top:5px;font-size:10.5px;color:#7a8594}
+.csempty{padding:20px 10px;color:#6b7785}
+#simtl .csmk{position:absolute;top:8px;width:2px;height:7px;margin-left:-1px;background:#0F9AA8;opacity:.6;border-radius:1px}
+#simtl .csmk.v{top:9px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1D7A4A;opacity:.55}
+/* === CLEAN SHEETS END === */
+/* twin.css 4/6: was <style id="geo-style"> in twin.html */
+/* === MAP GROUND START === */
+/* the real map of Denmark under the stage (body[data-ground=map]); body[data-ground=drawn] is the simulator's own drawn chain */
+#geomap{position:absolute;inset:0;background:#DCE8F5;display:none}
+body[data-ground=map] #geomap,body.geowait #geomap{display:block}
+#geoload{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:3;display:none;padding:8px 18px;border-radius:10px;background:rgba(255,255,255,.92);border:1px solid var(--line);color:var(--muted);font:600 14px var(--body);pointer-events:none}
+body.geowait #geoload{display:block}
+body.geowait #simmap,body.geowait #simlay,body.geowait #simmini{opacity:0!important;pointer-events:none!important}
+body[data-ground=map] #simmap{background:transparent}
+body[data-ground=map] .geo-cty,body[data-ground=map] #simmini,body[data-ground=map] #simveil{display:none!important}
+body[data-ground=map] #simmap .geoplate{fill-opacity:.92}
+#geonote{position:absolute;left:10px;bottom:10px;z-index:3;display:none;color:var(--muted);background:rgba(255,255,255,.9);padding:3px 8px;border-radius:7px;font-size:12.5px;line-height:16px;pointer-events:none}
+body[data-ground=map] #geonote{display:block}
+/* the map's background could not be had (its style or its tiles come from the internet): said plainly, beside the mini map on the drawn chain, above the note on the map */
+#geooff{position:absolute;left:200px;bottom:10px;z-index:5;display:none;color:#7A4A00;background:rgba(255,255,255,.95);border:1px solid #E6C98A;padding:3px 8px;border-radius:7px;font-size:12.5px;line-height:16px;pointer-events:none}
+#geooff.on{display:block}
+#geomap .maplibregl-ctrl-bottom-right,#geomap .maplibregl-ctrl-bottom-left{transition:bottom .35s}
+/* upright place labels on the map (as on the Denmark map) */
+.geolb{font:14px/17px var(--body);white-space:nowrap;pointer-events:none;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff,0 0 6px #fff}
+.geolb .geon{font-weight:600;display:block}.geolb .geot{color:var(--muted);display:block}.geolb .geoh{display:block;color:var(--muted);font-style:italic}
+.geolb.geofarm,.geolb.georound{display:none}
+#geomap.geonear .geolb.geofarm{display:block}#geomap:not(.geonear) .geolb.georound{display:block}
+.geolb svg.geocow{width:34px;height:23px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.geolb.georound svg.geocow{display:inline-block;width:28px;height:19px;vertical-align:-4px;margin-right:5px}
+.geolb.geodairy{pointer-events:auto;cursor:pointer}
+/* the normal day on the map: counters at each place, two levels of detail (#geomap.geodet = detail) */
+.geolb .geok{display:block;color:var(--ink)}
+.geolb .geok b{font-weight:700}
+.geolb .geod{display:none}
+#geomap.geodet .geolb .geod{display:block}
+.geolb .geoe{color:#53617A}.geolb .geoe b{font-weight:600}
+.geolb .geox{color:var(--muted)}
+.geolb .geored{color:var(--red);font-weight:700}
+.geolb .sq{margin-right:1px}
+.geolb .geoe .geox{display:block}.geolb .geoe .geox.geoxi{display:inline}
+.geolb.geocard>div{width:max-content;max-width:212px;white-space:normal}
+/* detail level: the dairy's taller card opens to the upper left, clear of the port of Aarhus and the drawer */
+#geomap.geodet .geolb.geodairy>div{transform:translateX(calc(-100% - 20px));text-align:right}
+/* the farms stop (#geomap.geofst): the dairy's card stays short and opens to the right, clear of the farms and their tankers */
+#geomap.geofst .geolb.geodairy .geod{display:none}
+#geomap.geofst .geolb.geodairy>div{transform:none;text-align:left}
+/* stop 6 seen from afar (#geomap.geocust): the farm side stays quiet (no rounds, no farm card); the food manufacturer's card ends 50 px right of Odense, clear of Køge */
+#geomap.geocust .geolb.georound,#geomap.geocust .geolb.geofcard{display:none}
+#geomap.geocust .geolb.geocg>div{transform:translateX(calc(100px - 100%))}
+/* the drawer is open and the country is smaller: the food manufacturer's card moves 30 px left, clear of the retailer's */
+#stage.simdr #geomap:not(.geocust) .geolb.geocg>div{transform:translateX(-48px)}/* Stage 3: 48 px (was 30): the red line makes the card a little wider */
+/* a label or card that would sit under the drawer, the value band, the alarm clock or a more important card is hidden (as the drawing's labels) */
+.geolb.geooff{visibility:hidden!important}
+/* tags that follow the vehicles on the map roads (as the drawing's tags, at 14 px) */
+#geotags{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.geotag{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;--c:#6B4FBB;background:#fff;border:1.5px solid var(--c);border-radius:12px;padding:0 8px;font:600 14px/20px var(--body);color:var(--c)}
+.geotag b{font-weight:700;color:inherit}
+.geotag.amb{border-color:#C2620A;color:#A3520A;background:#FFF8EE}
+.geotag.red{border-color:#D13438;color:#A4262C;background:#FDECEC}
+/* the tanker card (as on the Denmark map), at stop 2 only */
+#geotk{position:absolute;bottom:34px;left:10px;width:270px;z-index:4;display:none;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(22,32,47,.16);padding:9px 13px 7px;font:14px/19px var(--body);color:var(--ink);pointer-events:none;font-variant-numeric:tabular-nums}
+body[data-ground=map] #geotk.on{display:block}
+#geotk h4{margin:0;font:700 15px/20px var(--heading)}
+#geotk .sub{color:var(--muted);margin:0 0 2px}
+#geotk .row{padding:5px 0;border-top:1px solid var(--line)}
+#geotk .row span{display:block;color:var(--muted)}
+#geotk .row span.a{display:inline;color:var(--ink)}
+/* Stage 3: the alarm on the map. One red line per place (the simulator's own words and numbers), a pulse at the alarm's source */
+.geolb .geoal{display:none;color:var(--red);font-weight:700;white-space:normal;max-width:236px}
+.geolb .geoal.on{display:block}
+.geolb .geoal b{font-weight:800}
+.geolb .geotw{display:none;color:var(--ink);font-weight:600;white-space:normal;max-width:236px}
+.geolb .geotw.on{display:block}
+/* at stop 6 seen from afar, today's way leaves the dairy's card its first two counters: the card stays clear of the alarm clock */
+#geomap.geocust .geolb.geodairy.geotwon .geod{display:none}
+.geopulse{width:0;height:0;pointer-events:none;display:none}
+.geopulse.on{display:block}
+.geopulse i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:3px solid var(--red);box-sizing:border-box;animation:geopulse 1.6s ease-out infinite}
+.geopulse i+i{animation-delay:.8s}
+@keyframes geopulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(3);opacity:0}}
+.geolb.geoftag{display:none}
+.geolb.geoftag.on{display:block}
+.geolb.geoftag>div{width:max-content;white-space:nowrap;background:#FDECEC;border:1.5px solid #D13438;border-radius:12px;padding:1px 9px;color:#A4262C;font-weight:600;text-shadow:none}
+/* the switch "Show today's way": a tab on top of the value band, map ground only; it does not change the band's height */
+#geotoday{position:absolute;left:50%;top:-32px;transform:translateX(-50%);display:none;align-items:center;gap:8px;height:32px;padding:0 12px 0 9px;border:2px solid #D6E1EE;border-bottom:0;border-radius:11px 11px 0 0;background:rgba(255,255,255,.97);font:600 14px/18px var(--body);color:var(--ink);cursor:pointer;white-space:nowrap;box-shadow:0 -3px 8px rgba(22,32,47,.08)}
+body[data-ground=map] #geotoday{display:flex}
+body[data-ground=map] #geotoday.geooff{display:none}/* hidden while the drawing of the dairy shows: no map mark to change there */
+#geotoday:hover{border-color:#9CB4D3}
+#geotoday i{position:relative;width:32px;height:18px;border-radius:9px;background:#C9D3E3;flex:none;transition:background .2s}
+#geotoday i:after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .2s}
+#geotoday b{font-weight:700;color:#53617A;min-width:22px}
+#geotoday[aria-checked=true]{border-color:#E3B7B9;color:#A4262C}
+#geotoday[aria-checked=true] i{background:var(--red)}
+#geotoday[aria-checked=true] i:after{left:16px}
+#geotoday[aria-checked=true] b{color:var(--red)}
+/* Stage 4: follow a lot on the map. One amber line per place, above the red line, in the simulator's own amber words; the notice's customer marked by a ring */
+.geolb .geoam{display:none;color:#C2620A;font-weight:700;white-space:normal;max-width:236px}
+.geolb .geoam.on{display:block}
+.geolb .geoam b{font-weight:800}
+.geolb .geoamk{color:#C2620A;font-weight:700}
+/* at stop 6 seen from afar, the followed lot's line leaves the dairy's card its first two counters (as today's way): the card stays clear of the alarm clock */
+#geomap.geocust .geolb.geodairy.geofolon .geod{display:none}
+.geolb.geosel>div{outline:3px solid var(--gs,#0F6CBD);outline-offset:6px;border-radius:4px;background:rgba(255,255,255,.9)}
+/* === MAP GROUND END === */
+/* twin.css 5/6: was <style id="geo-design"> in twin.html */
+/* === MAP DESIGN START === the trial look "C, badges": everything is scoped under body.geolookC, so without the class the page is exactly s4 */
+/* the colour key (country stops) */
+#geokey{position:absolute;left:10px;top:10px;z-index:3;display:none;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:0 16px;padding:6px 12px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px) saturate(1.1);-webkit-backdrop-filter:blur(6px) saturate(1.1);border:1px solid rgba(22,32,47,.10);border-radius:10px;box-shadow:0 2px 10px rgba(22,32,47,.10);font:14px/18px var(--body);color:var(--ink);pointer-events:none}
+body.geolookC[data-ground=map] #geokey.on{display:grid}
+#geokey.wide{grid-template-columns:repeat(4,auto);grid-template-rows:repeat(2,auto)}
+#geokey.col{grid-template-columns:auto;grid-template-rows:repeat(8,auto)}
+#geokey div{display:flex;align-items:center;gap:7px;min-height:26px;white-space:nowrap}
+#geokey .ki{width:36px;display:flex;justify-content:center;align-items:center}
+#geokey .ki svg{display:block}
+/* the small cow next to a farm label repeats the farm badge */
+body.geolookC .geolb.geofarm:has(>div>svg.geocow){display:none!important}
+body.geolookC .geolb.georound svg.geocow{display:none}
+body.geolookC .geolb.georound .geon::before{content:"";display:inline-block;width:20px;height:20px;margin:0 5px 0 -4px;vertical-align:-5px;background:var(--geofarmbadge) center/contain no-repeat}
+/* number cards: a see-through panel, a bar in the place's party colour */
+body.geolookC:not(.geocards-today) .geolb.geoplace>div{box-sizing:content-box;background:rgba(255,255,255,.72);backdrop-filter:blur(6px) saturate(1.1);-webkit-backdrop-filter:blur(6px) saturate(1.1);border:1px solid rgba(22,32,47,.10);border-left:3px solid var(--pc,#6B4FBB);border-radius:10px;padding:2px 7px;box-shadow:0 2px 10px rgba(22,32,47,.10);text-shadow:none;font-variant-numeric:tabular-nums}
+body.geolookC.geocards-strong:not(.geocards-today) .geolb.geoplace>div{background:rgba(255,255,255,.90);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+body.geolookC:not(.geocards-today) .geolb.geoplace .geon{font:600 15px/18px var(--body)}
+body.geolookC:not(.geocards-today) .geolb.geoplace .geok b{font-weight:700}
+body.geolookC:not(.geocards-today) .geolb.geoplace .geot,body.geolookC:not(.geocards-today) .geolb.geoplace .geoh,body.geolookC:not(.geocards-today) .geolb.geoplace .geox{color:var(--muted)}
+/* the meaning of the red and amber lines stays; the selection ring sits a little closer on the panel */
+body.geolookC:not(.geocards-today) .geolb.geosel>div{outline-offset:3px;background:rgba(255,255,255,.90);border-radius:10px}
+/* the dairy's card has room to be wider while the drawer is shut: its long lines wrap less, so the panel's extra height does not reach the alarm clock */
+body.geolookC:not(.geocards-today) #stage:not(.simdr) .geolb.geodairy .geoal,body.geolookC:not(.geocards-today) #stage:not(.simdr) .geolb.geodairy .geotw,body.geolookC:not(.geocards-today) #stage:not(.simdr) .geolb.geodairy .geoam{max-width:300px}
+/* retuned for the panels (they are wider and taller than the bare text): the food manufacturer's card 24 px further left with the drawer open, the wholesaler's 6 px right, the retailer's 4 px up */
+body.geolookC:not(.geocards-today) #stage.simdr #geomap:not(.geocust) .geolb.geocg>div{transform:translateX(-72px)}
+body.geolookC:not(.geocards-today) .geolb.geodwh>div{margin-left:6px}
+body.geolookC:not(.geocards-today) #stage.simdr #geomap.geocust .geolb.geodwh>div{margin-left:0}/* merge session, 13 Nov: at the customers stop with the drawer open the wider card ended 2 px under the drawer at 1270 px wide and was hidden */
+body.geolookC:not(.geocards-today) .geolb.geodc>div{margin-top:-4px}
+body.geolookC:not(.geocards-today) #geomap:not(.geocust) .geolb.geodc>div{margin-top:5px}/* clear of the retailer's badge; at the customers stop there is no room below, so the card stays 4 px up there */
+/* one-line labels and the vehicle tags: pills of the same family */
+body.geolookC .geolb.geofarm>div,body.geolookC .geolb.georound>div{background:rgba(255,255,255,.85);border:1px solid rgba(22,32,47,.14);border-radius:10px;padding:0 9px;font:600 14px/20px var(--body);text-shadow:none}
+body.geolookC .geotag{background:rgba(255,255,255,.85);border:1px solid rgba(22,32,47,.14);border-radius:10px;padding:0 9px;font:600 14px/20px var(--body)}
+body.geolookC .geotag.amb{border-color:#E3B27A;background:rgba(255,246,234,.92)}
+body.geolookC .geotag.red{border-color:#E3B7B9;background:rgba(253,236,236,.92)}
+/* === MAP DESIGN END === */
+/* twin.css 6/6: was <style id="map-info"> in twin.html */
+/* === MAP INFO START === click info cards, the laboratory, the sample courier and the lab reports (data/map-info.js); JS between the same markers */
+/* Step 1: the dairy's card opens to the upper right of the dairy at every stop (to the left it hid the tankers coming in from the farms in the west) */
+#geomap.geodet .geolb.geodairy>div{transform:none;text-align:left}
+#geomap.geodet .geolb.geodairy.miflip>div{transform:translateX(calc(-100% - 20px));text-align:right}/* only when the right has no room (miDairySide) */
+/* the info card: one at a time, next to the place or vehicle clicked; the same panel as the look C cards */
+#mibox{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.micard{position:absolute;left:0;top:0;box-sizing:border-box;width:max-content;min-width:190px;max-width:240px;pointer-events:auto;cursor:default;white-space:normal;
+ background:rgba(255,255,255,.94);backdrop-filter:blur(6px) saturate(1.1);-webkit-backdrop-filter:blur(6px) saturate(1.1);border:1px solid rgba(22,32,47,.10);border-left:3px solid var(--pc,#6B4FBB);border-radius:10px;
+ box-shadow:0 2px 10px rgba(22,32,47,.10),0 6px 18px rgba(22,32,47,.10);padding:5px 26px 6px 9px;font:14px/18px var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.micard h5{margin:0;font:600 15px/19px var(--body)}
+.micard .mis{display:block;color:var(--muted);margin-bottom:2px}
+.micard .mil{display:block;padding:1px 0}
+.micard .mil b{font-weight:700}
+.micard .mig{display:block;margin-top:3px;color:#8A96A8;font-size:13px;line-height:16px}
+.micard .mired{color:var(--red);font-weight:700}
+.micard .mix{position:absolute;right:4px;top:4px;width:20px;height:20px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);font:600 17px/20px var(--body);cursor:pointer}
+.micard .mix:hover{background:rgba(22,32,47,.08);color:var(--ink)}
+/* the latest lab report of the last 24 h, one line on the dairy's card: teal, red for a positive */
+.geolb .mirep{display:none;color:#0B7A86;font-weight:600;white-space:normal;max-width:236px}
+.geolb .mirep.on{display:block}
+.geolb .mirep.mipos{color:var(--red);font-weight:700}
+#geomap:not(.geodet) .geolb.geodairy.mibusy .mirep,#geomap.geofst .geolb.geodairy.mibusy .mirep,#geomap.geocust .geolb.geodairy.mibusy .mirep{display:none}/* seen from afar (and at the farms stop) with an alarm, today's way or a followed lot on the card */
+/* at stop 6 seen from afar, the card now opens to the upper right, under the alarm clock: with the alarm on it keeps its first two counters (as today's way and a followed lot already do) */
+#geomap.geocust .geolb.geodairy.mibusy .geod{display:none}
+/* the colour key has two more places: the laboratory and the sample courier */
+#geokey.mikey{grid-template-rows:repeat(5,auto)}
+#geokey.mikey.wide{grid-template-columns:repeat(5,auto);grid-template-rows:repeat(2,auto)}
+#geokey.mikey.col{grid-template-columns:auto;grid-template-rows:repeat(10,auto)}
+/* === MAP INFO END === */
+/* === VIEW 3D START === the dairy in 3D inside the stage (#203; frontend/src/twin-page/75-view-3d.js) */
+#v3-switch{position:absolute;left:12px;top:10px;z-index:8;display:flex;gap:2px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 2px 8px rgba(22,32,47,.12)}
+#v3-switch[hidden]{display:none}
+#v3-switch .btn{border:0;border-radius:999px;padding:3px 13px;font-size:12.5px;font-weight:600;background:transparent;min-width:46px}
+#v3-switch .btn.sel{background:var(--primary);color:#fff}
+/* the frame takes the drawing's place: above the map and the drawing, under the clock on the stage, the side sheet and the reader */
+#v3-frame{position:absolute;left:0;top:0;width:100%;height:100%;border:0;z-index:3;background:#e7eef2;display:none}
+#stage.v3d #v3-frame{display:block}
+#stage.v3d.simdr #v3-frame{width:calc(100% - 376px)}
+#v3-note{position:absolute;left:50%;top:46%;transform:translateX(-50%);z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px}
+#v3-note[hidden]{display:none}
+/* what belongs to the drawing only is put away while 3D is shown */
+#stage.v3d #simmini,#stage.v3d #csbox,#stage.v3d #geotk,#stage.v3d #ly-keyb,#stage.v3d #geonote,#stage.v3d #geokey,#stage.v3d #geooff,#stage.v3d #geoload{display:none!important}
+/* === VIEW 3D END === */

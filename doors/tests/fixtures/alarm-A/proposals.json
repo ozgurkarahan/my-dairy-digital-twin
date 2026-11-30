@@ -1,0 +1,251 @@
+{
+ "as_of": "2026-11-03T15:00",
+ "cursor": "2026-11-03T15:00",
+ "data": [
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263023A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263023A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263023B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263023B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263025A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263025A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263025B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263025B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263033A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263033A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263033B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263033B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263035A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263035A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263035B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263035B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263043A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263043A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263043B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263043B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263045A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263045A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263045B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263045B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263053A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263053A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263053B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263053B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263055A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263055A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263055B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263055B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263063A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263063A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263063B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263063B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263065A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263065A"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263065B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263065B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263073B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263073B"
+  },
+  {
+   "action": "block",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/block/L263075B/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Block stock from the calculated scope.",
+   "retired_at": null,
+   "target": "L263075B"
+  },
+  {
+   "action": "confirm-hold",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/confirm-hold/L263073A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Confirm the automatic own-stock hold.",
+   "retired_at": null,
+   "target": "L263073A"
+  },
+  {
+   "action": "confirm-hold",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/confirm-hold/L263075A/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Confirm the automatic own-stock hold.",
+   "retired_at": null,
+   "target": "L263075A"
+  },
+  {
+   "action": "stop",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/stop/LN-3/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Stop the line that carries the alarm machine.",
+   "retired_at": null,
+   "target": "LN-3"
+  },
+  {
+   "action": "stop",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/stop/LN-5/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Stop the grater line: the grater took offcuts of an affected lot and has had no verified clean since.",
+   "retired_at": null,
+   "target": "LN-5"
+  },
+  {
+   "action": "swab",
+   "case_id": "CASE/S-26-1159",
+   "proposal_id": "CASE/S-26-1159/swab/SL-3/2026-11-03T15:00/1",
+   "proposed_at": "2026-11-03T15:00",
+   "reason": "Take a follow-up swab of the alarm machine.",
+   "retired_at": null,
+   "target": "SL-3"
+  }
+ ],
+ "run": "doors-A",
+ "synthetic": true
+}

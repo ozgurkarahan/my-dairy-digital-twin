@@ -1,0 +1,266 @@
+{
+ "made_with": "Blender 5.3.0 (Cycles, CPU), tools/dairy3d_bake.py",
+ "source": "http://127.0.0.1:8931/twin-dairy/stop-pasteuriser-baked.html?run=demo-A&export=1",
+ "lamp_strength": 180.0,
+ "seconds": {
+  "light_pictures": 289.7,
+  "corner_points": 531.2,
+  "picture_of_the_hall": 238.3,
+  "whole_run": 534.9
+ },
+ "scale": 2.473931074142456,
+ "ref": 0.8219287395477295,
+ "lm": {
+  "wall-w": {
+   "file": "wall-w.jpg",
+   "width": 512,
+   "height": 256,
+   "bytes": 14119
+  },
+  "wall-e": {
+   "file": "wall-e.jpg",
+   "width": 512,
+   "height": 256,
+   "bytes": 12236
+  },
+  "wall-n": {
+   "file": "wall-n.jpg",
+   "width": 512,
+   "height": 256,
+   "bytes": 11953
+  },
+  "wall-s": {
+   "file": "wall-s.jpg",
+   "width": 512,
+   "height": 256,
+   "bytes": 10818
+  },
+  "ceiling": {
+   "file": "ceiling.jpg",
+   "width": 512,
+   "height": 512,
+   "bytes": 21601
+  },
+  "floor": {
+   "file": "floor.jpg",
+   "width": 1024,
+   "height": 1024,
+   "bytes": 140700
+  }
+ },
+ "vc": {
+  "file": "still-vc.bin",
+  "bytes": 1113621,
+  "meshes": [
+   {
+    "name": "m0 wall",
+    "points": 25926,
+    "offset": 0
+   },
+   {
+    "name": "m1 floorRaw",
+    "points": 12728,
+    "offset": 77778
+   },
+   {
+    "name": "m2 steel",
+    "points": 21244,
+    "offset": 115962
+   },
+   {
+    "name": "m3 white",
+    "points": 48413,
+    "offset": 179694
+   },
+   {
+    "name": "m5 steelDark",
+    "points": 7767,
+    "offset": 324933
+   },
+   {
+    "name": "m6 steelBrushed",
+    "points": 67206,
+    "offset": 348234
+   },
+   {
+    "name": "m7 steel / pipe",
+    "points": 140432,
+    "offset": 549852
+   },
+   {
+    "name": "m8 steelBrushed 1x2",
+    "points": 564,
+    "offset": 971148
+   },
+   {
+    "name": "m9 dark",
+    "points": 7590,
+    "offset": 972840
+   },
+   {
+    "name": "m10 steelBrushed 2x2",
+    "points": 4758,
+    "offset": 995610
+   },
+   {
+    "name": "m11 steelBrushed 3x1",
+    "points": 2337,
+    "offset": 1009884
+   },
+   {
+    "name": "m12 amber pipe",
+    "points": 11516,
+    "offset": 1016895
+   },
+   {
+    "name": "m13 steel / plate pack",
+    "points": 810,
+    "offset": 1051443
+   },
+   {
+    "name": "m14 steelBrushed 4x1",
+    "points": 11988,
+    "offset": 1053873
+   },
+   {
+    "name": "m15 warmGrey",
+    "points": 228,
+    "offset": 1089837
+   },
+   {
+    "name": "m16 steelBrushed 2x1",
+    "points": 492,
+    "offset": 1090521
+   },
+   {
+    "name": "m17 steelBrushed 4x2",
+    "points": 7120,
+    "offset": 1091997
+   },
+   {
+    "name": "k18 steel / grate",
+    "points": 4,
+    "offset": 1113357
+   },
+   {
+    "name": "k19 name plate",
+    "points": 4,
+    "offset": 1113369
+   },
+   {
+    "name": "k20 name plate",
+    "points": 4,
+    "offset": 1113381
+   },
+   {
+    "name": "k21 name plate",
+    "points": 4,
+    "offset": 1113393
+   },
+   {
+    "name": "k22 name plate",
+    "points": 4,
+    "offset": 1113405
+   },
+   {
+    "name": "k23 name plate",
+    "points": 4,
+    "offset": 1113417
+   },
+   {
+    "name": "k24 name plate",
+    "points": 4,
+    "offset": 1113429
+   },
+   {
+    "name": "k25 name plate",
+    "points": 4,
+    "offset": 1113441
+   },
+   {
+    "name": "k26 name plate",
+    "points": 4,
+    "offset": 1113453
+   },
+   {
+    "name": "k28 name plate",
+    "points": 4,
+    "offset": 1113465
+   },
+   {
+    "name": "k29 name plate",
+    "points": 4,
+    "offset": 1113477
+   },
+   {
+    "name": "k30 name plate",
+    "points": 4,
+    "offset": 1113489
+   },
+   {
+    "name": "k32 name plate",
+    "points": 4,
+    "offset": 1113501
+   },
+   {
+    "name": "k33 name plate",
+    "points": 4,
+    "offset": 1113513
+   },
+   {
+    "name": "k35 name plate",
+    "points": 4,
+    "offset": 1113525
+   },
+   {
+    "name": "k36 name plate",
+    "points": 4,
+    "offset": 1113537
+   },
+   {
+    "name": "k37 name plate",
+    "points": 4,
+    "offset": 1113549
+   },
+   {
+    "name": "k38 name plate",
+    "points": 4,
+    "offset": 1113561
+   },
+   {
+    "name": "k39 name plate",
+    "points": 4,
+    "offset": 1113573
+   },
+   {
+    "name": "k40 name plate",
+    "points": 4,
+    "offset": 1113585
+   },
+   {
+    "name": "k41 name plate",
+    "points": 4,
+    "offset": 1113597
+   },
+   {
+    "name": "k42 wall sign",
+    "points": 4,
+    "offset": 1113609
+   }
+  ]
+ },
+ "probe": {
+  "file": "hall-probe.hdr",
+  "position": [
+   -46.6,
+   1.55,
+   10.6
+  ],
+  "bytes": 1061795
+ },
+ "samples": {
+  "light_pictures": 96,
+  "corner_points": 32,
+  "picture_of_the_hall": 128
+ }
+}

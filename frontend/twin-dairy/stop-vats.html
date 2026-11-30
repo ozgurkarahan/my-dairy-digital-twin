@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>The new dairy: the vat hall, at eye level</title>
+<link rel="stylesheet" href="dairy.css">
+<link rel="stylesheet" href="stops.css">
+</head>
+<body class="dairy-page">
+<canvas class="dairy-canvas" id="c"></canvas>
+<!-- One eye-level scene alone: the vat hall, around the cheese vat that the make order of one make lot names (wave 3,
+     task 3B, issue 251). Address: stop-vats.html?run=demo-A   (&bare=1 no card and no page text, &spin=1 draws every
+     frame, &lot=M2665-55 the make lot, &as_of=... the read time, &vat=VAT-2 the scene around another vat).
+     GET only. Inside the live page the same scene is shown by the guided journey at step 7. -->
+<script src="../vendor/three-0.187.0/three-r187.global.min.js"></script>
+<script src="plan.js"></script>
+<script src="look.js"></script>
+<script src="cards.js"></script>
+<script src="reads.js"></script>
+<script src="stop-kit.js"></script>
+<script src="stops.js"></script>
+<script src="stop-vats.js"></script>
+<script>DAIRY.stops.alone('vats');</script>
+</body></html>

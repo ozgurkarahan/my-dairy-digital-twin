@@ -1,0 +1,206 @@
+{
+ "as_of": "2026-11-03T15:00",
+ "cursor": "2026-11-03T15:00",
+ "data": {
+  "as_of": "2026-11-03T15:00",
+  "assumptions": [
+   "The affected window starts at the end of the last verified deep clean completed before the sample was taken (swab) or before the named pack lot's run started (pack).",
+   "Whether a clean is verified is fixed as known at the trigger's first report; later evidence that would narrow the scope is only offered in narrowing_available.",
+   "A verified clean: deep, completed, signed, every step signed, pre-start visual and surface hygiene checks passed, and an exact negative check swab after the clean at every required site.",
+   "The window ends at as_of, or at the earliest production hold on the machine, its line or hall effective at or after the first report and not lifted.",
+   "Offcuts from an affected lot make every lot grated on that grater affected until its next verified clean; grated lots with a missing offcut sheet are uncertain."
+  ],
+  "brief": true,
+  "clearance_available": [],
+  "confirmation": [],
+  "counts": {
+   "affected": 20,
+   "clear": 976,
+   "suspect": 0,
+   "uncertain": 4
+  },
+  "grater_windows": [
+   {
+    "basis": "no verified grater clean visible after the offcuts; window open to as_of",
+    "clean_end": null,
+    "clean_id": null,
+    "first_lot": "L263045A",
+    "from": "2026-10-31T06:25",
+    "line": "LN-5",
+    "machine": "GR-5",
+    "offcut_sources": [
+     "L263043A"
+    ],
+    "to": null,
+    "verified_known_at": null
+   }
+  ],
+  "groups": {
+   "affected": [
+    {
+     "lot": "L263023A",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263023B",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263033A",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263033B",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263043A",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263043B",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263045A",
+     "why": "Offcut record names affected lots"
+    },
+    {
+     "lot": "L263045B",
+     "why": "Offcut record names affected lots"
+    },
+    {
+     "lot": "L263053A",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263053B",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263055A",
+     "why": "Offcut record names affected lots"
+    },
+    {
+     "lot": "L263055B",
+     "why": "Offcut record names affected lots"
+    },
+    {
+     "lot": "L263063A",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263063B",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263065A",
+     "why": "Grated on GR-5 after offcuts of affected lots went through it (from 2026-10-31T06:25, lot L263045A), with no verified grater clean in between"
+    },
+    {
+     "lot": "L263065B",
+     "why": "Grated on GR-5 after offcuts of affected lots went through it (from 2026-10-31T06:25, lot L263045A), with no verified grater clean in between"
+    },
+    {
+     "lot": "L263073A",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263073B",
+     "why": "Ran on SL-3 after its last verified deep clean"
+    },
+    {
+     "lot": "L263075A",
+     "why": "Grated on GR-5 after offcuts of affected lots went through it (from 2026-10-31T06:25, lot L263045A), with no verified grater clean in between"
+    },
+    {
+     "lot": "L263075B",
+     "why": "Grated on GR-5 after offcuts of affected lots went through it (from 2026-10-31T06:25, lot L263045A), with no verified grater clean in between"
+    }
+   ],
+   "suspect": [],
+   "uncertain": [
+    {
+     "lot": "L263025A",
+     "why": "Offcut record missing; made on a grater line at or after the start of the affected feeding window and within its upper bound"
+    },
+    {
+     "lot": "L263025B",
+     "why": "Offcut record missing; made on a grater line at or after the start of the affected feeding window and within its upper bound"
+    },
+    {
+     "lot": "L263035A",
+     "why": "Offcut record missing; made on a grater line at or after the start of the affected feeding window and within its upper bound"
+    },
+    {
+     "lot": "L263035B",
+     "why": "Offcut record missing; made on a grater line at or after the start of the affected feeding window and within its upper bound"
+    }
+   ]
+  },
+  "layout_source": "trk_equipment (equipment master in the records)",
+  "named_pack_offcut_bound": null,
+  "narrowing_available": [],
+  "note": "Short form of the rule's scope: the same lots and windows, without per-lot evidence and without the clear lots. Ask without brief for the full answer.",
+  "phase": "machine",
+  "trigger": {
+   "classification": "alarm",
+   "contact_basis": [
+    "zone 1",
+    "equipment master: SL-3 is a slicer machine, site blade"
+   ],
+   "equipment": "SL-3",
+   "kind": "swab_result",
+   "lot_id": "L263053A",
+   "notes": [],
+   "product_contact": true,
+   "report_id": "INTAKE/S-26-1159",
+   "result": "detected",
+   "sample_id": "S-26-1159",
+   "site": "blade",
+   "t_recorded": "2026-11-03T15:00",
+   "t_taken": "2026-11-01T10:30",
+   "zone": 1
+  },
+  "uncertainty_windows": [
+   {
+    "alarm_machine": "SL-3",
+    "basis": "no maximum offcut keeping time is recorded in the equipment master; upper bound open to as_of (a grater clean does not destroy offcuts kept in the cold store)",
+    "clean_id": null,
+    "effective_to": "2026-11-03T15:00",
+    "from": "2026-10-29T00:10",
+    "line": "LN-5",
+    "machine": "GR-5",
+    "to": null
+   }
+  ],
+  "windows": [
+   {
+    "clean": {
+     "clean_id": "2026-10-28/SL-3/deep",
+     "clean_type": "deep",
+     "signed_by": "sanitation",
+     "steps_not_signed": [],
+     "t_end": "2026-10-29T00:10",
+     "t_start": "2026-10-28T22:30",
+     "verification_evidence": [
+      "check 2026-10-28/SL-3/deep: visual_and_surface_hygiene_test_pass",
+      "swab S-26-1119 (blade): not detected",
+      "swab S-26-1120 (infeed belt): not detected",
+      "swab S-26-1121 (outfeed chute): not detected"
+     ],
+     "verified_known_at": "2026-11-02T09:26"
+    },
+    "cutoff": "2026-11-01T10:30",
+    "from": "2026-10-29T00:10",
+    "from_basis": "last verified deep clean completed before the sample was taken (2026-11-01T10:30), verification as known at the first report 2026-11-03T15:00",
+    "machine": "SL-3",
+    "running": true,
+    "stop_basis": null,
+    "to": "2026-11-03T15:00"
+   }
+  ]
+ },
+ "run": "doors-A",
+ "synthetic": true
+}

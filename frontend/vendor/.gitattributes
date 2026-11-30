@@ -1,0 +1,7 @@
+# The libraries and their licences are kept byte for byte (the SHA-256 in README.md are of these bytes).
+*.js -text
+*.css -text
+LICENSE.txt -text
+# Pictures (environment pictures, textures): binary, never line-end converted.
+*.hdr binary
+*.jpg binary

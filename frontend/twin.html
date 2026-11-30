@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dairy records twin</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="twin.css">
+</head>
+<body>
+<div id="top">
+  <h1>Dairy chain map</h1>
+  <div class="tabs" id="tabs"></div>
+  <span id="storyname"></span>
+  <div class="sp"></div>
+  <button class="btn" id="bLeg" title="Party colours">Colours</button>
+  <button class="btn" id="bMenu" title="Tools">Menu &#9662;</button>
+  <div id="menu">
+    <button class="btn" id="bAll" title="Show the full list of 69 steps">All steps</button>
+    <button class="btn" id="bWords" title="The six plain-word explanations">Words</button>
+    <button class="btn" id="bSys" title="Which system knows what">Systems layer</button>
+    <button class="btn" id="bChe" title="Highlight the cheese route in the All steps view">Cheese route</button>
+    <div class="zr"><button class="btn" id="bOut" title="Zoom out">&minus;</button><button class="btn" id="bIn" title="Zoom in">+</button><button class="btn" id="bFit" title="Fit the whole chain">Fit</button></div>
+    <span id="lvl"></span>
+  </div>
+</div>
+<div id="trail"></div>
+<div id="marks"><span>Identity marks on steps:</span> <b>M</b>merge <b>S</b>split <b>A</b>re-grouping <b>B</b>blur <b>C</b>custody change <b>O</b>ownership change <b>D</b>data held elsewhere</div>
+<div id="stage">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3800 1740" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <g id="cow">
+        <ellipse cx="0" cy="0" rx="14" ry="8" fill="#fff" stroke="#1F6B3B" stroke-width="1.6"/>
+        <ellipse cx="-4" cy="-2" rx="4" ry="3" fill="#2a3a30"/><ellipse cx="5" cy="2" rx="3" ry="2.4" fill="#2a3a30"/>
+        <circle cx="15" cy="-5" r="5" fill="#fff" stroke="#1F6B3B" stroke-width="1.6"/>
+        <circle cx="17" cy="-6" r="1" fill="#2a3a30"/>
+        <path d="M-9 7v8M-3 8v8M5 8v8M10 7v8M-14 -2q-6 2 -6 8" stroke="#1F6B3B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </g>
+    </defs>
+    <g id="world"></g>
+  </svg>
+  <div id="hud"><div class="box" id="timeBox" style="display:none"></div><div class="box" id="clockBox" style="display:none"><span id="clock"></span></div></div>
+  <div id="banner" style="display:none"></div>
+  <div id="hint">All codes are fictitious examples.</div><div id="chips"></div><div id="legend"></div>
+  <div id="know"><h4>Who knows the lot?</h4><div class="r">
+    <span class="k y"><b>Dairy</b>yes</span><span class="k y"><b>Cold store</b>yes</span><span class="k p"><b>Distribution centre</b>partly</span><span class="k n"><b>Shop</b>no</span><span class="k h"><b>Home</b>only by reading the pack</span></div></div>
+  <div id="panel"></div><div id="fplan"></div><div id="gpan"></div><div id="wc"></div><div id="words"></div><div id="card"></div>
+  <div id="fin"></div>
+</div>
+<div id="bar">
+  <div id="prog"></div>
+  <div id="cap"><div id="sid"></div><div id="ct"></div>
+    <div id="ctrl" id2="x"><button class="btn big" id="bBack">Back</button><button class="btn big" id="bStory" style="display:none">Back to the story</button><button class="btn big play" id="bPlay">Play</button><button class="btn big" id="bNext">Next</button></div></div>
+</div>
+<script src="data/chain.js"></script>
+<script src="twin-agents.js"></script><!-- the agents a person runs live from the case panel; the run's clock while one reads -->
+<script src="twin-decisions.js"></script><!-- "Your decisions": the path of a case, signing the scope, the agents' drafts in the notice tab -->
+<script>
+window.TWIN = {db:new URLSearchParams(location.search).get('db')||'twin',run:new URLSearchParams(location.search).get('run'),busy:false,ready:false,error:null};
+window.SIM = {
+ meta:{tEnd:18480,locations:{}}, params:{records:{verified_cleanings:[]}},
+ expect:{vats:8,maxColdPallets:140,checkpoints:[]}, assumptions:[],
+ events:[],lots:[],trucks:[],tankers:[],makeLots:[],makeHistory:[],places:[],
+ upstream:{},scenarioEvents:{none:{dropLots:[],events:[]}},
+ scenarioLots:{},scenarioTrucks:{},
+ scenarios:[{id:'none',timeline:'A',alarmT:1e9,signT:1e9,alarm72T:1e9,
+ scopes:[],markers:[],held:{},trigger:null}]
+};
+window.TANKER_GPS = {runs:[]};
+/* the click cards' module runs on an empty shell; the twin fills the cards from the records, and the lab, courier and lab reports from /api/lab (twLabApply) */
+window.MAPINFO = {meta:{scenario:'none'},info:{},labs:[],reports:[],courier:[],milkSamples:[],tankerWash:[]};
+</script>
+<!-- === MAP GROUND START === the map's data (MapLibre and deck.gl are loaded later, from the sim script) -->
+<script src="data/geo-places.js"></script>
+<script src="data/geo-routes.js"></script>
+<script src="data/twin-routes.js" onerror="window.TWIN_ROUTES=window.TWIN_ROUTES||{}"></script><!-- the records' rounds and new customers on real roads (optional: missing keys fall back to straight lines) -->
+<script src="data/denmark-outline.js"></script>
+<script src="data/map-icons.js"></script>
+<!-- === MAP GROUND END === -->
+<script src="twin-map.js"></script>
+<script src="twin-page.js" id="sim-script"></script>
+</body>
+</html>

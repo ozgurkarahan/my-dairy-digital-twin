@@ -1,0 +1,15 @@
+/* The new 3D dairy, wave 3 (issue 249): the second picture layer, for the eye-level scenes (stops.js).
+   The layer lies straight over the model's canvas and under every page element (the card, the calendar, the ribbon).
+   The dissolve is this style transition: 0.7 s, the same figure as DISSOLVE in stops.js. */
+.dairy-stop-layer { position: fixed; inset: 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .7s ease-in-out, visibility 0s linear .7s; }
+.dairy-stop-layer.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .7s ease-in-out, visibility 0s; }
+.dairy-stop-layer.is-still { transition: none; }
+.dairy-stop-layer canvas.dairy-stop { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the lens: the corners of the picture a little darker. A page layer over the canvas, not an effects pass */
+.dairy-stop-lens { position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 75% 75% at 50% 46%, rgba(20, 16, 12, 0) 55%, rgba(20, 16, 12, .2) 100%); }
+.dairy-stop-layer .dairy-stop-lens { position: absolute; }
+/* at eye level the card's thin line is dark grey, so that it is not taken for the amber pipe; a red card keeps red */
+body.dairy-at-stop svg.dairy-anchor:not(.is-red) line { stroke: var(--dairy-ink); }
+body.dairy-at-stop svg.dairy-anchor:not(.is-red) circle { fill: var(--dairy-ink); }

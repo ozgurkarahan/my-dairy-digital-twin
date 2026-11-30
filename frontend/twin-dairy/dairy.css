@@ -1,0 +1,207 @@
+/* The new 3D dairy: page elements laid over the picture (plan of 24 November 2026, sections 4.4 and 6).
+   Sizes are given for a page 1080 lines high and follow the height of the window: 1u = 1/1080 of it.
+   What must be read from the back of a room is 44u or more: the card's key figure, the aisle counters,
+   the headline. The colours are the ones of look.js (it sets the --dairy-* variables; the values here are
+   the same, for a page that loads the style sheet first). */
+:root {
+  --dairy-amber: #f59300; --dairy-red: #d42a20; --dairy-pass: #2e9e5b; --dairy-hold: #2b2b2e;
+  --dairy-ink: #1f2328; --dairy-paper: #f1efea; --dairy-soft: #5d5a55; --dairy-kicker: #8a6a2b;
+  --u: calc(100vh / 1080);
+}
+.dairy-page { margin: 0; height: 100%; overflow: hidden; background: #aaa49b; color: var(--dairy-ink);
+  font-family: "Segoe UI", system-ui, sans-serif; }
+.dairy-page canvas.dairy-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.dairy-layer { position: fixed; inset: 0; pointer-events: none; }
+.dairy-layer > * { pointer-events: auto; }
+
+/* ---- the card: one at a time, anchored to its machine by a thin line ---- */
+.dairy-card { position: fixed; left: calc(64 * var(--u)); top: calc(56 * var(--u)); min-width: calc(420 * var(--u)); max-width: calc(760 * var(--u));
+  box-sizing: border-box; background: rgba(255, 255, 255, .96); border-radius: calc(14 * var(--u)); border-left: calc(8 * var(--u)) solid var(--dairy-amber);
+  padding: calc(20 * var(--u)) calc(28 * var(--u)) calc(18 * var(--u)); box-shadow: 0 calc(12 * var(--u)) calc(40 * var(--u)) rgba(40, 30, 20, .22); }
+.dairy-card.is-right { left: auto; right: calc(64 * var(--u)); }
+.dairy-card.is-low { top: auto; bottom: calc(150 * var(--u)); }
+.dairy-card.is-red { border-left-color: var(--dairy-red); }
+.dairy-card.is-plain { border-left-color: #b9b6b0; }
+.dairy-card .k { font-size: calc(17 * var(--u)); letter-spacing: .14em; text-transform: uppercase; color: var(--dairy-kicker); font-weight: 600; }
+.dairy-card.is-red .k { color: var(--dairy-red); }
+.dairy-card .v { font-size: calc(52 * var(--u)); font-weight: 650; line-height: 1.12; margin: calc(4 * var(--u)) 0 calc(2 * var(--u)); font-variant-numeric: tabular-nums; }
+.dairy-card .v small { font-size: calc(28 * var(--u)); font-weight: 500; color: #555; margin-left: .25em; }
+.dairy-card .s { font-size: calc(25 * var(--u)); color: #333; margin-top: calc(4 * var(--u)); }
+.dairy-card .rows { margin: calc(8 * var(--u)) 0 0; display: grid; grid-template-columns: auto auto; column-gap: calc(22 * var(--u)); row-gap: calc(2 * var(--u)); font-size: calc(23 * var(--u)); }
+.dairy-card .rows dt { color: var(--dairy-soft); } .dairy-card .rows dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dairy-card .r { font-size: calc(19 * var(--u)); color: #3f3b36; margin-top: calc(10 * var(--u)); font-variant-numeric: tabular-nums; }   /* record id and time */
+.dairy-card .f { font-size: calc(17 * var(--u)); color: #6b7280; margin-top: calc(6 * var(--u)); display: flex; align-items: center; gap: calc(8 * var(--u)); }
+.dairy-card .f::before { content: ""; width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: #6b7280; flex: none; }
+.dairy-card .f.is-calculated::before { background: none; border: calc(2 * var(--u)) solid #6b7280; box-sizing: border-box; }
+.dairy-card .f.is-drawn::before { background: none; border: calc(2 * var(--u)) dashed #6b7280; box-sizing: border-box; border-radius: 0; }
+.dairy-card .n { font-size: calc(16 * var(--u)); color: #6b7280; margin-top: calc(2 * var(--u)); }                                      /* e.g. "counted between the recorded start and end" */
+
+/* the only green on the page */
+.dairy-pass { display: inline-block; vertical-align: middle; margin-left: calc(12 * var(--u)); padding: calc(2 * var(--u)) calc(12 * var(--u)); border-radius: calc(6 * var(--u));
+  background: var(--dairy-pass); color: #fff; font-size: calc(22 * var(--u)); font-weight: 700; letter-spacing: .08em; }
+.dairy-pass.is-fail { background: var(--dairy-red); }
+.dairy-pass.is-awaited { background: none; color: var(--dairy-soft); border: calc(2 * var(--u)) dashed #8f969d; }
+.dairy-hold { display: inline-block; padding: calc(2 * var(--u)) calc(12 * var(--u)); border-radius: calc(4 * var(--u)); background: var(--dairy-hold); color: #fff;
+  font-size: calc(20 * var(--u)); font-weight: 700; letter-spacing: .14em; }
+
+/* the thin line from the card to its machine */
+svg.dairy-anchor { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+svg.dairy-anchor line { stroke: var(--dairy-amber); stroke-width: calc(2.5 * var(--u)); }
+svg.dairy-anchor circle { fill: var(--dairy-amber); }
+svg.dairy-anchor.is-red line { stroke: var(--dairy-red); } svg.dairy-anchor.is-red circle { fill: var(--dairy-red); }
+svg.dairy-anchor.is-plain line { stroke: #8f969d; } svg.dairy-anchor.is-plain circle { fill: #8f969d; }
+
+/* ---- a station's small panel (live view): the station's current figures, flashes once when a record arrives ---- */
+.dairy-panel { position: fixed; transform: translate(-50%, -100%); background: rgba(255, 255, 255, .93); border-radius: calc(10 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)) calc(9 * var(--u));
+  box-shadow: 0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(40, 30, 20, .18); border-top: calc(4 * var(--u)) solid #b9b6b0; white-space: nowrap; }
+.dairy-panel.is-amber { border-top-color: var(--dairy-amber); } .dairy-panel.is-red { border-top-color: var(--dairy-red); }
+.dairy-panel .t { font-size: calc(15 * var(--u)); letter-spacing: .12em; text-transform: uppercase; color: var(--dairy-soft); font-weight: 600; }
+.dairy-panel .v { font-size: calc(30 * var(--u)); font-weight: 650; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.dairy-panel .v small { font-size: calc(18 * var(--u)); font-weight: 500; color: #555; margin-left: .25em; }
+.dairy-panel .s { font-size: calc(17 * var(--u)); color: #3f3b36; }
+.dairy-panel .s.is-none { color: #8a857d; font-style: italic; }                 /* "not recorded" */
+.dairy-panel.flash { animation: dairy-flash .9s ease-out 1; }
+@keyframes dairy-flash { 0% { box-shadow: 0 0 0 calc(10 * var(--u)) rgba(245, 147, 0, .55); } 100% { box-shadow: 0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(40, 30, 20, .18); } }
+
+/* ---- cold store: a counter at the end of each aisle, and the headline ---- */
+.dairy-count { position: fixed; transform: translate(-50%, -50%); min-width: calc(86 * var(--u)); text-align: center; padding: calc(2 * var(--u)) calc(14 * var(--u)) calc(6 * var(--u));
+  border-radius: calc(12 * var(--u)); background: rgba(255, 255, 255, .95); box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(40, 30, 20, .2); }
+.dairy-count .a { font-size: calc(17 * var(--u)); letter-spacing: .12em; color: var(--dairy-soft); font-weight: 600; }
+.dairy-count .c { font-size: calc(52 * var(--u)); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #9a968f; }
+.dairy-count.is-amber .c { color: #b96a00; } .dairy-count.is-amber { border-bottom: calc(6 * var(--u)) solid var(--dairy-amber); }
+.dairy-count.is-red .c { color: var(--dairy-red); } .dairy-count.is-red { border-bottom: calc(6 * var(--u)) solid var(--dairy-red); }
+.dairy-headline { position: fixed; left: 50%; top: calc(40 * var(--u)); transform: translateX(-50%); padding: calc(10 * var(--u)) calc(30 * var(--u)) calc(12 * var(--u)); border-radius: calc(14 * var(--u));
+  background: rgba(255, 255, 255, .95); box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(40, 30, 20, .2); font-size: calc(48 * var(--u)); font-weight: 650; white-space: nowrap; }
+.dairy-headline b { color: #b96a00; font-weight: 700; } .dairy-headline.is-red b { color: var(--dairy-red); }
+
+/* ---- the one standing line of the page ---- */
+.dairy-standing { position: fixed; right: calc(28 * var(--u)); bottom: calc(18 * var(--u)); max-width: 70vw; font-size: calc(17 * var(--u)); color: #4b4640;
+  background: rgba(255, 255, 255, .72); padding: calc(6 * var(--u)) calc(14 * var(--u)); border-radius: calc(8 * var(--u)); }
+
+/* ---- the live page (twin-dairy.html, panels.js): station panels in two sizes, their thin leaders, the clock ----
+   Nothing that must be read is under 22u; key figures 40u on a compact panel, 50u on the open one and 56u on the card. */
+.dairy-panel.dairy-station { transform: none; cursor: pointer; min-width: calc(200 * var(--u)); padding: calc(9 * var(--u)) calc(18 * var(--u)) calc(11 * var(--u));
+  border-top-width: calc(5 * var(--u)); box-sizing: border-box; }
+.dairy-station .t { font-size: calc(22 * var(--u)); letter-spacing: .1em; color: #45413c; }
+.dairy-station.is-quiet:not(.is-open) .v { color: #8a857d; }      /* nothing going on there now */
+.dairy-station .v { font-size: calc(40 * var(--u)); line-height: 1.12; }
+.dairy-station .v small { font-size: calc(24 * var(--u)); }
+.dairy-station .s { font-size: calc(24 * var(--u)); color: #2f2c28; font-variant-numeric: tabular-nums; }
+.dairy-station .ls { display: none; margin-top: calc(6 * var(--u)); font-size: calc(24 * var(--u)); line-height: 1.32; font-variant-numeric: tabular-nums; color: #1f2328; }
+.dairy-station .ls .is-sub { padding-left: calc(22 * var(--u)); color: #3f3b36; }
+.dairy-station .ls .is-head { font-weight: 600; margin-top: calc(4 * var(--u)); }
+.dairy-station .ls .is-note { font-size: calc(22 * var(--u)); color: #5d5a55; margin-top: calc(4 * var(--u)); }
+.dairy-station .ls .is-red { color: var(--dairy-red); font-weight: 600; }
+.dairy-station .dairy-pass { font-size: calc(22 * var(--u)); margin-left: calc(6 * var(--u)); padding: 0 calc(9 * var(--u)); line-height: 1.25; }
+.dairy-station.is-open { z-index: 2; box-shadow: 0 calc(10 * var(--u)) calc(32 * var(--u)) rgba(40, 30, 20, .3); }
+.dairy-station.is-open .t { font-size: calc(24 * var(--u)); }
+.dairy-station.is-open .v { font-size: calc(50 * var(--u)); }
+.dairy-station.is-open .v small { font-size: calc(28 * var(--u)); }
+.dairy-station.is-open .s { display: none; }
+.dairy-station.is-open .ls { display: block; }
+.dairy-station.is-alarm { border-top-color: var(--dairy-red); z-index: 1; }
+.dairy-station.is-alarm .t { color: var(--dairy-red); }
+.dairy-station.is-alarm .v { color: var(--dairy-red); }
+.dairy-station.is-amber { border-top-color: var(--dairy-amber); }
+svg.dairy-leaders { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;
+  filter: drop-shadow(0 0 calc(1.5 * var(--u)) rgba(255, 255, 255, .95)); }
+svg.dairy-leaders line { stroke: #3a3632; stroke-width: calc(2.5 * var(--u)); }
+svg.dairy-leaders circle { fill: #3a3632; stroke: #fff; stroke-width: calc(2 * var(--u)); }
+svg.dairy-leaders .is-amber line { stroke: var(--dairy-amber); } svg.dairy-leaders .is-amber circle { fill: var(--dairy-amber); }
+svg.dairy-leaders .is-red line { stroke: var(--dairy-red); stroke-width: calc(3 * var(--u)); } svg.dairy-leaders .is-red circle { fill: var(--dairy-red); }
+svg.dairy-leaders .is-red circle { transform-box: fill-box; transform-origin: center; animation: dairy-pulse 1.6s ease-in-out infinite; }   /* the alarm's machine */
+@keyframes dairy-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(2.2); } }
+.dairy-clock { position: fixed; left: calc(48 * var(--u)); top: calc(24 * var(--u)); padding: calc(10 * var(--u)) calc(28 * var(--u)) calc(12 * var(--u)); border-radius: calc(14 * var(--u));
+  background: rgba(255, 255, 255, .95); box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(40, 30, 20, .2); font-size: calc(40 * var(--u)); font-weight: 650; white-space: nowrap;
+  font-variant-numeric: tabular-nums; }
+.dairy-clock.is-embed { top: calc(84 * var(--u)); }
+.dairy-standing.is-live { font-size: calc(22 * var(--u)); background: rgba(255, 255, 255, .9); }
+/* the card on the live page: the small lines readable from the back of the room too */
+.dairy-card.is-live { max-width: calc(820 * var(--u)); }
+.dairy-card.is-live .k { font-size: calc(22 * var(--u)); }
+.dairy-card.is-live .v { font-size: calc(56 * var(--u)); }
+.dairy-card.is-live .v small { font-size: calc(30 * var(--u)); }
+.dairy-card.is-live .s { font-size: calc(26 * var(--u)); }
+.dairy-card.is-live .rows { font-size: calc(24 * var(--u)); }
+.dairy-card.is-live .r, .dairy-card.is-live .f, .dairy-card.is-live .n { font-size: calc(22 * var(--u)); }
+.dairy-card.is-live .dairy-pass { font-size: calc(24 * var(--u)); }
+/* a pallet's card is drawn like a logistics label: black frame, the SSCC in a monospaced line, a HOLD band when held */
+.dairy-card.is-label { border: calc(3 * var(--u)) solid var(--dairy-ink); border-left-width: calc(3 * var(--u)); border-radius: calc(4 * var(--u)); background: #fff; }
+.dairy-card.is-label .k { font-family: Consolas, "Cascadia Mono", monospace; letter-spacing: .04em; text-transform: none; color: var(--dairy-ink); font-size: calc(24 * var(--u));
+  border-bottom: calc(2 * var(--u)) solid var(--dairy-ink); padding-bottom: calc(6 * var(--u)); }
+.dairy-card.is-label .rows dd { font-family: Consolas, "Cascadia Mono", monospace; }
+.dairy-card.is-label .dairy-hold { margin-top: calc(8 * var(--u)); font-size: calc(22 * var(--u)); }
+
+/* a message when the page cannot draw or read */
+.dairy-error { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 60vw; background: #fff; border-left: calc(8 * var(--u)) solid var(--dairy-red);
+  padding: calc(18 * var(--u)) calc(26 * var(--u)); border-radius: calc(10 * var(--u)); font-size: calc(24 * var(--u)); }
+
+/* ==== 2C (issue 229): Follow bar, guided journey button, ribbon, calendar. Owner: follow.js / journey.js. Keep this block last. ==== */
+/* Follow's bar: top left under the twin's clock (where the journey's calendar stands; the two are never shown together),
+   clear of the model; the station panels keep clear of it */
+.dairy-follow { position: fixed; left: calc(48 * var(--u)); top: calc(112 * var(--u)); max-width: calc(640 * var(--u)); box-sizing: border-box;
+  display: grid; grid-template-columns: 1fr auto; column-gap: calc(18 * var(--u)); align-items: center;
+  background: rgba(255, 255, 255, .96); border-left: calc(8 * var(--u)) solid var(--dairy-amber); border-radius: calc(10 * var(--u));
+  padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u)) calc(20 * var(--u)); box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(40, 30, 20, .2); }
+.dairy-follow[hidden] { display: none; }
+.dairy-follow-t { font-size: calc(30 * var(--u)); font-weight: 700; grid-column: 1; }
+.dairy-follow-c { font-size: calc(24 * var(--u)); grid-column: 1; font-variant-numeric: tabular-nums; }
+.dairy-follow-h { font-size: calc(23 * var(--u)); color: var(--dairy-soft); font-style: italic; grid-column: 1; margin-top: calc(2 * var(--u)); }
+.dairy-follow-c[hidden], .dairy-follow-h[hidden] { display: none; }
+.dairy-follow-x { grid-column: 2; grid-row: 1 / span 3; font: inherit; font-size: calc(30 * var(--u)); line-height: 1; width: calc(48 * var(--u)); height: calc(48 * var(--u));
+  border: calc(1 * var(--u)) solid #b9b6b0; background: #fff; color: var(--dairy-ink); border-radius: calc(8 * var(--u)); cursor: pointer; }
+/* the button, bottom right in the row of the clock bar */
+.dairy-journey-btn { position: fixed; right: calc(28 * var(--u)); bottom: calc(18 * var(--u)); font: inherit; font-size: calc(24 * var(--u)); font-weight: 650;
+  padding: calc(10 * var(--u)) calc(20 * var(--u)); border-radius: calc(10 * var(--u)); border: calc(2 * var(--u)) solid var(--dairy-amber);
+  background: rgba(255, 255, 255, .96); color: var(--dairy-ink); cursor: pointer; box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(40, 30, 20, .18); }
+body.dairy-journey-on .dairy-journey-btn { border-color: #b9b6b0; font-weight: 500; }
+.dairy-ribbon { position: fixed; left: calc(28 * var(--u)); right: calc(28 * var(--u)); bottom: calc(94 * var(--u)); display: flex; gap: calc(6 * var(--u));
+  background: rgba(255, 255, 255, .9); border-radius: calc(12 * var(--u)); padding: calc(8 * var(--u)); box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(40, 30, 20, .18); }
+.dairy-ribbon[hidden] { display: none; }
+.dairy-ribbon-i { flex: 1 1 0; min-width: 0; text-align: center; border: calc(2 * var(--u)) solid #d6d2cb; border-radius: calc(8 * var(--u));
+  padding: calc(4 * var(--u)) calc(4 * var(--u)) calc(5 * var(--u)); color: #77736c; background: #fff; }
+.dairy-ribbon-i .n { font-size: calc(23 * var(--u)); font-weight: 600; line-height: 1.2; }
+.dairy-ribbon-i .d { font-size: calc(22 * var(--u)); line-height: 1.2; min-height: 1.2em; font-variant-numeric: tabular-nums; }
+.dairy-ribbon-i.is-dashed { border-style: dashed; flex-grow: 1.45; }
+.dairy-ribbon-i.is-dashed .d { font-style: italic; }
+.dairy-ribbon-i .x { font-size: calc(22 * var(--u)); line-height: 1.2; min-height: 1.2em; font-variant-numeric: tabular-nums; }
+.dairy-ribbon-i .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dairy-ribbon-i.is-passed { border-color: var(--dairy-amber); background: rgba(245, 147, 0, .14); color: #6b4a10; }
+.dairy-ribbon-i.is-current { border-color: var(--dairy-ink); border-width: calc(3 * var(--u)); background: #fff; color: var(--dairy-ink); }
+.dairy-ribbon-i.is-current .n { font-weight: 750; }
+.dairy-ribbon-i.is-current.is-red { border-color: var(--dairy-red); color: var(--dairy-red); }
+.dairy-ribbon-i.is-dashed.is-passed, .dairy-ribbon-i.is-dashed.is-current { border-style: dashed; }
+/* the calendar: top left under the twin's clock (panels.js); the card of a step stands on the right */
+.dairy-calendar { position: fixed; left: calc(48 * var(--u)); top: calc(112 * var(--u)); max-width: calc(620 * var(--u)); box-sizing: border-box;
+  background: rgba(255, 255, 255, .96); border-left: calc(8 * var(--u)) solid var(--dairy-amber); border-radius: calc(12 * var(--u));
+  padding: calc(10 * var(--u)) calc(24 * var(--u)) calc(12 * var(--u)); box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(40, 30, 20, .2); }
+body.embed .dairy-calendar { top: calc(172 * var(--u)); }
+.dairy-calendar[hidden] { display: none; }
+.dairy-calendar.is-red { border-left-color: var(--dairy-red); }
+.dairy-calendar .st { font-size: calc(22 * var(--u)); letter-spacing: .06em; color: var(--dairy-kicker); font-weight: 650; }
+.dairy-calendar.is-red .st { color: var(--dairy-red); }
+.dairy-calendar .dt { font-size: calc(46 * var(--u)); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; display: inline; }
+.dairy-calendar .tm { font-size: calc(34 * var(--u)); font-weight: 600; color: #3f3b36; font-variant-numeric: tabular-nums; display: inline; margin-left: calc(14 * var(--u)); }
+.dairy-calendar .jp { font-size: calc(30 * var(--u)); font-weight: 700; color: #b96a00; margin-top: calc(4 * var(--u)); }
+.dairy-calendar .jp[hidden], .dairy-calendar .mp[hidden] { display: none; }
+.dairy-calendar .mp { font-size: calc(24 * var(--u)); color: var(--dairy-soft); font-style: italic; margin-top: calc(4 * var(--u)); }
+.dairy-calendar .ky { font-size: calc(22 * var(--u)); color: #6b6660; margin-top: calc(8 * var(--u)); }
+.dairy-card.is-journey { max-width: calc(700 * var(--u)); }
+/* while the journey runs the picture holds the calendar, ONE card, the ribbon and the model: the station panels, their
+   leaders and the clock bar are put away (the journey jumps the clock itself), and the calendar, which shows the twin's
+   clock at the step, takes the place of the clock box. The standing line goes to the bottom row, left of the button. */
+body.dairy-journey-on .dairy-station, body.dairy-journey-on svg.dairy-leaders, body.dairy-journey-on .dairy-bar, body.dairy-journey-on .dairy-clock { display: none !important; }
+body.dairy-journey-on .dairy-calendar { top: calc(24 * var(--u)); }
+/* (wave 4 picture pass) left of the button and clear of it, two lines at most under the ribbon: the line grew with the alarm's words */
+body.dairy-journey-on:not(.embed) .dairy-standing { left: calc(28 * var(--u)); right: calc(300 * var(--u)); bottom: calc(18 * var(--u)); max-width: none; white-space: normal;
+  font-size: calc(19 * var(--u)); line-height: 1.2; padding: calc(4 * var(--u)) calc(14 * var(--u)); }
+body.embed.dairy-journey-on .dairy-calendar { top: calc(84 * var(--u)); }
+body.embed .dairy-ribbon { bottom: calc(24 * var(--u)); } body.embed.dairy-journey-on .dairy-standing { bottom: calc(142 * var(--u)); }   /* clear above the ribbon (24u + its 110u) */
+body.embed .dairy-follow { top: calc(172 * var(--u)); }
+/* inside the twin the ribbon takes the bottom row: the journey's button stands top left, beside the twin's 2D / 3D switch */
+body.embed.dairy-journey-on .dairy-journey-btn { left: 130px; right: auto; top: calc(8 * var(--u)); bottom: auto; font-size: calc(22 * var(--u)); padding: calc(6 * var(--u)) calc(16 * var(--u)); }
+body.dairy-journey-on .dairy-follow { display: none; }
+body.bare .dairy-follow, body.bare .dairy-journey-btn, body.bare .dairy-ribbon, body.bare .dairy-calendar { display: none; }
+/* ==== end of 2C ==== */
+/* a stopped line in the open lines panel: strong and dark, never red (red means the alarm or in scope) */
+.dairy-station .ls .is-stop { color: #1c1b19; font-weight: 700; }

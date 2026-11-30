@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>The new dairy: the model</title>
+<link rel="stylesheet" href="dairy.css">
+<style>
+/* this page only: the studio's falling-off light round the table, laid over the picture by the page */
+.model-grade{position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse 78% 74% at 50% 54%,transparent 58%,rgba(40,32,24,.30) 100%),
+ linear-gradient(rgba(60,52,44,.22),transparent 26%)}
+/* this page only: seen from the back of a room, nothing that must be read is under 22 lines at 1080 */
+.dairy-panel .t,.dairy-panel .s,.dairy-panel .v small{font-size:calc(22 * var(--u))}
+.dairy-panel .v{font-size:calc(38 * var(--u))}
+.dairy-panel .t{letter-spacing:.08em}
+.dairy-card .k,.dairy-card .r,.dairy-card .f,.dairy-card .n{font-size:calc(22 * var(--u))}
+.dairy-card .rows{font-size:calc(24 * var(--u))}
+.dairy-standing{font-size:calc(22 * var(--u))}
+</style></head>
+<body class="dairy-page">
+<canvas class="dairy-canvas" id="dairy-model"></canvas>
+<div class="model-grade"></div>
+<script src="../vendor/three-0.187.0/three-r187.global.min.js"></script>
+<script src="plan.js"></script>
+<script src="look.js"></script>
+<script src="cards.js"></script>
+<script src="reads.js"></script>
+<script src="model-kit.js"></script>
+<script src="model-site.js"></script>
+<script src="model-plant.js"></script>
+<script src="model.js"></script>
+</body></html>

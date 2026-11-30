@@ -1,0 +1,23 @@
+{
+ "note": "The static files twin.html loads from its own server, in page order, with the content type each must have (page_snapshot.py). map_ground: loaded only when the map ground starts (not with ground=drawn). A change that adds, removes or renames a page file updates this list.",
+ "page": [
+  {"path": "/twin.html", "type": "text/html"},
+  {"path": "/twin.css", "type": "text/css"},
+  {"path": "/data/chain.js", "type": "application/javascript"},
+  {"path": "/twin-agents.js", "type": "application/javascript"},
+  {"path": "/twin-decisions.js", "type": "application/javascript"},
+  {"path": "/data/geo-places.js", "type": "application/javascript"},
+  {"path": "/data/geo-routes.js", "type": "application/javascript"},
+  {"path": "/data/twin-routes.js", "type": "application/javascript"},
+  {"path": "/data/denmark-outline.js", "type": "application/javascript"},
+  {"path": "/data/map-icons.js", "type": "application/javascript"},
+  {"path": "/twin-map.js", "type": "application/javascript"},
+  {"path": "/twin-page.js", "type": "application/javascript"}
+ ],
+ "map_ground": [
+  {"path": "/vendor/maplibre-gl-4.7.1/maplibre-gl.css", "type": "text/css"},
+  {"path": "/vendor/maplibre-gl-4.7.1/maplibre-gl.js", "type": "application/javascript"},
+  {"path": "/vendor/deck.gl-9.0.41/dist.min.js", "type": "application/javascript"},
+  {"path": "/data/map-plain-style.json", "type": "application/json"}
+ ]
+}

@@ -1,0 +1,10 @@
+# The Teams door (doors/). Install in its own venv: python -m venv doors\.venv, then doors\.venv\Scripts\pip install -r requirements-doors.txt
+# Versions are those the door was built and tested with.
+aiohttp==3.14.5
+microsoft-agents-activity==1.9.0
+microsoft-agents-authentication-msal==1.9.0
+microsoft-agents-hosting-aiohttp==1.9.0
+microsoft-agents-hosting-core==1.9.0
+microsoft-agents-hosting-teams==1.9.0
+microsoft-agents-a365-notifications==2.0.0
+msal==1.39.0

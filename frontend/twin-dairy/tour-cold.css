@@ -1,0 +1,62 @@
+/* The new 3D dairy, wave 3, task 3D (issue 253): the page elements of steps 10, 11 and A3 of the guided journey
+   (tour-cold.js). Sizes as in dairy.css: 1u = 1/1080 of the window's height; what must be read from the back of a
+   room is 44u or more. Colours: the amber and the red of dairy.css, nothing else. */
+.tc-layer { position: fixed; inset: 0; pointer-events: none; }
+.tc-layer > * { pointer-events: auto; }
+body.bare .tc-layer { display: none; }
+
+/* the counter at the end of an aisle: the aisle's name larger than on the live page, the count 64u */
+.dairy-count.tc-count { transform: translate(-50%, -100%); padding: calc(4 * var(--u)) calc(18 * var(--u)) calc(6 * var(--u)); }
+.dairy-count.tc-count .a { font-size: calc(30 * var(--u)); color: var(--dairy-ink); font-weight: 700; letter-spacing: .08em; }
+.dairy-count.tc-count .c { font-size: calc(68 * var(--u)); }
+
+/* the headline stands between the calendar and the journey's card */
+body.tc-on .dairy-headline { top: calc(28 * var(--u)); font-size: calc(50 * var(--u)); }
+
+/* one pallet's label, drawn like a logistics label: black frame, the SSCC in a monospaced line */
+.tc-label { position: fixed; right: calc(64 * var(--u)); top: calc(430 * var(--u)); width: calc(560 * var(--u)); box-sizing: border-box; background: #fff; color: var(--dairy-ink);
+  border: calc(3 * var(--u)) solid var(--dairy-ink); border-radius: calc(4 * var(--u)); padding: calc(10 * var(--u)) calc(18 * var(--u)) calc(12 * var(--u));
+  box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(40, 30, 20, .22); }
+.tc-label .h { font-size: calc(24 * var(--u)); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-bottom: calc(3 * var(--u)) solid var(--dairy-ink); padding-bottom: calc(6 * var(--u)); }
+.tc-label .sscc { border-bottom: calc(2 * var(--u)) solid var(--dairy-ink); padding: calc(6 * var(--u)) 0 calc(8 * var(--u)); }
+.tc-label .sscc small { display: block; font-size: calc(18 * var(--u)); letter-spacing: .12em; color: var(--dairy-soft); font-weight: 600; }
+.tc-label .sscc b { font-family: Consolas, "Cascadia Mono", monospace; font-size: calc(34 * var(--u)); font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.tc-label dl { margin: calc(8 * var(--u)) 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: calc(18 * var(--u)); row-gap: calc(3 * var(--u)); font-size: calc(24 * var(--u)); }
+.tc-label dt { color: var(--dairy-soft); white-space: nowrap; }
+.tc-label dd { margin: 0; font-weight: 650; font-family: Consolas, "Cascadia Mono", monospace; }
+.tc-label .r { font-size: calc(18 * var(--u)); color: #4b4640; margin-top: calc(8 * var(--u)); border-top: calc(2 * var(--u)) solid var(--dairy-ink); padding-top: calc(6 * var(--u)); }
+svg.tc-line { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+svg.tc-line line { stroke: var(--dairy-ink); stroke-width: calc(2.5 * var(--u)); }
+svg.tc-line circle { fill: var(--dairy-ink); }
+
+/* the dock: one strip above the ribbon, one cell per truck of the lot in the recorded order of loading */
+.tc-dock { position: fixed; left: calc(28 * var(--u)); right: calc(28 * var(--u)); bottom: calc(212 * var(--u)); box-sizing: border-box; background: rgba(255, 255, 255, .95);
+  border-radius: calc(12 * var(--u)); padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(8 * var(--u)); box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(40, 30, 20, .18); }
+body.embed .tc-dock { bottom: calc(190 * var(--u)); }      /* above the standing line, which stands above the ribbon inside the twin */
+.tc-dock .hd { display: flex; align-items: baseline; gap: calc(16 * var(--u)); padding: 0 calc(6 * var(--u)) calc(4 * var(--u)); }
+.tc-dock .w { font-size: calc(26 * var(--u)); color: #3f3b36; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-dock .w b { font-size: calc(44 * var(--u)); font-weight: 700; color: var(--dairy-ink); font-variant-numeric: tabular-nums; }
+.tc-dock .w .ev { font-weight: 650; color: var(--dairy-ink); }
+.tc-dock .n { font-size: calc(26 * var(--u)); color: #3f3b36; white-space: nowrap; }
+.tc-dock .n b { font-size: calc(50 * var(--u)); font-weight: 700; color: #b96a00; font-variant-numeric: tabular-nums; margin: 0 calc(4 * var(--u)); }
+.tc-dock .again { font: inherit; font-size: calc(20 * var(--u)); border: calc(1 * var(--u)) solid #b9b6b0; background: #fff; color: var(--dairy-ink); border-radius: calc(8 * var(--u)); padding: calc(3 * var(--u)) calc(12 * var(--u)); cursor: pointer; }
+.tc-dock .cells { display: flex; gap: calc(8 * var(--u)); }
+.tc-dock .cell { flex: 1 1 0; min-width: 0; border: calc(2 * var(--u)) solid #d6d2cb; border-radius: calc(8 * var(--u)); padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(6 * var(--u)); background: #fff; box-sizing: border-box; }
+.tc-dock .cell .a { font-size: calc(26 * var(--u)); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-dock .cell .a i { font-style: normal; display: inline-block; min-width: calc(32 * var(--u)); height: calc(32 * var(--u)); line-height: calc(32 * var(--u)); text-align: center; border-radius: 50%; background: var(--dairy-ink); color: #fff; font-size: calc(21 * var(--u)); margin-right: calc(10 * var(--u)); }
+.tc-dock .cell .a small { font-size: calc(22 * var(--u)); font-weight: 500; color: #3f3b36; margin-left: calc(12 * var(--u)); font-variant-numeric: tabular-nums; }
+.tc-dock .cell .d { font-size: calc(21 * var(--u)); color: #3f3b36; line-height: 1.25; min-height: 2.5em; font-variant-numeric: tabular-nums; }
+.tc-dock .cell .d b { color: #8a4f00; font-weight: 700; white-space: nowrap; }      /* "L263053A: 5 pallets" stays in one piece */
+.tc-dock .cell .d em { color: var(--dairy-soft); }
+.tc-dock .cell.is-later { color: #9a968f; border-style: dashed; } .tc-dock .cell.is-later .a i { background: #b9b6b0; } .tc-dock .cell.is-later .a small { color: #9a968f; }
+.tc-dock .cell.is-loading { border-color: var(--dairy-ink); border-width: calc(3 * var(--u)); }
+.tc-dock .cell.is-left { border-color: var(--dairy-amber); background: rgba(245, 147, 0, .12); }
+/* the name above a trailer of the lot */
+.tc-tag { position: fixed; transform: translate(-50%, -100%); background: rgba(255, 255, 255, .95); border-bottom: calc(5 * var(--u)) solid var(--dairy-amber); border-radius: calc(8 * var(--u));
+  padding: calc(2 * var(--u)) calc(12 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 700; white-space: nowrap; box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(40, 30, 20, .2); }
+/* step 11, while the replay runs: the strip's minute is the time that counts. The journey's card (the step's time) is put
+   away and the calendar dimmed; both come back when the replay has ended */
+.dairy-card.is-journey, .dairy-calendar { transition: opacity .35s ease; }
+body.tc-replay .dairy-card.is-journey { opacity: 0; pointer-events: none; }
+body.tc-replay .dairy-calendar { opacity: .3; }
+body.tc-replay .tc-dock { box-shadow: 0 0 0 calc(3 * var(--u)) var(--dairy-ink), 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(40, 30, 20, .18); }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>The new dairy: the reception bay, at eye level</title>
+<link rel="stylesheet" href="dairy.css">
+<link rel="stylesheet" href="stops.css">
+</head>
+<body class="dairy-page">
+<canvas class="dairy-canvas" id="c"></canvas>
+<!-- One eye-level scene alone: the reception bay at which the record of one tanker run places the tanker, with its
+     intake tests (wave 3, task 3A, issue 250). Address: stop-reception.html?run=demo-A   (&bare=1 no card and no page
+     text, &spin=1 draws every frame, &tanker_run=T-1031/2026-09-19/1 the tanker run, &at=end the last picture at once,
+     &at=3.2 the picture 3.2 seconds in). GET only. Inside the live page the same scene is shown by the guided
+     journey at step 4. -->
+<script src="../vendor/three-0.187.0/three-r187.global.min.js"></script>
+<script src="plan.js"></script>
+<script src="look.js"></script>
+<script src="cards.js"></script>
+<script src="reads.js"></script>
+<script src="stop-kit.js"></script>
+<script src="stops.js"></script>
+<script src="stop-reception.js"></script>
+<script>DAIRY.stops.alone('reception');</script>
+</body></html>

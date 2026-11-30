@@ -1,0 +1,5 @@
+# The owner's own parameter values (object id, chosen model and region)
+*.local.bicepparam
+
+# Compiled templates written by `az bicep build`
+*.json

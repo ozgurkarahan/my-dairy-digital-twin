@@ -1,0 +1,24 @@
+ambientCG material "Metal009" (brushed steel), 1K, JPG
+
+Files in this folder, taken unchanged from the archive Metal009_1K-JPG.zip:
+  Metal009_1K-JPG_Color.jpg
+  Metal009_1K-JPG_Metalness.jpg
+  Metal009_1K-JPG_NormalGL.jpg
+  Metal009_1K-JPG_Roughness.jpg
+The other files of the archive (displacement, DirectX normal map, preview, .blend, .usdc, .mtlx, .tres) are
+not kept.
+
+Source page: https://ambientcg.com/view?id=Metal009
+Archive:     https://ambientcg.com/get?file=Metal009_1K-JPG.zip
+             4,767,000 bytes, SHA-256 1b1970219b40fe707e7194b28702f1a65b0d227bbea56da69dfbc8d8b5cfcb5e
+Downloaded on 24 November 2026.
+
+Licence: CC0 1.0 Universal (public domain dedication).
+ambientCG's licence page (https://docs.ambientcg.com/license/) states that all its materials are provided
+under CC0: they may be used for any purpose, including commercial work, without attribution.
+
+CC0 1.0 statement: the person who associated a work with this deed has dedicated the work to the public
+domain by waiving all of his or her rights to the work worldwide under copyright law, including all related
+and neighbouring rights, to the extent allowed by law. You can copy, modify, distribute and perform the work,
+even for commercial purposes, all without asking permission.
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode

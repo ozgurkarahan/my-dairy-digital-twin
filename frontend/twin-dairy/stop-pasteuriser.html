@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>The new dairy: the pasteuriser, at eye level</title>
+<link rel="stylesheet" href="dairy.css">
+<link rel="stylesheet" href="stops.css">
+</head>
+<body class="dairy-page">
+<canvas class="dairy-canvas" id="c"></canvas>
+<!-- One eye-level scene alone: the pasteuriser that the record of one make lot names (task 1C, issue 222; on the kit
+     since wave 3, issue 249). Address: stop-pasteuriser.html?run=demo-A   (&bare=1 no card and no page text, &spin=1
+     draws every frame, &lot=M2665-55 the make lot, &cam=plan the camera stop of plan.js moved to the record's skid).
+     GET only. Inside the live page the same scene is shown by the guided journey at step 6. -->
+<script src="../vendor/three-0.187.0/three-r187.global.min.js"></script>
+<script src="plan.js"></script>
+<script src="look.js"></script>
+<script src="cards.js"></script>
+<script src="reads.js"></script>
+<script src="stop-kit.js"></script>
+<script src="stops.js"></script>
+<script src="stop-pasteuriser.js"></script>
+<script>DAIRY.stops.alone('pasteuriser');</script>
+</body></html>

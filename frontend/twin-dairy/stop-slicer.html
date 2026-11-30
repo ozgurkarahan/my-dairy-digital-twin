@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>The new dairy: the slicing line in high care, at eye level</title>
+<link rel="stylesheet" href="dairy.css">
+<link rel="stylesheet" href="stops.css">
+</head>
+<body class="dairy-page">
+<canvas class="dairy-canvas" id="c"></canvas>
+<!-- One eye-level scene alone: line LN-3 with slicer SL-3 in high care, or the line and slicer that the record of the
+     pack run names (task 3C, issue 252). Address: stop-slicer.html?run=demo-A   (&step=9 the lot is born | A1 the alarm |
+     A2 the rule's window, &bare=1 no card and no page text, &spin=1 draws every frame, &lot=L263053A the lot,
+     &as_of=2026-11-01T12:00 another time of step 9, &cam=plan the camera stop of plan.js). GET only. Inside the live
+     page the same scene is shown by the guided journey at steps 9, A1 and A2. -->
+<script src="../vendor/three-0.187.0/three-r187.global.min.js"></script>
+<script src="plan.js"></script>
+<script src="look.js"></script>
+<script src="cards.js"></script>
+<script src="reads.js"></script>
+<script src="stop-kit.js"></script>
+<script src="stops.js"></script>
+<script src="stop-slicer.js"></script>
+<script>DAIRY.stops.alone('slicer');</script>
+</body></html>

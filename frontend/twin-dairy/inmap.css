@@ -1,0 +1,19 @@
+/* The plant model in the map (task M2): the 3D page inside the twin's map, body class `dairy-inmap` (set by inmap.js with
+   inmap=1). The twin has its own clock, bar, Follow and standing line: this page's are put away. The page and the canvas
+   are see-through (the renderer clears to alpha 0), so the map shows around the plate. The twin's map owns the mouse:
+   the canvas takes no pointer (no orbit, no wheel, no click; a click on the model reaches it through the twin, inmap.js
+   pickAt, issue 281). Labels (labels.css) are not touched here. */
+html:has(body.dairy-inmap), body.dairy-page.dairy-inmap { background: transparent; }
+body.dairy-inmap canvas.dairy-canvas { pointer-events: none; }
+body.dairy-inmap .dairy-station,
+body.dairy-inmap svg.dairy-leaders,
+body.dairy-inmap .dairy-panel,
+body.dairy-inmap .dairy-clock,
+body.dairy-inmap .dairy-bar,
+body.dairy-inmap .dairy-status,
+body.dairy-inmap .dairy-headline,
+body.dairy-inmap .dairy-journey-btn,
+body.dairy-inmap .dairy-follow,
+body.dairy-inmap .dairy-standing,
+body.dairy-inmap .dairy-card,
+body.dairy-inmap svg.dairy-anchor { display: none !important; }

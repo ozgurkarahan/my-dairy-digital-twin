@@ -1,0 +1,106 @@
+{
+  "as_of": "2026-11-03T15:35",
+  "C": {
+    "counts": {
+      "affected": 1,
+      "uncertain": 0,
+      "suspect": 7,
+      "clear": 992
+    },
+    "affected": [
+      "L263051A"
+    ],
+    "suspect": [
+      "L263041A",
+      "L263041B",
+      "L263051B",
+      "L263061A",
+      "L263061B",
+      "L263071A",
+      "L263071B"
+    ],
+    "farms": [
+      "F-0412",
+      "F-0457",
+      "F-0503",
+      "F-0526",
+      "F-0557",
+      "F-0579"
+    ],
+    "customers": [
+      "4012345000030",
+      "4012345100037",
+      "4012345200027",
+      "4012345300024"
+    ],
+    "frozen_counts": {
+      "affected": 1,
+      "uncertain": 0,
+      "suspect": 7,
+      "clear": 92
+    },
+    "frozen_farm_count": 10
+  },
+  "A": {
+    "counts": {
+      "affected": 20,
+      "uncertain": 4,
+      "suspect": 0,
+      "clear": 976
+    },
+    "affected": [
+      "L263023A",
+      "L263023B",
+      "L263033A",
+      "L263033B",
+      "L263043A",
+      "L263043B",
+      "L263045A",
+      "L263045B",
+      "L263053A",
+      "L263053B",
+      "L263055A",
+      "L263055B",
+      "L263063A",
+      "L263063B",
+      "L263065A",
+      "L263065B",
+      "L263073A",
+      "L263073B",
+      "L263075A",
+      "L263075B"
+    ],
+    "uncertain": [
+      "L263025A",
+      "L263025B",
+      "L263035A",
+      "L263035B"
+    ],
+    "farms": [
+      "F-0388",
+      "F-0412",
+      "F-0436",
+      "F-0457",
+      "F-0488",
+      "F-0503",
+      "F-0519",
+      "F-0526",
+      "F-0557",
+      "F-0579"
+    ],
+    "customers": [
+      "4012345000030",
+      "4012345100037",
+      "4012345200027",
+      "4012345300024"
+    ],
+    "frozen_counts": {
+      "affected": 16,
+      "uncertain": 16,
+      "suspect": 0,
+      "clear": 68
+    },
+    "frozen_farm_count": 10,
+    "review_fix_note": "Updated 15 Nov 2026 (review fix 5): L263065A/B and L263075A/B moved from uncertain to affected; frozen_* values are the simulator's and unchanged."
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>The new dairy: flat drawing of plan.js</title>
+<style>
+html,body{margin:0;height:100%;background:#f4f1ec;font-family:"Segoe UI",system-ui,sans-serif;color:#26221d;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex}
+svg{flex:1;height:100%}
+aside{width:400px;padding:26px 26px 0 8px;box-sizing:border-box;font-size:15px;line-height:1.45}
+aside h1{font-size:24px;margin:0 0 6px} aside p{margin:0 0 10px;color:#4c463e}
+aside table{border-collapse:collapse;width:100%;font-size:14px} aside td{padding:2px 6px 2px 0;vertical-align:top}
+.sw{display:inline-block;width:14px;height:14px;border:1px solid #6b645a;vertical-align:-2px;margin-right:8px}
+text{font-family:"Segoe UI",system-ui,sans-serif}
+</style></head><body>
+<div id="wrap"><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<aside><h1>The new dairy, flat</h1>
+<p>Drawn from <b>plan.js</b>, the one file with every size and position. North is up; metres. Ids in bold are record ids.</p>
+<table id="legend"></table>
+<p style="margin-top:12px">Flow: tanker, bay, silo, pasteuriser, vat, columns and presses, brine, ripening, line, hatch, cartons and pallets, cold store, dock, trailer. Tankers stay west, trailers east.</p>
+<table id="sizes"></table>
+<p style="margin-top:12px;font-size:13px">Synthetic plant. Sizes and positions are drawn; ids, bays, halls of the lines and bins are from the records.</p>
+</aside></div>
+<script src="plan.js"></script>
+<script>
+(function(){'use strict';
+try{
+const P=window.DAIRY.plan, S=document.getElementById('s'), NS='http://www.w3.org/2000/svg';
+const pl=P.site.plate, pad=3;
+S.setAttribute('viewBox',[pl.x0-pad,pl.z0-pad,pl.x1-pl.x0+2*pad,pl.z1-pl.z0+2*pad].join(' '));
+const ZONE={raw:'#dfe6ea',cheese:'#efe6c8',highcare:'#d5e3ee',cold:'#dcebf2',dock:'#e4e0d8',office:'#f3ead9',outside:'#dcd7ce'};
+function el(n,a,t){const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; S.appendChild(e); return e;}
+const rect=(x0,z0,x1,z1,a)=>el('rect',Object.assign({x:x0,y:z0,width:x1-x0,height:z1-z0},a));
+const text=(x,z,t,a)=>el('text',Object.assign({x:x,y:z,'text-anchor':'middle','font-size':1.5,fill:'#26221d'},a),t);
+const line=(pts,a)=>el('polyline',Object.assign({points:pts.map(p=>p.join(',')).join(' '),fill:'none'},a));
+
+rect(pl.x0,pl.z0,pl.x1,pl.z1,{fill:'#ece8e1',stroke:'#b9b2a6','stroke-width':0.3});
+const rd=P.site.road; rect(rd.x0,rd.z0,rd.x1,rd.z1,{fill:'#a9a39a'}); line([[rd.x0,68.5],[rd.x1,68.5]],{stroke:'#fff','stroke-width':0.25,'stroke-dasharray':'3 4'});
+rect(28,67,52,70,{fill:'#a9a39a'}); text(40,69.2,'PUBLIC ROAD',{'font-size':2.2,fill:'#fff','letter-spacing':0.6});
+P.yards.forEach(y=>{rect(y.x0,y.z0,y.x1,y.z1,{fill:ZONE.outside}); });
+P.gates.forEach(g=>rect(g.x-g.w/2,62,g.x+g.w/2,64,{fill:'#a9a39a'}));
+text(-84,24,'TANKER YARD',{'font-size':2,fill:'#6b645a'}); text(77,58.5,'TRAILER YARD',{'font-size':2,fill:'#6b645a'}); text(-4,60,'VISITORS',{'font-size':1.8,fill:'#6b645a'});
+rect(P.parking.x0,P.parking.z0,P.parking.x1,P.parking.z1,{fill:'none',stroke:'#fff','stroke-width':0.2}); for(let i=1;i<P.parking.places;i++){const x=P.parking.x0+i*(P.parking.x1-P.parking.x0)/P.parking.places; line([[x,P.parking.z0],[x,P.parking.z0+5]],{stroke:'#fff','stroke-width':0.2});}
+/* vehicle paths */
+[1,2].forEach(b=>{line(P.paths.tankerIn[b],{stroke:'#7d776d','stroke-width':0.3,'stroke-dasharray':'1.2 1'}); line(P.paths.tankerOut[b],{stroke:'#7d776d','stroke-width':0.3,'stroke-dasharray':'1.2 1'});});
+line(P.paths.trailerIn,{stroke:'#7d776d','stroke-width':0.3,'stroke-dasharray':'1.2 1'});
+const w=P.weighbridge; rect(w.x-w.w/2,w.z-w.d/2,w.x+w.w/2,w.z+w.d/2,{fill:'#8e99a3'}); text(w.x-6.5,w.z+0.5,'WEIGH-1',{'font-size':1.3});
+
+/* halls */
+P.halls.forEach(h=>{ rect(h.x0,h.z0,h.x1,h.z1,{fill:ZONE[h.zone],stroke:h.canopy?'#8a8378':'#3d3832','stroke-width':h.canopy?0.25:0.5,'stroke-dasharray':h.canopy?'1.5 1':''}); });
+P.partitions.forEach(p=>line([[p.x0,p.z0],[p.x1,p.z1]],{stroke:p.kind==='glass'?'#4d9cc9':'#dcebf2','stroke-width':0.6,'stroke-dasharray':p.kind==='open'?'1 1':''}));
+P.insideWindows.forEach(p=>line([[p.x0,p.z0],[p.x1,p.z1]],{stroke:'#4d9cc9','stroke-width':0.7}));
+P.galleries.forEach(g=>rect(g.x0,g.z0,g.x1,g.z1,{fill:'rgba(77,156,201,.18)',stroke:'#4d9cc9','stroke-width':0.2,'stroke-dasharray':'0.8 0.6'}));
+P.hatches.forEach(h=>rect(h.x-h.w/2,h.z-0.45,h.x+h.w/2,h.z+0.45,{fill:'#fff',stroke:'#3d3832','stroke-width':0.15}));
+P.doors.forEach(d=>{ const a={fill:'#f4f1ec',stroke:d.kind==='goods'?'#8a5200':'#c97700','stroke-width':0.12}; d.axis==='z'?rect(d.x-0.4,d.z-d.w/2,d.x+0.4,d.z+d.w/2,a):rect(d.x-d.w/2,d.z-0.4,d.x+d.w/2,d.z+0.4,a); });
+P.pipeBridges.forEach(b=>line(b.points,{stroke:'#7b8791','stroke-width':b.w,'stroke-opacity':0.75}));
+const cw=P.catwalk; rect(cw.x-cw.w/2,cw.z0,cw.x+cw.w/2,cw.z1,{fill:'none',stroke:'#59636c','stroke-width':0.15}); rect(cw.stair.x-cw.stair.w/2,cw.stair.z-cw.stair.d/2,cw.stair.x+cw.stair.w/2,cw.stair.z+cw.stair.d/2,{fill:'#8e99a3'});
+const vw=P.vatWalkway; rect(vw.x0,vw.z0,vw.x1,vw.z1,{fill:'#cfc7b4',stroke:'#8a8378','stroke-width':0.15}); text(-43.7,-26.5,'walkway at manhole height',{'font-size':1.2,fill:'#5a5347'});
+line(P.mouldLoop.points,{stroke:'#8e99a3','stroke-width':P.mouldLoop.w}); line(P.mouldLoop.outfeed,{stroke:'#8e99a3','stroke-width':P.mouldLoop.w}); text(-11,-21.4,'mould loop',{'font-size':1.2,fill:'#5a5347'});
+P.brineHoist.rails.forEach(r=>line([[r.x,r.z0],[r.x,r.z1]],{stroke:'#59636c','stroke-width':0.25})); line([[P.brineHoist.beam.x0,P.brineHoist.beam.z],[P.brineHoist.beam.x1,P.brineHoist.beam.z]],{stroke:'#59636c','stroke-width':0.5});
+const bn=P.changing.bench; rect(bn.x-bn.w/2,bn.z-bn.d/2,bn.x+bn.w/2,bn.z+bn.d/2,{fill:'#8e99a3'});
+
+/* cold store */
+P.aisles.forEach(a=>{ rect(a.rack.x0,a.rack.z0,a.rack.x1,a.rack.z1,{fill:'#b9c7d1',stroke:'#7b8791','stroke-width':0.1});
+  for(const b of [1,10,20,30,40]){const p=P.binPosition(a.aisle,b,1); line([[p.x,a.rack.z0],[p.x,a.rack.z1]],{stroke:'#59636c','stroke-width':0.12});}
+  text(a.letter.x,a.letter.z+0.9,a.aisle,{'font-size':2.6,'font-weight':700,fill:'#31485a'}); });
+[1,10,20,30,40].forEach(b=>text(P.binPosition('A',b,1).x,41.6,'bay '+b,{'font-size':1.1,fill:'#31485a'}));
+
+/* machines */
+const FILL={silo:'#c4ccd3',pasteuriser:'#aab6c0',separator:'#aab6c0',cip:'#c4ccd3',vat:'#c4ccd3',buffer:'#c4ccd3',drain:'#c4ccd3',press:'#aab6c0',mouldwasher:'#aab6c0',brine:'#c9cf7a',riperack:'#e3d6a4',
+ line:'#bcd0de',slicer:'#7f97aa',grater:'#7f97aa',casepacker:'#cfc7b4',palletiser:'#c8a273',bay:'none',intake:'#aab6c0',dockdoor:'#3d3832',wheytank:'#c4ccd3'};
+const ROUND={silo:1,separator:1,buffer:1,drain:1,wheytank:1};
+P.machines.forEach(m=>{ const a={fill:FILL[m.kind]||'#ccc',stroke:'#4b545c','stroke-width':0.15};
+  if(m.kind==='bay'){ rect(m.x-m.w/2,m.z-m.d/2,m.x+m.w/2,m.z+m.d/2,{fill:'rgba(255,255,255,.55)',stroke:'#8a8378','stroke-width':0.15}); el('path',{d:'M'+(m.x-11)+' '+m.z+' h20 m-2 -1 l2 1 l-2 1',stroke:'#8a8378','stroke-width':0.25,fill:'none'}); }
+  else if(ROUND[m.kind]) el('circle',Object.assign({cx:m.x,cy:m.z,r:m.w/2},a));
+  else if(m.kind==='vat') rect(m.x-m.w/2,m.z-m.d/2,m.x+m.w/2,m.z+m.d/2,Object.assign({rx:1.5},a));
+  else rect(m.x-m.w/2,m.z-m.d/2,m.x+m.w/2,m.z+m.d/2,a);
+  if(m.alcove) rect(m.alcove.x0,m.alcove.z0,m.alcove.x1,m.alcove.z1,{fill:'#8e99a3'});
+  const b=m.record?700:400; let lx=m.x, lz=m.z+0.45, fs=1.25, extra={};
+  if(m.kind==='silo'){ lx=m.x-5.6; }
+  if(m.kind==='drain'){ lz=m.z+3.4; fs=1.0; extra={transform:'rotate(-60 '+lx+' '+(lz-0.3)+')'}; }
+  if(m.kind==='separator'||m.kind==='intake'){ fs=0.95; lz=m.z+m.d/2+1.1; }
+  if(m.kind==='line'){ lz=m.z+5.2; extra={transform:'rotate(-90 '+(lx+0.4)+' '+lz+')'}; lx+=0.4; }
+  if(m.kind==='slicer'||m.kind==='grater'){ fs=1.0; lx=m.x+2.7; fs=1.15; }
+  if(m.kind==='casepacker'||m.kind==='palletiser'){ fs=0.85; lx=m.x+2.6; }
+  if(m.kind==='riperack'){ fs=1.0; lz=m.z; extra={transform:'rotate(-90 '+(lx+0.35)+' '+lz+')'}; lx+=0.35; }
+  if(m.kind==='dockdoor'){ lx=m.x-3.3; }
+  if(m.kind==='bay'){ lx=m.x+9; lz=m.z-1.1; }
+  if(m.kind==='brine'||m.kind==='pasteuriser'){ extra={transform:'rotate(-90 '+(lx+0.4)+' '+lz+')'}; lx+=0.4; }
+  if(m.kind==='wheytank'){ lz=m.z-2.6; }
+  if(m.kind==='buffer'){ fs=1.0; }
+  text(lx,lz,m.id,Object.assign({'font-size':fs,'font-weight':b},extra)); });
+/* trailers at two doors and a tanker at bay 1, as outlines, for scale */
+[2,4].forEach(n=>{const t=P.dockDoor(n).trailer; rect(t.x-t.length/2,t.z-1.3,t.x+t.length/2,t.z+1.3,{fill:'none',stroke:'#6b645a','stroke-width':0.2,'stroke-dasharray':'0.8 0.5'});});
+{const b=P.bayPosition(1), L=P.vehicles.tanker.length; rect(b.x-L/2,b.z-1.28,b.x+L/2,b.z+1.28,{fill:'none',stroke:'#6b645a','stroke-width':0.2,'stroke-dasharray':'0.8 0.5'});}
+/* wave 2: where a tanker waits (plan.queuePosition) and where a trailer waits (plan.yardPosition); they point north */
+[[P.tankerQueue,P.vehicles.tanker.length,'tanker waits'],[P.trailerYard.waiting,P.vehicles.trailer.length,'trailer waits']].forEach(g=>g[0].forEach((q,i)=>{ rect(q.x-1.3,q.z-g[1]/2,q.x+1.3,q.z+g[1]/2,{fill:'none',stroke:'#6b645a','stroke-width':0.2,'stroke-dasharray':'0.8 0.5'}); if(i===0) text(q.x,q.z-g[1]/2-0.8,g[2],{'font-size':1.1,fill:'#6b645a'}); }));
+
+/* hall labels */
+const LAB={process:[-41,-8.2],lab:[-47,22.2],reception:[-47,39.2],vats:[-43,-11.6],press:[-12,-11.6],brine:[11,-11.6],ripening:[40,-10.55],changing:[17,-6],'HALL-A':[28,-8.1],'HALL-B':[48,-8.1],carton:[17.4,11.6],cold:[33,27.6],dock:[56,15.7],office:[-4,14.6]};
+P.halls.forEach(h=>{const p=LAB[h.id]; const t=text(p[0],p[1],h.label.toUpperCase(),{'font-size':h.id==='changing'||h.id==='carton'?1.05:h.zone==='highcare'||h.id==='dock'||h.id==='ripening'||h.id==='process'?1.3:1.7,'font-weight':600,fill:'#3d3832','letter-spacing':0.15}); if(h.id==='changing') t.setAttribute('transform','rotate(-90 '+p[0]+' '+p[1]+')'); if(h.id==='carton') t.textContent='CARTONS'; });
+text(40,-38.6,'8 double rows of racks, 6 levels, '+P.ripening.places.toLocaleString('en')+' pallet places',{'font-size':1.1,fill:'#5a5347'});
+text(-4,17,'two storeys, glazed, gallery',{'font-size':1.15,fill:'#5a5347'});
+text(-25,9.6,'gallery',{'font-size':1.1,fill:'#2c6f97'});
+
+/* camera stops */
+Object.keys(P.stops).forEach(k=>{const s=P.stops[k]; let x=s.pos[0], z=s.pos[2]; const dx=s.target[0]-x, dz=s.target[2]-z, n=Math.hypot(dx,dz)||1; let far=false;
+  const cx=Math.max(pl.x0+3,Math.min(pl.x1-3,x)), cz=Math.max(pl.z0+3,Math.min(pl.z1-3,z)); if(cx!==x||cz!==z){far=true; x=cx; z=cz;}
+  const ux=(s.target[0]-x)/Math.hypot(s.target[0]-x,s.target[2]-z), uz=(s.target[2]-z)/Math.hypot(s.target[0]-x,s.target[2]-z), a=s.kind==='eye'?4:7, hw=Math.tan(s.fov*Math.PI/180*16/9/2)*a;
+  el('path',{d:'M'+x+' '+z+' L'+(x+ux*a-uz*hw)+' '+(z+uz*a+ux*hw)+' L'+(x+ux*a+uz*hw)+' '+(z+uz*a-ux*hw)+' Z',fill:'rgba(232,149,12,.28)',stroke:'#c97700','stroke-width':0.15});
+  el('circle',{cx:x,cy:z,r:0.7,fill:'#c97700'}); text(x+(x>60?-1.2:x<-80?1.2:0),z-1.3,'stop: '+k+(far?' (camera further out)':''),{'font-size':1.2,fill:'#8a5200','font-weight':600,'text-anchor':x>60?'end':x<-80?'start':'middle'}); });
+
+/* scale bar and north arrow */
+const bx=pl.x0+8, bz=pl.z1-1.8; rect(bx,bz-0.6,bx+10,bz,{fill:'#26221d'}); rect(bx+10,bz-0.6,bx+20,bz,{fill:'#fff',stroke:'#26221d','stroke-width':0.1}); rect(bx+20,bz-0.6,bx+50,bz,{fill:'#26221d'});
+[[0,'0'],[10,'10'],[20,'20'],[50,'50 m']].forEach(t=>text(bx+t[0],bz-1.1,t[1],{'font-size':1.4}));
+const nx=pl.x1-9, nz=pl.z0+13; el('path',{d:'M'+nx+' '+(nz-8)+' l2.6 8 l-2.6 -1.8 l-2.6 1.8 Z',fill:'#26221d'}); text(nx,nz+2.6,'N',{'font-size':3,'font-weight':700});
+
+/* legend and sizes */
+const lg=document.getElementById('legend'); [['raw','Raw side'],['cheese','Cheese'],['highcare','High care'],['cold','Cold store'],['dock','Dock, cartons'],['office','Office'],['outside','Yards']].forEach(z=>{lg.insertAdjacentHTML('beforeend','<tr><td><span class="sw" style="background:'+ZONE[z[0]]+'"></span>'+z[1]+'</td></tr>');});
+lg.insertAdjacentHTML('beforeend','<tr><td><span class="sw" style="background:rgba(232,149,12,.4);border-color:#c97700"></span>Camera stop and its view</td></tr><tr><td><span class="sw" style="background:#4d9cc9"></span>Glass: inside windows and gallery only</td></tr>');
+const sz=document.getElementById('sizes'); P.halls.forEach(h=>sz.insertAdjacentHTML('beforeend','<tr><td>'+h.label+'</td><td>'+(h.x1-h.x0)+' x '+(h.z1-h.z0)+' m</td><td>'+h.h+' m high</td></tr>'));
+window.__ready=true;
+}catch(e){ window.__error=String(e&&e.stack||e); }
+})();
+</script></body></html>

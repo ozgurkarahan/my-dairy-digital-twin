@@ -1,0 +1,68 @@
+{
+ "as_of": "2026-11-03T15:00",
+ "cursor": "2026-11-03T15:00",
+ "data": [
+  {
+   "agent": "quality-signal",
+   "agent_run_id": "AR-quality-signal-MAIL-0001-1",
+   "case_id": "MAIL-0001",
+   "cost": null,
+   "cost_note": "The provider reported no price per call; cost is computed from its price list, not here.",
+   "findings": [
+    {
+     "agent_run_id": "AR-quality-signal-MAIL-0001-1",
+     "case_id": "MAIL-0001",
+     "evidence": [
+      {
+       "record": "S-26-1159 is waiting for its result: environmental swab, SL-3, blade, lot L263053A, taken 2026-11-01T10:30",
+       "seq": 1
+      }
+     ],
+     "finding_id": "AR-quality-signal-MAIL-0001-1/F01",
+     "kind": "proposal",
+     "lots": [
+      "L263053A"
+     ],
+     "match": {
+      "candidates": [],
+      "confidence": "high",
+      "conflicts": [],
+      "message_id": "MAIL-0001",
+      "reason": "The e-mail\u2019s environmental swab matches the blade on slicer 3 sampled at 2026-11-01T10:30, which uniquely identifies this waiting sample.",
+      "sample_id": "S-26-1159",
+      "sample_quote": "sampling point: blade, slicer 3\nsampled: 1 November 2026, 10:30",
+      "verdict": "detected",
+      "verdict_quote": "Listeria monocytogenes was detected."
+     },
+     "proposed_change": "Register the result of sample S-26-1159 as detected, once a person has confirmed the match.",
+     "recorded_at": "2026-11-03T15:00",
+     "text": "The e-mail\u2019s environmental swab matches the blade on slicer 3 sampled at 2026-11-01T10:30, which uniquely identifies this waiting sample.",
+     "title": "E-mail MAIL-0001 is about sample S-26-1159: detected"
+    }
+   ],
+   "input_tokens": 12155,
+   "model": "recall-agents-gpt-6-luna",
+   "output_tokens": 311,
+   "provider": "foundry",
+   "recorded_at": "2026-11-03T15:00",
+   "refused": [],
+   "runner": "github-copilot-sdk 1.0.31",
+   "status": "completed",
+   "tool_calls": [
+    {
+     "answer_chars": 26863,
+     "args": {
+      "as_of": "2026-11-03T15:00",
+      "run": "demo-mail"
+     },
+     "seq": 1,
+     "tool": "twin_samples"
+    }
+   ],
+   "wall_seconds": 52.9,
+   "wall_started": "2026-11-16T14:56:50Z"
+  }
+ ],
+ "run": "demo-mail",
+ "synthetic": true
+}

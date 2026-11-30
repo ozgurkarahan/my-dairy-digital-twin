@@ -1,0 +1,450 @@
+{
+ "alarms": {
+  "A": "S-26-1159",
+  "C": "S-26-1164"
+ },
+ "as_of": "2026-11-03T15:00",
+ "found": {
+  "A": {
+   "affected": [
+    "L263023A",
+    "L263023B",
+    "L263033A",
+    "L263033B",
+    "L263043A",
+    "L263043B",
+    "L263045A",
+    "L263045B",
+    "L263053A",
+    "L263053B",
+    "L263055A",
+    "L263055B",
+    "L263063A",
+    "L263063B",
+    "L263065A",
+    "L263065B",
+    "L263073A",
+    "L263073B",
+    "L263075A",
+    "L263075B"
+   ],
+   "by_lot": {
+    "L263023A": {
+     "customers": [
+      "9521002000108",
+      "9521003000114",
+      "9521004000113",
+      "9521005000105"
+     ],
+     "pallets": 27,
+     "pallets_sha256": "434f29378681231b0831f91d8769d36cf73f6436dc846435e991dedd3dfc1e06"
+    },
+    "L263023B": {
+     "customers": [
+      "9521002000115",
+      "9521003000114",
+      "9521004000106",
+      "9521005000105"
+     ],
+     "pallets": 27,
+     "pallets_sha256": "d237f0c9388d4df2cec5164555e70318d77b2eea4c8b8d0c876c426692239872"
+    },
+    "L263025A": {
+     "customers": [
+      "9521002000122",
+      "9521003000114",
+      "9521004000113"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "399636c52be050d6326fd52b645bf754dff52b192d886f3f81814c48c31f10e1"
+    },
+    "L263025B": {
+     "customers": [
+      "9521002000139",
+      "9521003000114",
+      "9521004000106"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "2ac3b91fdb97b04d59924978760398198dfe4fa05f9f76c0087625bd0d6cd027"
+    },
+    "L263033A": {
+     "customers": [
+      "9521002000108",
+      "9521003000107",
+      "9521004000106",
+      "9521005000105"
+     ],
+     "pallets": 27,
+     "pallets_sha256": "3a95a80828a5144acc92f3b821b332b42b266b54be0de7dfbf6d9e9fc8b0d45e"
+    },
+    "L263033B": {
+     "customers": [
+      "9521002000122",
+      "9521003000107",
+      "9521004000113",
+      "9521005000105"
+     ],
+     "pallets": 27,
+     "pallets_sha256": "2e7cd153aa161a77cb938db3bb54a36df0c182667d58fbce93e03d2dbec6b9cf"
+    },
+    "L263035A": {
+     "customers": [
+      "9521002000122",
+      "9521003000114",
+      "9521004000113"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "810cc98fb03c92d73e3ab03ba2247dd9057686f77ee3d5ac57c8547574698df0"
+    },
+    "L263035B": {
+     "customers": [
+      "9521002000108",
+      "9521003000114",
+      "9521004000106"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "4aad065c0900908b53dc0ea8394af1ff42f265a5af2434a648fc4837e073f468"
+    },
+    "L263043A": {
+     "customers": [
+      "9521002000115",
+      "9521003000107",
+      "9521004000113",
+      "9521005000105"
+     ],
+     "pallets": 30,
+     "pallets_sha256": "9b29c79d73c5a8ff17b251f25dfcad37c99009864692bb832b742bf59815350c"
+    },
+    "L263043B": {
+     "customers": [
+      "9521002000108",
+      "9521003000114",
+      "9521004000106",
+      "9521005000105"
+     ],
+     "pallets": 27,
+     "pallets_sha256": "5717717c93147a80e56c0894ea8ff7a072305e935a52f6ae9eeba96ba0760259"
+    },
+    "L263045A": {
+     "customers": [
+      "9521002000139",
+      "9521003000107",
+      "9521004000106"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "e99f1baa0084832643d75d31cbc7b335d02d7e73782fb6e4a4142b6c5b17f54a"
+    },
+    "L263045B": {
+     "customers": [
+      "9521002000108",
+      "9521003000107",
+      "9521004000113"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "44fafb01652a2534c81c64d7ffc3cffb5c2b7f69b3175580a7dff45df0ecaff3"
+    },
+    "L263053A": {
+     "customers": [
+      "9521002000139",
+      "9521003000114",
+      "9521004000113",
+      "9521005000105"
+     ],
+     "pallets": 30,
+     "pallets_sha256": "de1e4c2b175ef81f2711bb81d178730837ff7b79e661e7a012c55c90fbd14942"
+    },
+    "L263053B": {
+     "customers": [
+      "9521002000122",
+      "9521003000107",
+      "9521004000106",
+      "9521005000105"
+     ],
+     "pallets": 30,
+     "pallets_sha256": "4fbf1ac4a84e623bcbf0740d1a310d576bdda3aef5946488fef4630737a26951"
+    },
+    "L263055A": {
+     "customers": [
+      "9521002000122",
+      "9521003000114",
+      "9521004000106"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "814a8a95dd6e11bded2f271e5096a172a637163112ce96f0c732931558fc173c"
+    },
+    "L263055B": {
+     "customers": [
+      "9521002000122",
+      "9521003000107",
+      "9521004000113"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "3820ca0679f2b62767adbabcce310c8b26cc81e188809b9c635e2327e59a8b00"
+    },
+    "L263063A": {
+     "customers": [
+      "9521002000115",
+      "9521003000114",
+      "9521004000113",
+      "9521005000105"
+     ],
+     "pallets": 26,
+     "pallets_sha256": "9ef226d2f1770f6ac158f33604ac651e0a661cb21b819cda0e65c064d03a6823"
+    },
+    "L263063B": {
+     "customers": [
+      "9521002000115",
+      "9521003000114",
+      "9521004000113",
+      "9521005000105"
+     ],
+     "pallets": 26,
+     "pallets_sha256": "dd568b61f4bc64aa0335b0b8d45b7d33021439eea209cb6ca735cf53c906e0fc"
+    },
+    "L263065A": {
+     "customers": [
+      "9521002000108",
+      "9521003000107",
+      "9521004000106"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "cdb2b13eb67020ebb77edac08bb08a93bb91da693bc30dc552d15dd9e0f25a96"
+    },
+    "L263065B": {
+     "customers": [
+      "9521002000139",
+      "9521003000107",
+      "9521004000113"
+     ],
+     "pallets": 7,
+     "pallets_sha256": "c11c26fed1e9cd4b09f9e189a2b28273f7876a80e2dfc603c2508cef34e56dbb"
+    },
+    "L263073A": {
+     "customers": [],
+     "pallets": 27,
+     "pallets_sha256": "f173af46563777c72db6a43a90baeeb6889120ecad9d4d184c954f9b8289c8d0"
+    },
+    "L263073B": {
+     "customers": [],
+     "pallets": 0,
+     "pallets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "L263075A": {
+     "customers": [],
+     "pallets": 7,
+     "pallets_sha256": "a29a1f80cf89f08afcadf587e9e1a33f52b2675b210ce6c1e102c60923e66ea7"
+    },
+    "L263075B": {
+     "customers": [],
+     "pallets": 0,
+     "pallets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   },
+   "case_id": "CASE/S-26-1159",
+   "cases": 1,
+   "counts": {
+    "affected": 20,
+    "clear": 976,
+    "suspect": 0,
+    "uncertain": 4
+   },
+   "customers": [
+    "9521002000108",
+    "9521002000115",
+    "9521002000122",
+    "9521002000139",
+    "9521003000107",
+    "9521003000114",
+    "9521004000106",
+    "9521004000113",
+    "9521005000105"
+   ],
+   "edges_sha256": "b876477f0dafc96652eb6e2df9046fc8718af5a1095c53c2c69c9607145f520a",
+   "farms": 66,
+   "link_kinds": {
+    "collected_from": 194,
+    "cut_from": 48,
+    "delivered_to": 71,
+    "drawn_from": 57,
+    "loaded_on": 347,
+    "offcut_from": 8,
+    "on_pallet": 381,
+    "unloaded_into": 94
+   },
+   "notice_totals": {
+    "customers": 9,
+    "difference": 0,
+    "lots": 24,
+    "lots_packing": 2,
+    "packs_at_customers": 360480,
+    "packs_at_customers_by_channel": {
+     "export": 12420,
+     "manufacturer": 80440,
+     "retailer": 204020,
+     "wholesaler": 63600
+    },
+    "packs_despatched": 379280,
+    "packs_in_cold_store": 37860,
+    "packs_made": 417140,
+    "packs_on_trucks": 18800,
+    "packs_put_away": 417140,
+    "pallets_despatched": 347,
+    "pallets_in_cold_store": 34,
+    "pallets_on_trucks": 18,
+    "trucks_on_road": 3
+   },
+   "pallets": 381,
+   "pallets_sha256": "b394c4d98162e27f833f8c9306d5d70e29df8428a0345048e66439f411b0f616",
+   "silo_lots": 17,
+   "suspect": [],
+   "trace_lots_equal_scope": true,
+   "uncertain": [
+    "L263025A",
+    "L263025B",
+    "L263035A",
+    "L263035B"
+   ]
+  },
+  "C": {
+   "affected": [
+    "L263051A"
+   ],
+   "by_lot": {
+    "L263041A": {
+     "customers": [
+      "9521002000122",
+      "9521003000107",
+      "9521004000113",
+      "9521005000105"
+     ],
+     "pallets": 27,
+     "pallets_sha256": "5fdfed528c4267d804548e4b8ba5223fb2689714fcba8c2aa80b97c4167d1d54"
+    },
+    "L263041B": {
+     "customers": [
+      "9521002000122",
+      "9521003000107",
+      "9521004000106",
+      "9521005000105"
+     ],
+     "pallets": 27,
+     "pallets_sha256": "1b348409e8ba54c740dd7130ebea42e8652ddbbb8c263bba77ed2388e556ff3e"
+    },
+    "L263051A": {
+     "customers": [
+      "9521002000108",
+      "9521003000114",
+      "9521004000106",
+      "9521005000105"
+     ],
+     "pallets": 26,
+     "pallets_sha256": "bfa8979d4deefb0252ab0c673cb6fd61a66b0810c6540da9dadabff42a3a9fe2"
+    },
+    "L263051B": {
+     "customers": [
+      "9521002000139",
+      "9521003000107",
+      "9521004000106",
+      "9521005000105"
+     ],
+     "pallets": 26,
+     "pallets_sha256": "d733c2508b8e8bc0382fa1e2b5bbe569f72ef9da7e44d1712e1e9c0146b31be6"
+    },
+    "L263061A": {
+     "customers": [
+      "9521002000108",
+      "9521003000114",
+      "9521004000113",
+      "9521005000105"
+     ],
+     "pallets": 30,
+     "pallets_sha256": "4ff58747c1ede71d2920f03db9a4a72365ff11b5b5c75ce219f9a22fae622eae"
+    },
+    "L263061B": {
+     "customers": [
+      "9521002000139",
+      "9521003000114",
+      "9521004000106",
+      "9521005000105"
+     ],
+     "pallets": 26,
+     "pallets_sha256": "cfaf9f5b2bc69e8e2d99d507735f8c10eba4f5ad06ccd011587638b90cc12b06"
+    },
+    "L263071A": {
+     "customers": [],
+     "pallets": 27,
+     "pallets_sha256": "403535d80c37fd6e567189e923779e4b0585fda0965b1cad715adf863d891ce1"
+    },
+    "L263071B": {
+     "customers": [],
+     "pallets": 0,
+     "pallets_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   },
+   "case_id": "CASE/S-26-1164",
+   "cases": 1,
+   "counts": {
+    "affected": 1,
+    "clear": 992,
+    "suspect": 7,
+    "uncertain": 0
+   },
+   "customers": [
+    "9521002000108",
+    "9521002000122",
+    "9521002000139",
+    "9521003000107",
+    "9521003000114",
+    "9521004000106",
+    "9521004000113",
+    "9521005000105"
+   ],
+   "edges_sha256": "580c774a68ec0062e797c98f175e5771015e8f0fbd9b93c04c17ab2227cd602b",
+   "farms": 52,
+   "link_kinds": {
+    "collected_from": 104,
+    "cut_from": 24,
+    "delivered_to": 24,
+    "drawn_from": 24,
+    "loaded_on": 162,
+    "on_pallet": 189,
+    "unloaded_into": 50
+   },
+   "notice_totals": {
+    "customers": 8,
+    "difference": 0,
+    "lots": 8,
+    "lots_packing": 1,
+    "packs_at_customers": 163800,
+    "packs_at_customers_by_channel": {
+     "manufacturer": 27280,
+     "retailer": 109200,
+     "wholesaler": 27320
+    },
+    "packs_despatched": 182000,
+    "packs_in_cold_store": 31960,
+    "packs_made": 213960,
+    "packs_on_trucks": 18200,
+    "packs_put_away": 213960,
+    "pallets_despatched": 162,
+    "pallets_in_cold_store": 27,
+    "pallets_on_trucks": 18,
+    "trucks_on_road": 3
+   },
+   "pallets": 189,
+   "pallets_sha256": "fb8254fcafa03714137b05fd14e9c539528560ece8452725be8f67543ab0b7fa",
+   "silo_lots": 8,
+   "suspect": [
+    "L263041A",
+    "L263041B",
+    "L263051B",
+    "L263061A",
+    "L263061B",
+    "L263071A",
+    "L263071B"
+   ],
+   "trace_lots_equal_scope": true,
+   "uncertain": []
+  }
+ }
+}

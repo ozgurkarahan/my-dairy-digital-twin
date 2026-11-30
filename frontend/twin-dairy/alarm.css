@@ -1,0 +1,42 @@
+/* The alarm on the plant model (wave 4, task 4A-M): the four numbered red labels of alarm.js. The look of the mock the owner
+   approved (deck/_working/3d-dairy-build/w4-mock-alarm-on-model.png): a pale red plate, a red rim, a round red number, a bold
+   red title, the lines under it in the twin's ink; a red leader to its place. Red only: the alarm and what the rule names.
+   Inside the map (inmap=1) map labels in fixed px, a little larger than the others (labels.css: 12 px; here 14 to 15 px).
+   On the page alone page elements in u (1/1080 of the window's height), the head line 44 u, read from the back of a room;
+   (picture pass) the rest smaller and tighter, so the plates leave the model, its red machines and red pallets in view. */
+.dairy-alarm { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; color: #16202F; }
+svg.dairy-alarm-leaders { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+svg.dairy-alarm-leaders line { stroke: #D13438; stroke-width: 2; }
+svg.dairy-alarm-leaders circle { fill: #D13438; stroke: #fff; stroke-width: 1.5; }
+
+.dairy-alarm-label { position: absolute; left: 0; top: 0; width: max-content; box-sizing: border-box; white-space: nowrap; background: #FDECEC;
+  box-shadow: 0 0 0 2px #D13438, 0 3px 10px rgba(0, 0, 0, .25); font-variant-numeric: tabular-nums; }
+.dairy-alarm-label .n { position: absolute; border-radius: 50%; background: #D13438; color: #fff; font-weight: 700; text-align: center; }
+.dairy-alarm-label .t { color: #A4262C; font-weight: 700; }
+.dairy-alarm-label .l { color: #16202F; }
+.dairy-alarm-label.is-failed .h { font-weight: 600; font-style: italic; }
+
+/* inside the map: the mock's sizes */
+.dairy-alarm.is-map .dairy-alarm-label { font: 400 14px/19px "Segoe UI", "Instrument Sans", Arial, sans-serif; border-radius: 7px; padding: 5px 10px 6px 40px; }
+.dairy-alarm.is-map .dairy-alarm-label .n { left: 7px; top: 6px; width: 25px; height: 25px; font: 700 15px/25px "Segoe UI", Arial, sans-serif; }
+.dairy-alarm.is-map .dairy-alarm-label .t { font-size: 15px; }
+.dairy-alarm.is-map .dairy-alarm-label .l { font-size: 13px; line-height: 17px; color: #2B3545; }
+
+/* on the page alone (and the twin's full 3D view): the head read from the back of a room, the rest compact */
+.dairy-alarm.is-page .dairy-alarm-label { font-family: "Segoe UI", system-ui, sans-serif; border-radius: calc(10 * var(--u)); padding: calc(7 * var(--u)) calc(16 * var(--u)) calc(9 * var(--u)) calc(70 * var(--u));
+  box-shadow: 0 0 0 calc(2.5 * var(--u)) #D13438, 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(40, 30, 20, .26); }
+.dairy-alarm.is-page .dairy-alarm-label .n { left: calc(12 * var(--u)); top: calc(12 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); font-size: calc(30 * var(--u)); line-height: calc(48 * var(--u)); }
+.dairy-alarm.is-page .dairy-alarm-label .k { font-size: calc(16 * var(--u)); letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #C0262C; line-height: 1.15; }
+.dairy-alarm.is-page .dairy-alarm-label .h { font-size: calc(44 * var(--u)); line-height: 1.04; font-weight: 700; }
+.dairy-alarm.is-page .dairy-alarm-label .l { font-size: calc(22 * var(--u)); line-height: 1.22; }
+.dairy-alarm.is-page svg.dairy-alarm-leaders line { stroke-width: calc(3 * var(--u)); }
+
+/* the journey's numbers: the round red number alone on its place (the journey's card carries the text) */
+/* (picture pass) as specific as the page's and the map's own plate rules, so no red square stands behind the round number */
+.dairy-alarm .dairy-alarm-label.is-compact, .dairy-alarm.is-page .dairy-alarm-label.is-compact, .dairy-alarm.is-map .dairy-alarm-label.is-compact { background: none; box-shadow: none; padding: 0 !important; border-radius: 50%; }
+.dairy-alarm-label.is-compact .n { position: static; display: block; box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(0, 0, 0, .3); }
+.dairy-alarm.is-map .dairy-alarm-label.is-compact .n { width: 28px; height: 28px; font-size: 16px; line-height: 28px; }
+.dairy-alarm.is-page .dairy-alarm-label.is-compact .n { width: calc(64 * var(--u)); height: calc(64 * var(--u)); font-size: calc(38 * var(--u)); line-height: calc(64 * var(--u)); box-shadow: 0 0 0 calc(4 * var(--u)) #fff, 0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, .3); }
+
+/* ui=0 on the page alone: no page elements (inside the map the labels stay) */
+body.bare:not(.dairy-inmap) .dairy-alarm { display: none; }

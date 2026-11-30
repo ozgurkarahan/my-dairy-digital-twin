@@ -1,0 +1,6 @@
+-r requirements.txt
+playwright
+python-docx
+pypdf
+pillow
+ruff

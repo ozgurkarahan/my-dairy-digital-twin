@@ -1,0 +1,883 @@
+{
+ "_note": "Stage 2b of the digital twin (docs/plan-digital-twin.md). Parameters of the plant engine's farm side, silos, warehouse, lab and cleaning calendar. Every figure is synthetic or an order of magnitude; each says where it comes from or is marked assumption. deck/sim/assumptions.json (the frozen simulator) is not edited; the engine still reads plant, products, upstream make-lot sizing, movement and calendar from it.",
+ "version": 1,
+ "farms": {
+  "herd_size": {
+   "distribution": "lognormal, truncated",
+   "sigma": 0.6,
+   "min": 40,
+   "max": 520,
+   "calibration": {
+    "median_search": [
+     100,
+     400
+    ],
+    "tolerance": 0.01,
+    "rule": "the median of the draw is found by bisection, with the same seed at every try, so that the mean herd of the farms actually drawn is within 1% of the national mean; the number of farms still follows from the intake (lead's check, 15 Nov 2026: the first draw gave 79 farms with a mean of 206 cows, 16% below the cited figure)"
+   },
+   "measured": {
+    "median": 271.09,
+    "farms": 66,
+    "mean": 244.9,
+    "min": 74,
+    "max": 508,
+    "national_mean": 245,
+    "deviation_pct": -0.04,
+    "share_under_100": 0.106,
+    "share_over_285": 0.303,
+    "share_over_475": 0.015,
+    "rounds": 32,
+    "note": "measured from the seeded draw of the engine (seed 12); recorded, not read by the engine"
+   },
+   "national_mean": 245,
+   "national_mean_note": "245 cows per dairy farm, 2,218 farms (2024)",
+   "source": "Mejeriforeningen / Landbrug & Fødevarer (Danish Dairy Board, Danish Agriculture & Food Council), Mejeristatistik 2024, table 2.3",
+   "url": "https://lf.dk/media/4ywbwu20/mejeristatistik-2024.pdf",
+   "year": 2024,
+   "checked": "2026-11-15",
+   "spread_note": "Mejeristatistik 2024 table 2.4 gives farms by yearly delivery: about 23% under 1,000 t, 28% over 3,000 t, 12% over 5,000 t. A lognormal with sigma 0.6, cut at 40 and 520 cows, keeps small and large farms; its spread is an assumption fitted to those shares (see measured). Herds above 520 cows are left out: their two-day milk would not fit one tanker, and the collection terms collect such farms more often (assumption)."
+  },
+  "cows_meaning": "cows in the herd (dairy cows, including dry cows), as in the national herd figure",
+  "yield_litres_per_cow_day": {
+   "value": 28.7,
+   "source": "derived from Mejeristatistik 2024 table 2.2",
+   "url": "https://lf.dk/media/4ywbwu20/mejeristatistik-2024.pdf",
+   "year": "2023/24",
+   "checked": "2026-11-15",
+   "note": "10,799 kg milk per recorded cow in 2023/24 x 0.971 L/kg / 365 days"
+  },
+  "farm_factor": {
+   "range": [
+    0.9,
+    1.1
+   ],
+   "source": "assumption: feeding, breed and lactation stage differ from farm to farm"
+  },
+  "day_factor": {
+   "range": [
+    0.97,
+    1.03
+   ],
+   "source": "assumption: day-to-day variation of one farm's milk"
+  },
+  "season_index": {
+   "by_month": {
+    "Jan": 0.977,
+    "Feb": 0.984,
+    "Mar": 0.995,
+    "Apr": 1.017,
+    "May": 1.044,
+    "Jun": 1.045,
+    "Jul": 1.025,
+    "Aug": 1.018,
+    "Sep": 0.991,
+    "Oct": 0.965,
+    "Nov": 0.954,
+    "Dec": 0.984
+   },
+   "source": "computed from Danmarks Statistik ANI71",
+   "url": "https://api.statbank.dk/v1/data (Statistics Denmark table ANI71, variable MAELK11)",
+   "year": 2025,
+   "checked": "2026-11-15",
+   "rule": "per-day index, read at the middle of each month and interpolated linearly between months"
+  },
+  "collection_every_days": {
+   "value": 2,
+   "source": "SEGES Landbrugsinfo (2020 presentation on Arla terms)",
+   "url": "https://www.landbrugsinfo.dk/-/media/landbrugsinfo/public/6/0/0/kk20_36_helge_kromann.pdf",
+   "year": "rule from 2019; source 2020",
+   "checked": "2026-11-15",
+   "note": "every second day is the standard; a farm keeps 48 hours of milk in its tank"
+  },
+  "target_intake_litres_per_day": {
+   "value": 460000,
+   "source": "docs/decision-coherent-quantities.md: 459,046 L a day is what the cheese production needs"
+  },
+  "number_rule": "farms are drawn one by one (herd size, farm factor) until their expected daily milk at season index 1.0 reaches the target intake: the number of farms follows from the intake",
+  "id_rule": "F- + 4 digits, F-0101 upwards in the order the farms are drawn",
+  "name_rule": "<village> farm <n>: an invented name made from the village; no real farm or company name",
+  "place_rule": "each farm stands near a real village of the collection area (at most two farms a village, round robin over a seeded shuffle), moved by a seeded offset of at most jitter_km",
+  "jitter_km": 1.0,
+  "villages": [
+   {
+    "name": "Børkop",
+    "municipality": "Vejle Kommune",
+    "lat": 55.64096,
+    "lon": 9.64921,
+    "km_from_dairy": 11.7
+   },
+   {
+    "name": "Egtved",
+    "municipality": "Vejle Kommune",
+    "lat": 55.6157,
+    "lon": 9.30923,
+    "km_from_dairy": 22.9
+   },
+   {
+    "name": "Jelling",
+    "municipality": "Vejle Kommune",
+    "lat": 55.75297,
+    "lon": 9.42106,
+    "km_from_dairy": 27.9
+   },
+   {
+    "name": "Bredsten",
+    "municipality": "Vejle Kommune",
+    "lat": 55.70253,
+    "lon": 9.3848,
+    "km_from_dairy": 24.7
+   },
+   {
+    "name": "Lindknud",
+    "municipality": "Vejen Kommune",
+    "lat": 55.56622,
+    "lon": 9.01667,
+    "km_from_dairy": 39.6
+   },
+   {
+    "name": "Vamdrup",
+    "municipality": "Kolding Kommune",
+    "lat": 55.42845,
+    "lon": 9.28896,
+    "km_from_dairy": 25.4
+   },
+   {
+    "name": "Lunderskov",
+    "municipality": "Kolding Kommune",
+    "lat": 55.48363,
+    "lon": 9.30028,
+    "km_from_dairy": 22.5
+   },
+   {
+    "name": "Jordrup",
+    "municipality": "Kolding Kommune",
+    "lat": 55.55889,
+    "lon": 9.31195,
+    "km_from_dairy": 21.1
+   },
+   {
+    "name": "Almind",
+    "municipality": "Kolding Kommune",
+    "lat": 55.56462,
+    "lon": 9.49076,
+    "km_from_dairy": 10.2
+   },
+   {
+    "name": "Viuf",
+    "municipality": "Kolding Kommune",
+    "lat": 55.58577,
+    "lon": 9.49064,
+    "km_from_dairy": 11.2
+   },
+   {
+    "name": "Hejls",
+    "municipality": "Kolding Kommune",
+    "lat": 55.38307,
+    "lon": 9.57532,
+    "km_from_dairy": 17.6
+   },
+   {
+    "name": "Sjølund",
+    "municipality": "Kolding Kommune",
+    "lat": 55.4014,
+    "lon": 9.52906,
+    "km_from_dairy": 16.7
+   },
+   {
+    "name": "Bramdrupdam",
+    "municipality": "Kolding Kommune",
+    "lat": 55.52741,
+    "lon": 9.46242,
+    "km_from_dairy": 11.5
+   },
+   {
+    "name": "Ødsted",
+    "municipality": "Vejle Kommune",
+    "lat": 55.65636,
+    "lon": 9.399,
+    "km_from_dairy": 20.4
+   },
+   {
+    "name": "Skibet",
+    "municipality": "Vejle Kommune",
+    "lat": 55.71106,
+    "lon": 9.4551,
+    "km_from_dairy": 22.8
+   },
+   {
+    "name": "Hover",
+    "municipality": "Vejle Kommune",
+    "lat": 55.74131,
+    "lon": 9.50508,
+    "km_from_dairy": 24.4
+   },
+   {
+    "name": "Tørring",
+    "municipality": "Hedensted Kommune",
+    "lat": 55.84996,
+    "lon": 9.4838,
+    "km_from_dairy": 36.3
+   },
+   {
+    "name": "Uldum",
+    "municipality": "Hedensted Kommune",
+    "lat": 55.84767,
+    "lon": 9.58674,
+    "km_from_dairy": 34.8
+   },
+   {
+    "name": "Hvejsel",
+    "municipality": "Vejle Kommune",
+    "lat": 55.80661,
+    "lon": 9.42852,
+    "km_from_dairy": 33.0
+   },
+   {
+    "name": "Vonge",
+    "municipality": "Vejle Kommune",
+    "lat": 55.86133,
+    "lon": 9.41965,
+    "km_from_dairy": 38.8
+   },
+   {
+    "name": "Kollemorten",
+    "municipality": "Vejle Kommune",
+    "lat": 55.86659,
+    "lon": 9.36447,
+    "km_from_dairy": 40.7
+   },
+   {
+    "name": "Thyregod",
+    "municipality": "Vejle Kommune",
+    "lat": 55.90772,
+    "lon": 9.258,
+    "km_from_dairy": 47.9
+   },
+   {
+    "name": "Give",
+    "municipality": "Vejle Kommune",
+    "lat": 55.84555,
+    "lon": 9.24015,
+    "km_from_dairy": 42.7
+   },
+   {
+    "name": "Gadbjerg",
+    "municipality": "Vejle Kommune",
+    "lat": 55.77092,
+    "lon": 9.32081,
+    "km_from_dairy": 33.1
+   },
+   {
+    "name": "Brørup",
+    "municipality": "Vejen Kommune",
+    "lat": 55.48461,
+    "lon": 9.01555,
+    "km_from_dairy": 40.0
+   },
+   {
+    "name": "Holsted",
+    "municipality": "Vejen Kommune",
+    "lat": 55.50598,
+    "lon": 8.91512,
+    "km_from_dairy": 46.0
+   },
+   {
+    "name": "Gesten",
+    "municipality": "Vejen Kommune",
+    "lat": 55.5255,
+    "lon": 9.20281,
+    "km_from_dairy": 27.8
+   },
+   {
+    "name": "Lintrup",
+    "municipality": "Vejen Kommune",
+    "lat": 55.40964,
+    "lon": 8.97244,
+    "km_from_dairy": 44.6
+   },
+   {
+    "name": "Rødding",
+    "municipality": "Vejen Kommune",
+    "lat": 55.36806,
+    "lon": 9.05815,
+    "km_from_dairy": 41.4
+   },
+   {
+    "name": "Skodborg",
+    "municipality": "Vejen Kommune",
+    "lat": 55.41875,
+    "lon": 9.15297,
+    "km_from_dairy": 33.6
+   },
+   {
+    "name": "Hjerndrup",
+    "municipality": "Haderslev Kommune",
+    "lat": 55.33341,
+    "lon": 9.41758,
+    "km_from_dairy": 26.7
+   },
+   {
+    "name": "Taps",
+    "municipality": "Kolding Kommune",
+    "lat": 55.39632,
+    "lon": 9.47803,
+    "km_from_dairy": 18.8
+   },
+   {
+    "name": "Aller",
+    "municipality": "Kolding Kommune",
+    "lat": 55.35801,
+    "lon": 9.52833,
+    "km_from_dairy": 21.1
+   },
+   {
+    "name": "Øster Starup",
+    "municipality": "Vejle Kommune",
+    "lat": 55.60767,
+    "lon": 9.45688,
+    "km_from_dairy": 14.2
+   },
+   {
+    "name": "Christiansfeld",
+    "municipality": "Kolding Kommune",
+    "lat": 55.35897,
+    "lon": 9.49051,
+    "km_from_dairy": 22.0
+   },
+   {
+    "name": "Sommersted",
+    "municipality": "Haderslev Kommune",
+    "lat": 55.31914,
+    "lon": 9.29967,
+    "km_from_dairy": 32.5
+   },
+   {
+    "name": "Grædstrup",
+    "municipality": "Horsens Kommune",
+    "lat": 55.98021,
+    "lon": 9.54264,
+    "km_from_dairy": 49.8
+   },
+   {
+    "name": "Harte",
+    "municipality": "Kolding Kommune",
+    "lat": 55.51019,
+    "lon": 9.42029,
+    "km_from_dairy": 14.4
+   },
+   {
+    "name": "Ejstrupholm",
+    "municipality": "Ikast-Brande Kommune",
+    "lat": 55.98438,
+    "lon": 9.293,
+    "km_from_dairy": 54.5
+   },
+   {
+    "name": "Nørre Snede",
+    "municipality": "Ikast-Brande Kommune",
+    "lat": 55.96542,
+    "lon": 9.39315,
+    "km_from_dairy": 50.3
+   },
+   {
+    "name": "Randbøl",
+    "municipality": "Vejle Kommune",
+    "lat": 55.6946,
+    "lon": 9.24725,
+    "km_from_dairy": 30.6
+   },
+   {
+    "name": "Skærup",
+    "municipality": "Vejle Kommune",
+    "lat": 55.63939,
+    "lon": 9.60036,
+    "km_from_dairy": 11.8
+   },
+   {
+    "name": "Foldingbro",
+    "municipality": "Vejen Kommune",
+    "lat": 55.44231,
+    "lon": 9.0013,
+    "km_from_dairy": 41.9
+   },
+   {
+    "name": "Hejnsvig",
+    "municipality": "Billund Kommune",
+    "lat": 55.69359,
+    "lon": 8.99532,
+    "km_from_dairy": 44.4
+   },
+   {
+    "name": "Tyrsting",
+    "municipality": "Horsens Kommune",
+    "lat": 55.94694,
+    "lon": 9.56627,
+    "km_from_dairy": 45.9
+   },
+   {
+    "name": "Skanderup",
+    "municipality": "Kolding Kommune",
+    "lat": 55.46322,
+    "lon": 9.34123,
+    "km_from_dairy": 20.8
+   },
+   {
+    "name": "Bække",
+    "municipality": "Vejen Kommune",
+    "lat": 55.57029,
+    "lon": 9.13776,
+    "km_from_dairy": 32.1
+   },
+   {
+    "name": "Fredsted",
+    "municipality": "Vejle Kommune",
+    "lat": 55.60923,
+    "lon": 9.48399,
+    "km_from_dairy": 13.0
+   },
+   {
+    "name": "Sdr. Bjert",
+    "municipality": "Kolding Kommune",
+    "lat": 55.45912,
+    "lon": 9.55716,
+    "km_from_dairy": 10.2
+   },
+   {
+    "name": "Vingsted",
+    "municipality": "Vejle Kommune",
+    "lat": 55.67623,
+    "lon": 9.38152,
+    "km_from_dairy": 22.7
+   },
+   {
+    "name": "Ravning",
+    "municipality": "Vejle Kommune",
+    "lat": 55.69049,
+    "lon": 9.34843,
+    "km_from_dairy": 25.3
+   },
+   {
+    "name": "Nørup",
+    "municipality": "Vejle Kommune",
+    "lat": 55.71918,
+    "lon": 9.30445,
+    "km_from_dairy": 29.5
+   },
+   {
+    "name": "Vorbasse",
+    "municipality": "Billund Kommune",
+    "lat": 55.62993,
+    "lon": 9.08148,
+    "km_from_dairy": 36.9
+   },
+   {
+    "name": "Jerlev",
+    "municipality": "Vejle Kommune",
+    "lat": 55.67181,
+    "lon": 9.43809,
+    "km_from_dairy": 19.9
+   },
+   {
+    "name": "Ølholm",
+    "municipality": "Hedensted Kommune",
+    "lat": 55.83674,
+    "lon": 9.52815,
+    "km_from_dairy": 34.2
+   },
+   {
+    "name": "Bjerlev",
+    "municipality": "Vejle Kommune",
+    "lat": 55.82032,
+    "lon": 9.43392,
+    "km_from_dairy": 34.3
+   },
+   {
+    "name": "Ødis",
+    "municipality": "Kolding Kommune",
+    "lat": 55.40874,
+    "lon": 9.38139,
+    "km_from_dairy": 21.8
+   },
+   {
+    "name": "Stepping",
+    "municipality": "Kolding Kommune",
+    "lat": 55.35561,
+    "lon": 9.35832,
+    "km_from_dairy": 27.0
+   },
+   {
+    "name": "Hjortsvang",
+    "municipality": "Hedensted Kommune",
+    "lat": 55.88917,
+    "lon": 9.49975,
+    "km_from_dairy": 40.3
+   },
+   {
+    "name": "Grejs",
+    "municipality": "Vejle Kommune",
+    "lat": 55.7617,
+    "lon": 9.54613,
+    "km_from_dairy": 25.8
+   }
+  ],
+  "villages_source": "OpenStreetMap Nominatim (village centre), retrieved 2026-11-15; coastal and ambiguous names left out"
+ },
+ "tankers": {
+  "capacity_litres": {
+   "value": 38000,
+   "source": "Poul Tarp A/S (Danish tanker builder) article",
+   "url": "https://www.agriculture-xprt.com/news/how-to-improve-milk-collection-and-milk-240472",
+   "year": 2011,
+   "checked": "2026-11-15",
+   "note": "lorry plus trailer as in the largest Danish collection fleet (SEGES 2020); a semi-trailer alone is about 30,000 L"
+  },
+  "round_plan_litres": {
+   "value": 33000,
+   "source": "assumption: a round is planned to about 87% of the tanker at season index 1.0, so the peak (season 1.045 x farm day 1.03) still fits"
+  },
+  "ids": [
+   "T-1031",
+   "T-1034",
+   "T-1040",
+   "T-1042",
+   "T-1047",
+   "T-1053",
+   "T-1058",
+   "T-1061",
+   "T-1064",
+   "T-1066",
+   "T-1069",
+   "T-1072"
+  ],
+  "ids_note": "the nine tankers of the simulator plus three more (invented numbers): each does one or two runs a day",
+  "round_look_ahead": 6,
+  "round_rule": "rounds are made by bearing round the dairy; a farm that does not fit may wait while one of the next six farms fills the tanker (assumption)",
+  "first_depart": "03:00",
+  "depart_gap_minutes": 8,
+  "turnaround_minutes": 20,
+  "road_factor": {
+   "value": 1.3,
+   "source": "assumption: road distance / straight-line distance in rural Jutland"
+  },
+  "speed_kmh": {
+   "value": 55,
+   "source": "assumption: average speed of a loaded milk tanker on rural roads"
+  },
+  "hookup_minutes": {
+   "value": 6,
+   "source": "deck/sim/real_roads.py (estimate, kept)"
+  },
+  "pump_litres_per_minute": {
+   "value": 900,
+   "source": "deck/sim/real_roads.py (estimate, kept)"
+  },
+  "unload_extra_minutes": {
+   "value": 10,
+   "source": "assumption: hoses, rinse and the intake sample"
+  },
+  "bays": 2,
+  "temperature_c": [
+   3.0,
+   5.0
+  ]
+ },
+ "silos": {
+  "count": 6,
+  "capacity_litres": {
+   "value": 200000,
+   "source": "Alfa Laval case study (UK Llandyrnog Creamery: six 160,000 L raw milk silos cleaned daily); Ziemann Holvrieka whitepaper (up to 500,000 L)",
+   "url": "https://www.alfalaval.com/media/stories/dairy-processing/using-toftejorg-rotary-spray-heads-increases-efficiency/",
+   "year": "various",
+   "checked": "2026-11-15",
+   "note": "large dairies use silos of 100,000 to 200,000 L or more; 200,000 L is an assumption within that range"
+  },
+  "rule": "each collection day fills its own silos (days alternate between silos 1-3 and 4-6); a silo takes whole tanker loads until the next load would not fit. The next day the make-lots draw these silos empty in fill order (first in, first out); a silo is cleaned in place as soon as it is empty. So raw milk waits at most about 36 hours and every silo is emptied and cleaned every second day.",
+  "storage_rule_source": "assumption; no EU silo cleaning interval was found (the 72 h rule found is Wisconsin code)",
+  "clean_start_after_minutes": 10,
+  "clean_minutes": 75
+ },
+ "cheese": {
+  "litres_per_kg": {
+   "value": 10.0,
+   "source": "Mejeriforeningen (Danish dairy association), Ostekultur 10/2023 (as quoted in search result)",
+   "url": "https://mejeri.dk/media/itgepoer/ostekultur-10_2023.pdf",
+   "year": 2023,
+   "checked": "2026-11-15",
+   "note": "about 10 litres of milk per kg of cheese"
+  },
+  "daily_variation": {
+   "value": 0.015,
+   "source": "assumption: milk solids and cheese moisture vary from day to day"
+  },
+  "band": [
+   9.5,
+   10.5
+  ],
+  "rule": "the cheese dairy makes all the milk it receives: a day's make-lots draw the previous day's milk; each make-lot's litres follow its share of the pack plan (as before), its kg = litres / that day's litres per kg. Ripening stock absorbs the season."
+ },
+ "make_lot_numbering": {
+  "block_days": 4,
+  "first_sequence": 1,
+  "rule": "M + yy + block + - + sequence: block = (day of year - 1) // 4 (00 to 91), sequence = 24 x the day in the block + vat order + 1 (01 to 96). Unique within a calendar year; the year prefix separates years."
+ },
+ "warehouse": {
+  "pallet_rule": "at put-away the lot is palletised for its customers' orders: each customer's whole cases go on pallets of at most 60 cases; each pallet gets its number (P + 6 digits from P100001, in put-away order), its SSCC and a cold-store bin, and keeps them when it is loaded. Assumption: production is palletised to order for next-morning delivery.",
+  "first_pallet": 100001,
+  "bins": {
+   "aisles": "ABCDEF",
+   "bays": 40,
+   "levels": 4,
+   "rule": "bin = aisle-bay-level, taken in turn from the pallet number"
+  },
+  "goods_receipt": "one ERP goods receipt per batch at put-away (movement type 101, stock type unrestricted, material document 49 + 8 digits)"
+ },
+ "deliveries": {
+  "slot_minutes": {
+   "value": 45,
+   "source": "assumption: booked unloading slots at a customer's goods-in"
+  },
+  "rule": "a truck is booked to arrive inside the customer's opening hours (movement.<channel>.open_hour to close_hour in assumptions.json): the first truck of a customer at opening, then one slot later each; it leaves the drive time before, and loads 40 minutes before it leaves, at the first free bay.",
+  "bays": 5
+ },
+ "customers_note": "Parity build, 15 Nov 2026 (deck/_working/twin/parity/contract.md section 1). The customers the engine delivers to, as data. share = share of the channel's packs (put-away assigns each lot's channel part whole to the customer furthest below its share so far, deterministic). gln = GS1 location number from the channel prefix and ref (ship-to); sold_to_ref = the ordering party. The four first customers keep their GLNs and names. lat/lon: a logistics or industrial area of the town (assumption). road_km and drive_hours from the dairy at Taulov: public OSRM route (deck/data/twin-routes.js, geo-routes.js for the first three), drive_hours = car minutes x 1.2 for a truck, as the existing three. Opening hours stay per channel (assumptions.json movement). Names are generic; no real company.",
+ "customers": [
+  {
+   "place_id": "dc",
+   "channel": "retailer",
+   "gln_ref": 10,
+   "sold_to_ref": 1,
+   "name": "Retailer distribution centre",
+   "town": "Køge",
+   "lat": 55.49973,
+   "lon": 12.19234,
+   "road_km": 181,
+   "drive_hours": 2.3333,
+   "share": 0.4
+  },
+  {
+   "place_id": "dc2",
+   "channel": "retailer",
+   "gln_ref": 11,
+   "sold_to_ref": 1,
+   "name": "Retailer distribution centre Hasselager",
+   "town": "Hasselager",
+   "lat": 56.105,
+   "lon": 10.0985,
+   "road_km": 84,
+   "drive_hours": 1.2,
+   "share": 0.25
+  },
+  {
+   "place_id": "dc3",
+   "channel": "retailer",
+   "gln_ref": 12,
+   "sold_to_ref": 1,
+   "name": "Retailer distribution centre Ringsted",
+   "town": "Ringsted",
+   "lat": 55.452,
+   "lon": 11.823,
+   "road_km": 156,
+   "drive_hours": 2.0333,
+   "share": 0.2
+  },
+  {
+   "place_id": "dc4",
+   "channel": "retailer",
+   "gln_ref": 13,
+   "sold_to_ref": 1,
+   "name": "Retailer distribution centre Horsens",
+   "town": "Horsens",
+   "lat": 55.878,
+   "lon": 9.805,
+   "road_km": 50,
+   "drive_hours": 0.7833,
+   "share": 0.15
+  },
+  {
+   "place_id": "wh",
+   "channel": "wholesaler",
+   "gln_ref": 10,
+   "sold_to_ref": 1,
+   "name": "Wholesaler warehouse",
+   "town": "Ishøj",
+   "lat": 55.62475,
+   "lon": 12.32523,
+   "road_km": 198,
+   "drive_hours": 2.5833,
+   "share": 0.6
+  },
+  {
+   "place_id": "wh2",
+   "channel": "wholesaler",
+   "gln_ref": 11,
+   "sold_to_ref": 2,
+   "name": "Wholesaler warehouse Aalborg",
+   "town": "Aalborg",
+   "lat": 57.04,
+   "lon": 10.005,
+   "road_km": 206,
+   "drive_hours": 2.6833,
+   "share": 0.4
+  },
+  {
+   "place_id": "cg",
+   "channel": "manufacturer",
+   "gln_ref": 10,
+   "sold_to_ref": 1,
+   "name": "Food manufacturer store",
+   "town": "Odense",
+   "lat": 55.35772,
+   "lon": 10.33764,
+   "road_km": 53,
+   "drive_hours": 0.7,
+   "share": 0.6
+  },
+  {
+   "place_id": "cg2",
+   "channel": "manufacturer",
+   "gln_ref": 11,
+   "sold_to_ref": 2,
+   "name": "Food manufacturer store Herning",
+   "town": "Herning",
+   "lat": 56.13,
+   "lon": 9.02,
+   "road_km": 95,
+   "drive_hours": 1.25,
+   "share": 0.4
+  },
+  {
+   "place_id": "importer",
+   "channel": "export",
+   "gln_ref": 10,
+   "sold_to_ref": 1,
+   "name": "Importer",
+   "town": null,
+   "lat": null,
+   "lon": null,
+   "road_km": null,
+   "drive_hours": null,
+   "share": 1.0
+  }
+ ],
+ "lab": {
+  "method_hours": {
+   "range": [
+    47,
+    50
+   ],
+   "source": "docs/decision-lab-testing.md: swab and product screen result in 48 hours; the spread is an assumption"
+  },
+  "validation_minutes": {
+   "range": [
+    10,
+    120
+   ],
+   "source": "assumption: the lab checks a result before it issues the report"
+  },
+  "office": {
+   "weekdays": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "open": "08:00",
+   "close": "17:00",
+   "source": "assumption. docs/decision-lab-testing.md does not say the lab issues reports at weekends, so it does not. Research: a Danish contract lab receives samples Monday to Friday and Saturday morning by appointment; the twin's contract lab receives chilled samples every day (an assumption that keeps the plant's daily courier)."
+  },
+  "after_hours_minutes": {
+   "range": [
+    0,
+    90
+   ],
+   "source": "assumption: reports ready outside office hours go out after opening"
+  },
+  "confirm_days": {
+   "range": [
+    2,
+    4
+   ],
+   "source": "docs/decision-lab-testing.md: a confirmed result takes two to four more days"
+  },
+  "courier": {
+   "sent": "16:00",
+   "transit_minutes": 45,
+   "analysis_start_minutes": 30,
+   "source": "unchanged from stage 2"
+  }
+ },
+ "sampling_findings": {
+  "drain_listeria_spp_rate": {
+   "value": 0.05,
+   "source": "assumption: Listeria spp. (not L. monocytogenes) is found now and then in floor drains of dairy plants; 5% of routine drain swabs"
+  },
+  "false_screen": {
+   "count": 1,
+   "zone": 2,
+   "rule": "the lab's rapid screen gives one presumptive positive in the history that its confirmation clears; which zone 2 swab (taken at least five days before the end) is drawn with the seed",
+   "source": "assumption: a rare false screen"
+  }
+ },
+ "cleaning": {
+  "calendar": {
+   "SL-4": "Mon",
+   "SL-2": "Tue",
+   "SL-3": "Wed",
+   "GR-5": "Thu",
+   "SL-1": "Fri"
+  },
+  "calendar_rule": "the weekly deep clean, one machine a night after the last shift, Monday to Friday",
+  "deep": {
+   "start": "22:30",
+   "minutes": 100,
+   "source": "unchanged: the machine is taken apart; 100 minutes"
+  },
+  "daily_full": {
+   "start": "22:45",
+   "minutes": [
+    60,
+    90
+   ],
+   "step": 5,
+   "source": "assumption: the daily full wet clean of a slicer, shorter than the deep clean (was 130 minutes)"
+  },
+  "short": {
+   "start": "14:10",
+   "minutes": [
+    15,
+    18
+   ],
+   "source": "unchanged"
+  },
+  "deviations_rule": "planted deviations: each entry names one clean (date of its start, equipment, clean type) and the steps of its sheet that were not done; those steps are recorded not done, with no signature and no time, and take no minutes, so the clean ends earlier than its planned minutes; the clean's end is still signed and its pre-start check still recorded. An empty list gives the history without any deviation.",
+  "deviations": [
+   {
+    "date": "2026-10-31",
+    "equipment": "SL-3",
+    "clean_type": "daily_full",
+    "what": "ended early: the crew stopped after the second rinse; the disinfect step was not done and is not signed, nor the final rinse that follows it",
+    "steps_not_done": [
+     "disinfect",
+     "final rinse"
+    ],
+    "note": "Planted deviation for the alarm A story: the daily full clean of slicer 3 after the last shift of 31 October, the evening before the blade swab of 1 November 10:30, was cut short and its disinfection step is not signed. The one lead the records give for the likely cause; it does not narrow the scope (daily cleans are never verified cleans). Owner's decision of 15 November 2026, docs/decision-slicer-3-likely-cause.md."
+   }
+  ]
+ },
+ "offcut_sheets": {
+  "kept_pattern": {
+   "from": "2026-10-25",
+   "to": "2026-11-03",
+   "present_days": [
+    "2026-10-31",
+    "2026-11-01"
+   ],
+   "reason": "the alarm week keeps exactly the sheets of the story (alarms A and C); stage 2b point 6"
+  },
+  "missing_share": {
+   "value": 0.15,
+   "source": "assumption: on other days the paper sheet is missing for a seeded minority of grated lots"
+  }
+ }
+}

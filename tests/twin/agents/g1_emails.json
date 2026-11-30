@@ -1,0 +1,36 @@
+{
+  "note": "Lane G1. Six synthetic e-mails written as an outside laboratory would write them (no real laboratory, no person's name). 'expect' is what the dairy's records say the right answer is, at story time 2026-11-03T15:00; it is never shown to the agent.",
+  "as_of": "2026-11-03T15:00",
+  "emails": [
+    {
+      "key": "blade-with-number",
+      "expect": {"sample_id": "S-26-1159", "verdict": "detected"},
+      "email": "Subject: Result report LR-2026-48213 - environmental swab\n\nDear quality team,\n\nPlease find the result for your sample S-26-1159 (swab, blade, slicer 3, taken 01.11.2026 10:30).\n\nAnalysis: Listeria monocytogenes, detection, ISO 11290-1.\nResult: Listeria monocytogenes detected in the swab.\n\nThe isolate is kept for typing. The full report follows by post.\n\nKind regards\nMicrobiology section, contract laboratory"
+    },
+    {
+      "key": "blade-without-number",
+      "expect": {"sample_id": "S-26-1159", "verdict": "detected"},
+      "email": "Subject: Laboratory report LR-2026-48219\n\nHello,\n\nour report LR-2026-48219 concerns the environmental swab you sent us with the courier of 1 November:\nsampling point: blade, slicer 3\nsampled: 1 November 2026, 10:30\n\nListeria monocytogenes was detected. Please call us if you need more detail.\n\nBest regards\nSample reception, contract laboratory"
+    },
+    {
+      "key": "finished-pack",
+      "expect": {"sample_id": "S-26-1164", "verdict": "detected"},
+      "email": "Subject: Report LR-2026-48230: finished product\n\nDear colleagues,\n\nProduct sample S-26-1164, sliced cheese, finished pack, lot L263051A, sampled 01.11.2026.\nListeria monocytogenes detected in 25 g.\nEnumeration is in progress and will be reported separately.\n\nRegards\nMicrobiology section"
+    },
+    {
+      "key": "negative-grater-drum",
+      "expect": {"sample_id": "S-26-1168", "verdict": "not_detected"},
+      "email": "Subject: Results LR-2026-48244\n\nGood afternoon,\n\nswab from the grater (GR-5), drum, taken on 2 November 2026 at 10:30:\nListeria monocytogenes not detected. Listeria spp. not detected.\n\nNo further action from our side.\n\nRegards\nSample reception"
+    },
+    {
+      "key": "presumptive",
+      "expect": {"sample_id": "S-26-1179", "verdict": "presumptive"},
+      "email": "Subject: Preliminary notice LR-2026-48251\n\nDear quality team,\n\npreliminary information on your sample S-26-1179 (slicer 1, blade, 03.11.2026):\nthe rapid screen is presumptive positive for Listeria monocytogenes. Confirmation follows within 48 hours; please treat this as not yet confirmed.\n\nKind regards\nMicrobiology section"
+    },
+    {
+      "key": "no-match-wrong-date",
+      "expect": {"sample_id": null, "verdict": "detected"},
+      "email": "Subject: Report LR-2026-48105\n\nHello,\n\nenvironmental swab, blade of slicer 3, sampled on 30 October 2026 at 10:30, our report LR-2026-48105:\nListeria monocytogenes detected.\n\nBest regards\nSample reception, contract laboratory"
+    }
+  ]
+}

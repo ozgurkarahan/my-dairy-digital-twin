@@ -1,0 +1,59 @@
+{
+  "note": "Assumptions for deck/sim/gen_map_info.py only. Everything here is invented for the map and is flagged as such in deck/data/map-info.js. The records database and the simulator do not hold these values.",
+  "labs": [
+    {
+      "id": "lab",
+      "name": "Contract laboratory",
+      "town": "Vejen",
+      "lat": 55.477,
+      "lon": 9.138,
+      "tests": ["listeria swabs", "product tests", "farm milk quality samples"],
+      "provisional": false,
+      "note": "Town confirmed by docs/research/lab-places-and-cleaning.md; no company named"
+    }
+  ],
+  "courier": {
+    "drive_minutes": 45,
+    "default_depart": "14:00",
+    "vehicle": "chilled courier van",
+    "note": "Drive time dairy to lab is an assumption. The departure is taken from lims_submissions.t_sent; 14:00 is used only if a submission has no time."
+  },
+  "report_channel": {
+    "value": "portal and e-mail",
+    "note": "lims_results does not store how a report reached the dairy; records-spec section 10 says portal, file or e-mail."
+  },
+  "milk_intake_test": {
+    "name": "antibiotic residue rapid test at milk intake",
+    "minutes": 8,
+    "result": "negative",
+    "note": "Since records part 2 (15 Nov 2026) the result and its time come from mc_intake_tests (the antibiotic test of each tanker run, arrival + 8 minutes). The name and the 8 minutes stay here; gen_map_info.py checks that the records agree."
+  },
+  "tanker_wash": {
+    "offset_minutes": 5,
+    "duration_minutes": 25,
+    "programme": "rinse, caustic wash, rinse",
+    "wash_temp_c": 75,
+    "final_rinse_temp_c": 20,
+    "note": "Invented: the records hold no tanker wash. 5 + 25 minutes fits the shortest gap (30 minutes) between a tanker's unload end and its next departure."
+  },
+  "clean_sheets": {
+    "note": "Used by the cleaning sheets of the slicers and the grater. Since records part 2 (15 Nov 2026) every sheet is read from the records: cip_manual_cleans holds the weekly deep cleans, the daily full clean after the last shift (clean_type daily_full, shown as a full clean) and the short clean between the shifts (short), and cip_clean_steps holds the steps ticked and signed on each sheet. Times, steps, roles and minutes are the records'. Nothing here builds a clean.",
+    "role_label": {"sanitation": "Sanitation team", "line operator": "Line operator"},
+    "cut_short": {
+      "machine": "SL-3",
+      "day": -1,
+      "kind": "full",
+      "record": "CIP-26304-SL3-F",
+      "steps_not_done": ["disinfect"],
+      "source": "The cleaning of slicer 3 before the Day 0 start was cut short (docs/decision-slicer-3-likely-cause.md, 15 November 2026: a lead, not a proof; no repair). It is the daily full clean after the last shift of Day -1 (2026-10-31, 22:45 to 00:30), record CIP-26304-SL3-F: the disinfection step is not signed and the clean ended 35 minutes before its planned 140. gen_map_info.py checks that this block names the one record with an unsigned step; the planned and actual minutes on the sheet come from that record."
+    }
+  },
+  "farms": {
+    "seed": "map-info-farms-1",
+    "cows_min": 70,
+    "cows_max": 480,
+    "litres_per_cow_per_day": 29,
+    "round_litres_to": 100,
+    "note": "Invented single-farm figures for the info card of each map farm. The data collects far more milk at each map point, because one map farm stands for the member farms around it."
+  }
+}

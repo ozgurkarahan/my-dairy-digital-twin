@@ -1,0 +1,312 @@
+{
+ "baked_values": {
+  "A_DUE": "2026-11-04T08:30",
+  "A_ID": "S-26-1159",
+  "BETWEEN": "2026-08-06T12:13",
+  "C_ID": "S-26-1164",
+  "FIRST_NOV4": "2026-11-04T05:25",
+  "IDS": {
+   "S-26-0025": "S-26-0078",
+   "S-26-1157": "S-26-1164",
+   "S-26-1162": "S-26-1159",
+   "b34fb8f2c30ea1c0fda2448181fa7064d3a132c0828d1c3003fffefd80cf1a3e": "ca62101fa8caa49378acd88976855fc7ef229c37a78b8588e430c37b2e22338c"
+  },
+  "NEW_SHA": "ca62101fa8caa49378acd88976855fc7ef229c37a78b8588e430c37b2e22338c",
+  "OLD_SHA": "b34fb8f2c30ea1c0fda2448181fa7064d3a132c0828d1c3003fffefd80cf1a3e",
+  "PARTIAL": "2026-11-04T05:45",
+  "PRES": "S-26-0078",
+  "TOO_LATE": "2026-11-04T09:00",
+  "V1": "2026-08-05T08:51",
+  "V2": "2026-08-07T15:36",
+  "browser9_STAGE": "deck/_working/twin/stage-2b/regression-run/browser9",
+  "engine_folder": "deck/_working/twin/stage-2b/regression-run/engine",
+  "mcpactions_STAGE": "deck/_working/twin/stage-2b/regression-run/mcpactions",
+  "parties_label": "deck/_working/twin/stage-2b/build/full-1.sqlite"
+ },
+ "copied": [
+  "stage-1/test_contract.py",
+  "stage-2/frozen_integrity.py",
+  "stage-2/check_query_fixtures.py",
+  "stage-2b/test_stage2b.py",
+  "stage-2b/browser_2b.py",
+  "stage-2b/run_stage9_browser.py",
+  "stage-2b/make_fixture_runs.py",
+  "stage-3/frozen_integrity.py",
+  "stage-4/integrity_check.py",
+  "stage-4/support_checks.py",
+  "stage-4/browser_checks.js",
+  "stage-4/screen-fixtures.json",
+  "stage-5/integrity_check.py",
+  "stage-5/support_checks.py",
+  "stage-5/browser_checks.py",
+  "stage-6/mcp_client.py",
+  "stage-6/integrity_check.py",
+  "stage-8/integrity_check.py",
+  "stage-8/browser_checks.py",
+  "stage-9/integrity_check.py",
+  "review-fixes/hardening_browser.py",
+  "stage-1/frozen-after-2.json",
+  "stage-1/frozen-after-3.json",
+  "stage-1/frozen-after.json",
+  "stage-1/frozen-before-2.json",
+  "stage-1/frozen-before-3.json",
+  "stage-1/frozen-before.json",
+  "stage-2/frozen-after.json",
+  "stage-2/frozen-before.json",
+  "stage-3/frozen-after.json",
+  "stage-3/frozen-before.json",
+  "stage-4/frozen-after-screen.json",
+  "stage-4/frozen-before-screen.json",
+  "stage-5/frozen-after.json",
+  "stage-5/frozen-before.json",
+  "stage-6/frozen-after.json",
+  "stage-6/frozen-before.json",
+  "stage-8/frozen-after.json",
+  "stage-8/frozen-before.json",
+  "stage-9/frozen-after.json",
+  "stage-9/frozen-before.json",
+  "stage-5/retry-frozen-after.json",
+  "stage-5/retry-frozen-before.json"
+ ],
+ "flattened": {
+  "review-fixes/test_api_hardening.py": {
+   "adaptations_2b": [],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 4,
+   "hardening": [],
+   "helpers_injected": true,
+   "ids_sha": 5,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 1,
+   "stage_replace": []
+  },
+  "review-fixes/test_rule_fixes.py": {
+   "adaptations_2b": [],
+   "base": [],
+   "changed": false,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": false,
+   "ids_sha": 0,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": []
+  },
+  "stage-1/test_twin_rules.py": {
+   "adaptations_2b": [],
+   "base": [],
+   "changed": false,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": false,
+   "ids_sha": 0,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": []
+  },
+  "stage-2/test_query_contract.py": {
+   "adaptations_2b": [],
+   "base": [],
+   "changed": false,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": false,
+   "ids_sha": 0,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": []
+  },
+  "stage-2/test_rule_contract.py": {
+   "adaptations_2b": [],
+   "base": [],
+   "changed": false,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": false,
+   "ids_sha": 0,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": []
+  },
+  "stage-2/test_twin_engine.py": {
+   "adaptations_2b": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 4,
+   "hardening": [],
+   "helpers_injected": true,
+   "ids_sha": 0,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 10,
+   "stage_replace": []
+  },
+  "stage-3/test_api.py": {
+   "adaptations_2b": [],
+   "base": [
+    1,
+    0,
+    1
+   ],
+   "changed": true,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": false,
+   "ids_sha": 4,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": []
+  },
+  "stage-4/server-tests.py": {
+   "adaptations_2b": [],
+   "base": [
+    0,
+    1,
+    1
+   ],
+   "changed": true,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": false,
+   "ids_sha": 0,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": []
+  },
+  "stage-5/test_backend.py": {
+   "adaptations_2b": [],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [
+    1,
+    1
+   ],
+   "helpers_injected": true,
+   "ids_sha": 19,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 5,
+   "stage_replace": []
+  },
+  "stage-5/test_parties.py": {
+   "adaptations_2b": [
+    1
+   ],
+   "base": [
+    1
+   ],
+   "changed": true,
+   "copyfile_to__copy_with_state": 1,
+   "hardening": [],
+   "helpers_injected": true,
+   "ids_sha": 2,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 8,
+   "stage_replace": []
+  },
+  "stage-6/test_mcp.py": {
+   "adaptations_2b": [
+    1,
+    1
+   ],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [
+    1,
+    1
+   ],
+   "helpers_injected": true,
+   "ids_sha": 3,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": []
+  },
+  "stage-8/test_live.py": {
+   "adaptations_2b": [
+    1,
+    1
+   ],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [
+    1,
+    1
+   ],
+   "helpers_injected": true,
+   "ids_sha": 6,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 8,
+   "stage_replace": []
+  },
+  "stage-9/browser_checks.py": {
+   "adaptations_2b": [
+    1,
+    1
+   ],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": true,
+   "ids_sha": 3,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": [
+    1
+   ]
+  },
+  "stage-9/mcp_actions_check.py": {
+   "adaptations_2b": [],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": false,
+   "ids_sha": 0,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 0,
+   "stage_replace": [
+    1
+   ]
+  },
+  "stage-9/test_actions.py": {
+   "adaptations_2b": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 0,
+   "hardening": [],
+   "helpers_injected": true,
+   "ids_sha": 9,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 5,
+   "stage_replace": []
+  },
+  "stage-9/test_engine_actions.py": {
+   "adaptations_2b": [
+    1,
+    1
+   ],
+   "base": [],
+   "changed": true,
+   "copyfile_to__copy_with_state": 2,
+   "hardening": [],
+   "helpers_injected": true,
+   "ids_sha": 1,
+   "in_2b_FILES": true,
+   "sqlite3_connect_to__cws": 3,
+   "stage_replace": []
+  }
+ }
+}
